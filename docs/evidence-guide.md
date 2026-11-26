@@ -1,6 +1,6 @@
 # Evidence guide: what can be verified
 
-Date: 22 October 2026 · Author: [ayobamih](https://github.com/AyobamiH)
+Date: 22 October 2026 · Author: [ayobamih](https://github.com/AyobamiH) · Reader guidance updated 26 November 2026
 
 Read the [case study](case-study.md) for the argument. This guide separates exported observations, source checks and fresh reproduction.
 
@@ -43,12 +43,12 @@ The original hosted failure and later readback must refer to the same run and Pa
 
 ### 2. Account-authorised readback
 
-An authorised reader of the originating Stripe test account can retrieve:
+An authorised reader can look up the following PaymentIntents in the originating Stripe sandbox.
 
 - Local PaymentIntent: `pi_3UTReLGbPfXt7ec50W8SyVvv`.
 - Hosted PaymentIntent: `pi_3UTRr4GbPfXt7ec50z2eLbbo`.
-- Local success event: `evt_3UTReLGbPfXt7ec50WNlAhtK`.
-- Hosted success event: `evt_3UTRr4GbPfXt7ec502cWTQe3`.
+
+The [archived Stripe export](stripe-independent-readback-20261022.json) also records success events `evt_3UTReLGbPfXt7ec50WNlAhtK` (local) and `evt_3UTRr4GbPfXt7ec502cWTQe3` (hosted). By 26 November, both were outside the Event API’s documented 30-day retrieval window. For those events, use the archive. [Stripe Event API](https://docs.stripe.com/api/events/retrieve)
 
 Compare status=succeeded, amount=100, amount_received=100, currency=gbp, livemode=false and the matching lab_operation metadata. The original complete-list query used created.gte=1792697247 and limit=100; the saved result was complete at its recorded checkedAt. A query made later can legitimately include newer payments.
 
@@ -64,7 +64,7 @@ The hosted endpoints are disabled and credentials removed. There is no claim of 
 
 - The real-provider sample size is two payment scenarios, one local and one hosted. It is not a statistical reliability estimate.
 - Hosted success is a same-operation recovery readback after an assertion failure. The corrected full runner has not been rerun end to end on a new payment.
-- The three repeated hosted assertions are present in the runner, but their intermediate snapshots were not exported individually.
+- The follow-up posted the same operation ID to the agent. PiHarness rejected admission. Three further samples checked agent/gateway agreement and the counters. The exported initial and final IDs match. The follow-up saved a separate final observation after those three checks.
 - The webhook field businessConsequences is set to one as a stored marker. It cannot establish that an external business action ran only once.
 - Lost-response and concurrent-admission checks are mocked unit tests. They are not real Stripe outage trials.
 - The hosted success event's pending_webhooks=1 is account-wide metadata. It does not identify the pending endpoint; the lab receiver recorded its original delivery.
