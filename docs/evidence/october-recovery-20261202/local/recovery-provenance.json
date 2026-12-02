@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "recoveredAt": "2026-12-02T12:23:47.711403+00:00",
+  "operationId": "lab-work-20261022-local",
+  "originalFilesUnchanged": true,
+  "privateCapturedFileCount": 26,
+  "privateCapturedBytes": 2645118,
+  "databaseSources": [
+    {
+      "kind": "local-agent",
+      "name": "22390c31ca4569471db9d240db451dd1b238230277c67bd31d866a58537d3ecf.sqlite",
+      "bytes": 4096,
+      "sha256": "97e8d54f8a7255106f66cf1b213c4a4d7b558d21310b1c2bfedc3d0d526dddda",
+      "sourceMtimeUtc": "2026-10-22T19:27:40.280636+00:00"
+    },
+    {
+      "kind": "local-agent",
+      "name": "22390c31ca4569471db9d240db451dd1b238230277c67bd31d866a58537d3ecf.sqlite-shm",
+      "bytes": 32768,
+      "sha256": "9cb4af5b7f37afafb0371aff3d44b16cbd709e810bb5f7df0cd205ce8f6369c8",
+      "sourceMtimeUtc": "2026-10-22T19:27:52.180365+00:00"
+    },
+    {
+      "kind": "local-agent",
+      "name": "22390c31ca4569471db9d240db451dd1b238230277c67bd31d866a58537d3ecf.sqlite-wal",
+      "bytes": 922912,
+      "sha256": "9150ac9b7bce912a27aa7ce7659904bc02ed6c0dc7107f4d44c7cc53e54ce5f4",
+      "sourceMtimeUtc": "2026-10-22T19:27:52.036371+00:00"
+    },
+    {
+      "kind": "local-observability",
+      "name": "a590acd76969f996ec6e4b599c3c09f58c283a76f2d61392b5d3046caf557602.sqlite",
+      "bytes": 4096,
+      "sha256": "97e8d54f8a7255106f66cf1b213c4a4d7b558d21310b1c2bfedc3d0d526dddda",
+      "sourceMtimeUtc": "2026-10-22T19:27:40.336635+00:00"
+    },
+    {
+      "kind": "local-observability",
+      "name": "a590acd76969f996ec6e4b599c3c09f58c283a76f2d61392b5d3046caf557602.sqlite-shm",
+      "bytes": 32768,
+      "sha256": "ca763a69d35d948e29acb101a0e6ad6fab286a568c5581c14c9fd59839fc86d1",
+      "sourceMtimeUtc": "2026-10-22T19:27:52.188365+00:00"
+    },
+    {
+      "kind": "local-observability",
+      "name": "a590acd76969f996ec6e4b599c3c09f58c283a76f2d61392b5d3046caf557602.sqlite-wal",
+      "bytes": 1507952,
+      "sha256": "b798fb9b2871645fd73f49c38da155030df24f1ff4b4d628e1b5e45fe4236157",
+      "sourceMtimeUtc": "2026-10-22T19:27:52.548352+00:00"
+    }
+  ],
+  "publishedDuplicateComparisons": [
+    {
+      "name": "cleanup-20261022.json",
+      "publishedPath": "docs/evidence-20261022/cleanup.json",
+      "sha256": "71b0d7161d2167cae6f10d0eb8395e60a606a21521350a14bdd9cd70e667146c"
+    },
+    {
+      "name": "result.json",
+      "publishedPath": "docs/evidence-20261022/before-request.json",
+      "sha256": "f9d70c85a7119a047dc05e6bf87c76768f82171c4cf61b4fd3b1091beb59e90a"
+    },
+    {
+      "name": "result.json",
+      "publishedPath": "docs/evidence-20261022/final-fixture.json",
+      "sha256": "67fd98caa32b7c4d2427fec55407f3c18f90207a465422c819279c2321c0685c"
+    },
+    {
+      "name": "result.json",
+      "publishedPath": "docs/evidence-20261022/hosted-preflight-failed.json",
+      "sha256": "bc99c107406e3288a366a60cbbee5da2667539e8d8191aa45a96732e4e08c180"
+    },
+    {
+      "name": "preflight.json",
+      "publishedPath": "docs/evidence-20261022/hosted-preflight-passed.json",
+      "sha256": "17eca62836eb788d5cba340050fae617d5a9350ff3745a04c7fab2e53e234da9"
+    },
+    {
+      "name": "recovery-readback.json",
+      "publishedPath": "docs/evidence-20261022/hosted-recovery-readback.json",
+      "sha256": "cc998511ab2dfb739609d1dbba357ff45033a15c5a485e17dd458181c8f5941e"
+    },
+    {
+      "name": "result.json",
+      "publishedPath": "docs/evidence-20261022/hosted-initial-assertion-failed.json",
+      "sha256": "5543e7ba37bedfa8ee6f07e37417c0101aa3f1dba0b0d1d343b3946f3fea73eb"
+    },
+    {
+      "name": "webhook-result.json",
+      "publishedPath": "docs/evidence-20261022/webhook.json",
+      "sha256": "a9454b6170c82a17a4f600da46e63c809feb4c912ab053ab4d9f075f9a6b3516"
+    },
+    {
+      "name": "result.json",
+      "publishedPath": "docs/evidence-20261022/local-stripe.json",
+      "sha256": "8985262945159287e7310deecb6252c2ca5914a01d6db5f1ab89a6ce0f397a96"
+    }
+  ],
+  "rawCopiedFiles": [
+    {
+      "path": "gateway-state.json",
+      "sourceRelativeToOriginalProject": ".evidence/runs/lab-work-20261022-local/gateway-state.json",
+      "sha256": "1b4bbbebc5b262f193e60aa65aa22cd47351de105278a0aa89b2366e7bad18d1"
+    },
+    {
+      "path": "hosted-preflight-failed.json",
+      "sourceRelativeToOriginalProject": ".evidence/runs/lab-work-20261022-hosted/result.json",
+      "sha256": "bc99c107406e3288a366a60cbbee5da2667539e8d8191aa45a96732e4e08c180"
+    },
+    {
+      "path": "replay-safe.runtime.log",
+      "sourceRelativeToOriginalProject": ".evidence/runs/replay-comparison-20261022/probe-safe-1792698291360.runtime.log",
+      "sha256": "4cd82b32044a99173eaf39b292c1a8e5d0f97258928419373dadcfba3189e84d"
+    },
+    {
+      "path": "replay-unsafe.runtime.log",
+      "sourceRelativeToOriginalProject": ".evidence/runs/replay-comparison-20261022/probe-unsafe-1792698277954.runtime.log",
+      "sha256": "2aef79b308e47ac3a06fe9f2a0c792e26cace7bcf011cbc8a3b0c94f6d7161e5"
+    }
+  ],
+  "derivation": [
+    "Original database/WAL/shared-memory triplets were copied before opening SQLite; analysis used separate copies with mode=ro.",
+    "Pi table record/content columns were parsed as JSON. Durable Object KV values were decoded using Node v8.deserialize.",
+    "Observability attributes were decoded with SQLite json(attributes), which accepts the retained SQLite JSONB. All 592 span rows and 38 log rows are exported.",
+    "Filesystem modification timestamps are retained metadata, not independent proof of event time. The hosted repeated-response snapshots are not part of these local databases."
+  ]
+}

@@ -1,0 +1,80 @@
+
+--- 2026-10-22T19:31:16.891Z debug
+🪵  Writing logs to "<user-home>/.config/.wrangler/logs/wrangler-2026-10-22_19-31-16_165.log"
+---
+
+--- 2026-10-22T19:31:16.891Z debug
+.env file not found at "<user-home>/pi-durable-stripe-lab/experiment/.env". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:31:16.893Z debug
+.env file not found at "<user-home>/pi-durable-stripe-lab/experiment/.env.local". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:31:16.924Z log
+
+ ⛅️ wrangler 4.151.1 (update available 4.152.0)
+───────────────────────────────────────────────
+---
+
+--- 2026-10-22T19:31:17.003Z debug
+Metrics dispatcher: Posting data {"deviceId":"[REDACTED_TELEMETRY_DEVICE]","event":"wrangler command started","timestamp":1792697477003,"properties":{"amplitude_session_id":"[REDACTED_TELEMETRY_ID]","amplitude_event_id":"[REDACTED_TELEMETRY_ID]","wranglerVersion":"4.151.1","wranglerMajorVersion":4,"wranglerMinorVersion":151,"wranglerPatchVersion":1,"osPlatform":"Linux","osVersion":"#1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"jsonc","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":null,"argsUsed":["config"],"argsCombination":"config","sanitizedCommand":"deployments list","sanitizedArgs":{},"currentAgentSkillsInstalled":null}}
+---
+
+--- 2026-10-22T19:31:17.018Z debug
+Metrics dispatcher: Posting data {"deviceId":"[REDACTED_TELEMETRY_DEVICE]","event":"list versioned deployments","timestamp":1792697477018,"properties":{"amplitude_session_id":"[REDACTED_TELEMETRY_ID]","amplitude_event_id":"[REDACTED_TELEMETRY_ID]","wranglerVersion":"4.151.1","wranglerMajorVersion":4,"wranglerMinorVersion":151,"wranglerPatchVersion":1,"osPlatform":"Linux","osVersion":"#1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"none","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":null,"category":"Workers","os":"linux:x64","json":false,"currentAgentSkillsInstalled":null}}
+---
+
+--- 2026-10-22T19:31:17.042Z debug
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/scripts/pi-stripe-lab-gateway/deployments
+---
+
+--- 2026-10-22T19:31:17.043Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:31:17.044Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:31:17.044Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:31:17.044Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-10-22T19:31:18.214Z debug
+-- START CF API RESPONSE: Not Found 404
+---
+
+--- 2026-10-22T19:31:18.215Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:31:18.215Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:31:18.215Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-10-22T19:31:18.217Z log
+
+---
+
+--- 2026-10-22T19:31:18.373Z error
+✘ [ERROR] A request to the Cloudflare API (/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/scripts/pi-stripe-lab-gateway/deployments) failed.
+
+  This Worker does not exist on your account. [code: 10007]
+  
+  If you think this is a bug, please open an issue at: https://github.com/cloudflare/workers-sdk/issues/new/choose
+
+
+---
+
+--- 2026-10-22T19:31:18.374Z debug
+Metrics dispatcher: Posting data {"deviceId":"[REDACTED_TELEMETRY_DEVICE]","event":"wrangler command errored","timestamp":1792697478374,"properties":{"amplitude_session_id":"[REDACTED_TELEMETRY_ID]","amplitude_event_id":"[REDACTED_TELEMETRY_ID]","wranglerVersion":"4.151.1","wranglerMajorVersion":4,"wranglerMinorVersion":151,"wranglerPatchVersion":1,"osPlatform":"Linux","osVersion":"#1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"jsonc","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":null,"argsUsed":["config"],"argsCombination":"config","sanitizedCommand":"deployments list","sanitizedArgs":{},"durationMs":1322,"errorType":"APIError","currentAgentSkillsInstalled":null}}
+---

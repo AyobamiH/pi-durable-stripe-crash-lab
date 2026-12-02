@@ -1,0 +1,1195 @@
+{
+  "schemaVersion": 1,
+  "recoveredAt": "2026-12-02T12:20:48.657320+00:00",
+  "originalEvidenceSourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+  "scope": "Read-only retrieval of retained October versions of the three original lab Workers; no request was made to lab runtime routes and no deployment or payment was performed.",
+  "versionCount": 16,
+  "moduleCount": 32,
+  "selectedExecutionVersionCount": 3,
+  "allSelectedApplicationSourcesByteIdentical": true,
+  "versions": [
+    {
+      "id": "17f030f6-b88d-4ec3-b438-82669afc4613",
+      "number": 1,
+      "created_on": "2026-10-22T19:32:39.514835Z",
+      "source": "wrangler",
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "main_module": "worker.js",
+      "migration_tag": "v1",
+      "script": "pi-stripe-lab-agent",
+      "selectedExecutionVersion": false,
+      "retrieval": {
+        "readAt": "2026-12-02T12:19:24.625258+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-agent/versions/17f030f6-b88d-4ec3-b438-82669afc4613?include=modules,sourcemaps",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:19:20 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a477e4f54a935-MAN"
+        },
+        "bytes": 4927413,
+        "sha256": "32d5c955334d101c1c25d87ed8c5e8574ebdadf204d343deca94979172642b3f"
+      },
+      "modules": [
+        {
+          "name": "worker.js",
+          "contentType": "application/javascript+module",
+          "bytes": 1145531,
+          "sha256": "9abe2a37e925d183a9ce67b859981411c7211c42c97a7924a159a66efd68ef9d"
+        },
+        {
+          "name": "worker.js.map",
+          "contentType": "application/source-map",
+          "bytes": 2548323,
+          "sha256": "17a5a0f147f9c532fe1a63d56cb363a18af6029eb6f8060f90f1e1bf9ce52f35",
+          "sourceCount": 618,
+          "sourcesContentCount": 618,
+          "absoluteSourcePaths": 0
+        }
+      ],
+      "applicationSources": [
+        {
+          "path": "src/worker.ts",
+          "bytes": 9780,
+          "sha256": "63e51931fd8e594761f233ecf855ab07e337261392aed93cd21144733f909dc6",
+          "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+          "archiveSHA256": "282ea86ea7acc7b5b83e96498d8c22b0bfbb977e707b3bbf32231990581baae4",
+          "byteIdenticalToArchive": false,
+          "containsRedirectError": false,
+          "containsRedirectManual": false
+        }
+      ]
+    },
+    {
+      "id": "21ce040b-293f-4dbb-9c45-b679b0904500",
+      "number": 2,
+      "created_on": "2026-10-22T19:32:51.213318Z",
+      "source": "wrangler",
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "main_module": "worker.js",
+      "migration_tag": "v1",
+      "script": "pi-stripe-lab-agent",
+      "selectedExecutionVersion": false,
+      "retrieval": {
+        "readAt": "2026-12-02T12:19:20.768088+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-agent/versions/21ce040b-293f-4dbb-9c45-b679b0904500?include=modules,sourcemaps",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:19:17 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a4764e84e6007-MAN"
+        },
+        "bytes": 4927565,
+        "sha256": "2fcf9c93fe6c363486c276c96c5c6bc061403331b9429817c84cc2015aca9355"
+      },
+      "modules": [
+        {
+          "name": "worker.js",
+          "contentType": "application/javascript+module",
+          "bytes": 1145531,
+          "sha256": "9abe2a37e925d183a9ce67b859981411c7211c42c97a7924a159a66efd68ef9d"
+        },
+        {
+          "name": "worker.js.map",
+          "contentType": "application/source-map",
+          "bytes": 2548323,
+          "sha256": "17a5a0f147f9c532fe1a63d56cb363a18af6029eb6f8060f90f1e1bf9ce52f35",
+          "sourceCount": 618,
+          "sourcesContentCount": 618,
+          "absoluteSourcePaths": 0
+        }
+      ],
+      "applicationSources": [
+        {
+          "path": "src/worker.ts",
+          "bytes": 9780,
+          "sha256": "63e51931fd8e594761f233ecf855ab07e337261392aed93cd21144733f909dc6",
+          "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+          "archiveSHA256": "282ea86ea7acc7b5b83e96498d8c22b0bfbb977e707b3bbf32231990581baae4",
+          "byteIdenticalToArchive": false,
+          "containsRedirectError": false,
+          "containsRedirectManual": false
+        }
+      ]
+    },
+    {
+      "id": "764ee892-c737-4a6e-8376-b7ecc618e950",
+      "number": 5,
+      "created_on": "2026-10-22T19:46:52.824606Z",
+      "source": "wrangler",
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "main_module": "worker.js",
+      "migration_tag": "v1",
+      "script": "pi-stripe-lab-agent",
+      "selectedExecutionVersion": false,
+      "retrieval": {
+        "readAt": "2026-12-02T12:19:12.550369+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-agent/versions/764ee892-c737-4a6e-8376-b7ecc618e950?include=modules,sourcemaps",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:19:09 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a4739693b3634-MAN"
+        },
+        "bytes": 4929140,
+        "sha256": "9998c275a32d99b2708427af39fdb8def51834ebd23c23c5abf31dd49f85fc20"
+      },
+      "modules": [
+        {
+          "name": "worker.js",
+          "contentType": "application/javascript+module",
+          "bytes": 1145972,
+          "sha256": "d712093ef362eebdcf204fa5fa2dd31a0352822aabd3bbac3a9a97774379efa2"
+        },
+        {
+          "name": "worker.js.map",
+          "contentType": "application/source-map",
+          "bytes": 2549051,
+          "sha256": "202003bee09a67bcfe3d3736837d26dcf080e24a8239af0a3acb58b658610f40",
+          "sourceCount": 618,
+          "sourcesContentCount": 618,
+          "absoluteSourcePaths": 0
+        }
+      ],
+      "applicationSources": [
+        {
+          "path": "src/worker.ts",
+          "bytes": 10211,
+          "sha256": "282ea86ea7acc7b5b83e96498d8c22b0bfbb977e707b3bbf32231990581baae4",
+          "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+          "archiveSHA256": "282ea86ea7acc7b5b83e96498d8c22b0bfbb977e707b3bbf32231990581baae4",
+          "byteIdenticalToArchive": true,
+          "containsRedirectError": false,
+          "containsRedirectManual": false
+        }
+      ]
+    },
+    {
+      "id": "882d6869-1a49-4a02-b35c-13921feb43ad",
+      "number": 3,
+      "created_on": "2026-10-22T19:38:45.496924Z",
+      "source": "wrangler",
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "main_module": "worker.js",
+      "migration_tag": "v1",
+      "script": "pi-stripe-lab-agent",
+      "selectedExecutionVersion": false,
+      "retrieval": {
+        "readAt": "2026-12-02T12:19:16.311156+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-agent/versions/882d6869-1a49-4a02-b35c-13921feb43ad?include=modules,sourcemaps",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:19:13 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a474f6ff3d404-MAN"
+        },
+        "bytes": 4927826,
+        "sha256": "8eadadfc7dd4ec53311247568b588786cc8164387bda5aa6dfa1fb751446f518"
+      },
+      "modules": [
+        {
+          "name": "worker.js",
+          "contentType": "application/javascript+module",
+          "bytes": 1145599,
+          "sha256": "8fdf7891e32fac2bd5abdb099b6acf5b96d167d45f5c3f611f50a768ee045289"
+        },
+        {
+          "name": "worker.js.map",
+          "contentType": "application/source-map",
+          "bytes": 2548441,
+          "sha256": "df4985f8ca373425b9e1d715ef26acc4b60ec79088cc280641ec649a79545e65",
+          "sourceCount": 618,
+          "sourcesContentCount": 618,
+          "absoluteSourcePaths": 0
+        }
+      ],
+      "applicationSources": [
+        {
+          "path": "src/worker.ts",
+          "bytes": 9848,
+          "sha256": "977664aea395145eb01ae404609fb4ddea851f04dfea88241f1ffe88f6119607",
+          "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+          "archiveSHA256": "282ea86ea7acc7b5b83e96498d8c22b0bfbb977e707b3bbf32231990581baae4",
+          "byteIdenticalToArchive": false,
+          "containsRedirectError": false,
+          "containsRedirectManual": false
+        }
+      ]
+    },
+    {
+      "id": "c8b0f468-56a3-40eb-874e-b59441403875",
+      "number": 4,
+      "created_on": "2026-10-22T19:40:36.193328Z",
+      "source": "wrangler",
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "main_module": "worker.js",
+      "migration_tag": "v1",
+      "script": "pi-stripe-lab-agent",
+      "selectedExecutionVersion": true,
+      "retrieval": {
+        "readAt": "2026-12-02T12:17:05.028505+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-agent/versions/c8b0f468-56a3-40eb-874e-b59441403875?include=modules,sourcemaps",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:17:02 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a44205eb6ada5-MAN"
+        },
+        "bytes": 4929140,
+        "sha256": "affbe72cb0c048bc7f164f6405273fce7bfa3c79ac36d9f7a989c292ef833b89"
+      },
+      "modules": [
+        {
+          "name": "worker.js",
+          "contentType": "application/javascript+module",
+          "bytes": 1145972,
+          "sha256": "d712093ef362eebdcf204fa5fa2dd31a0352822aabd3bbac3a9a97774379efa2",
+          "path": "modules/pi-stripe-lab-agent/worker.js"
+        },
+        {
+          "name": "worker.js.map",
+          "contentType": "application/source-map",
+          "bytes": 2549051,
+          "sha256": "202003bee09a67bcfe3d3736837d26dcf080e24a8239af0a3acb58b658610f40",
+          "sourceCount": 618,
+          "sourcesContentCount": 618,
+          "absoluteSourcePaths": 0,
+          "path": "modules/pi-stripe-lab-agent/worker.js.map"
+        }
+      ],
+      "applicationSources": [
+        {
+          "path": "src/worker.ts",
+          "bytes": 10211,
+          "sha256": "282ea86ea7acc7b5b83e96498d8c22b0bfbb977e707b3bbf32231990581baae4",
+          "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+          "archiveSHA256": "282ea86ea7acc7b5b83e96498d8c22b0bfbb977e707b3bbf32231990581baae4",
+          "byteIdenticalToArchive": true,
+          "containsRedirectError": false,
+          "containsRedirectManual": false
+        }
+      ],
+      "publicFiles": {
+        "metadata": "versions/pi-stripe-lab-agent.json",
+        "history": "history/pi-stripe-lab-agent.json",
+        "versionReceipt": "receipts/pi-stripe-lab-agent-version.json",
+        "historyReceipt": "receipts/pi-stripe-lab-agent-deployments.json",
+        "modulesDirectory": "modules/pi-stripe-lab-agent"
+      }
+    },
+    {
+      "id": "67bbaa67-08f9-4c68-bfce-bad9c3bec6c8",
+      "number": 5,
+      "created_on": "2026-10-22T19:39:46.011474Z",
+      "source": "wrangler",
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "main_module": "hosted-gateway.js",
+      "migration_tag": "v1",
+      "script": "pi-stripe-lab-gateway",
+      "selectedExecutionVersion": true,
+      "retrieval": {
+        "readAt": "2026-12-02T12:17:35.367401+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-gateway/versions/67bbaa67-08f9-4c68-bfce-bad9c3bec6c8?include=modules,sourcemaps",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:17:34 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a44e6af52b0fb-MAN"
+        },
+        "bytes": 23731,
+        "sha256": "7b1c7665ada51566f13f148d2fe5b37c4cb86e1f9b2a8ba1d1ac878e253172b4"
+      },
+      "modules": [
+        {
+          "name": "hosted-gateway.js",
+          "contentType": "application/javascript+module",
+          "bytes": 5930,
+          "sha256": "3d071c09300d45db3bcf4ad5a5ba25c4e12fb211cda43059be8ea5a2bd537294",
+          "path": "modules/pi-stripe-lab-gateway/hosted-gateway.js"
+        },
+        {
+          "name": "hosted-gateway.js.map",
+          "contentType": "application/source-map",
+          "bytes": 10558,
+          "sha256": "e9d7f62ac0acad753c0711b8d8df1fae2248b682132a30cd205f76c1472e1aa7",
+          "sourceCount": 1,
+          "sourcesContentCount": 1,
+          "absoluteSourcePaths": 0,
+          "path": "modules/pi-stripe-lab-gateway/hosted-gateway.js.map"
+        }
+      ],
+      "applicationSources": [
+        {
+          "path": "src/hosted-gateway.ts",
+          "bytes": 6302,
+          "sha256": "d28d82d2a4273df80cd1965ac11301369676dbde0baee47d61ae5f335cffe8af",
+          "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+          "archiveSHA256": "d28d82d2a4273df80cd1965ac11301369676dbde0baee47d61ae5f335cffe8af",
+          "byteIdenticalToArchive": true,
+          "containsRedirectError": false,
+          "containsRedirectManual": true
+        }
+      ],
+      "publicFiles": {
+        "metadata": "versions/pi-stripe-lab-gateway.json",
+        "history": "history/pi-stripe-lab-gateway.json",
+        "versionReceipt": "receipts/pi-stripe-lab-gateway-version.json",
+        "historyReceipt": "receipts/pi-stripe-lab-gateway-deployments.json",
+        "modulesDirectory": "modules/pi-stripe-lab-gateway"
+      }
+    },
+    {
+      "id": "77060b5f-fb5f-4191-ade8-e9a8af5fb638",
+      "number": 4,
+      "created_on": "2026-10-22T19:38:22.979881Z",
+      "source": "wrangler",
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "main_module": "hosted-gateway.js",
+      "migration_tag": "v1",
+      "script": "pi-stripe-lab-gateway",
+      "selectedExecutionVersion": false,
+      "retrieval": {
+        "readAt": "2026-12-02T12:19:26.972295+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-gateway/versions/77060b5f-fb5f-4191-ade8-e9a8af5fb638?include=modules,sourcemaps",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:19:26 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a47a31c5ab147-MAN"
+        },
+        "bytes": 23717,
+        "sha256": "a5b54f84b7760309736c68a2fddf977c2b6ddd9785f0725b4177a5578584907e"
+      },
+      "modules": [
+        {
+          "name": "hosted-gateway.js",
+          "contentType": "application/javascript+module",
+          "bytes": 5927,
+          "sha256": "d5d25686703e643d484242deeb2b38283ad3001cfb896e9c38d9c26df5bcb83e"
+        },
+        {
+          "name": "hosted-gateway.js.map",
+          "contentType": "application/source-map",
+          "bytes": 10555,
+          "sha256": "995121feb20be46c066f6cc6ad3fce90a1a73ef0671c453f15625d54920e4e63",
+          "sourceCount": 1,
+          "sourcesContentCount": 1,
+          "absoluteSourcePaths": 0
+        }
+      ],
+      "applicationSources": [
+        {
+          "path": "src/hosted-gateway.ts",
+          "bytes": 6299,
+          "sha256": "a9545e38f2910d8755c32945abea81ee1b48209ac3ecf09d05aa4f7fff36e5e3",
+          "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+          "archiveSHA256": "d28d82d2a4273df80cd1965ac11301369676dbde0baee47d61ae5f335cffe8af",
+          "byteIdenticalToArchive": false,
+          "containsRedirectError": true,
+          "containsRedirectManual": false
+        }
+      ]
+    },
+    {
+      "id": "78997091-b3f5-48b5-afe3-58b92ff1dd24",
+      "number": 1,
+      "created_on": "2026-10-22T19:32:05.748805Z",
+      "source": "wrangler",
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "main_module": "hosted-gateway.js",
+      "migration_tag": "v1",
+      "script": "pi-stripe-lab-gateway",
+      "selectedExecutionVersion": false,
+      "retrieval": {
+        "readAt": "2026-12-02T12:19:34.087537+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-gateway/versions/78997091-b3f5-48b5-afe3-58b92ff1dd24?include=modules,sourcemaps",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:19:33 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a47cd4c67f060-MAN"
+        },
+        "bytes": 18683,
+        "sha256": "446888d22922a60ea4cb0ce04e48bab28ca3c3148948c09cf3f02b017ad10e36"
+      },
+      "modules": [
+        {
+          "name": "hosted-gateway.js",
+          "contentType": "application/javascript+module",
+          "bytes": 4595,
+          "sha256": "7985188956b86248ab7b5d06b22d390def67a0849d02411b7a25fb7ea8fe6779"
+        },
+        {
+          "name": "hosted-gateway.js.map",
+          "contentType": "application/source-map",
+          "bytes": 8239,
+          "sha256": "72c965c4b02bff28c6998642b44a735e63c7ba3ba20415a8c94b041295b48235",
+          "sourceCount": 1,
+          "sourcesContentCount": 1,
+          "absoluteSourcePaths": 0
+        }
+      ],
+      "applicationSources": [
+        {
+          "path": "src/hosted-gateway.ts",
+          "bytes": 4928,
+          "sha256": "43a0567c4e804b05bba0a326fbb1b0a102becabdf4415ccbe6632986badb0e22",
+          "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+          "archiveSHA256": "d28d82d2a4273df80cd1965ac11301369676dbde0baee47d61ae5f335cffe8af",
+          "byteIdenticalToArchive": false,
+          "containsRedirectError": true,
+          "containsRedirectManual": false
+        }
+      ]
+    },
+    {
+      "id": "9e4aaf69-a06a-49c4-b1d0-ace712bd473c",
+      "number": 2,
+      "created_on": "2026-10-22T19:32:47.343245Z",
+      "source": "wrangler",
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "main_module": "hosted-gateway.js",
+      "migration_tag": "v1",
+      "script": "pi-stripe-lab-gateway",
+      "selectedExecutionVersion": false,
+      "retrieval": {
+        "readAt": "2026-12-02T12:19:31.833569+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-gateway/versions/9e4aaf69-a06a-49c4-b1d0-ace712bd473c?include=modules,sourcemaps",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:19:30 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a47bf1deb21ce-MAN"
+        },
+        "bytes": 18845,
+        "sha256": "17f7344916a3c75851c0d5366945e4592f9865861537be0e35df7a152afe6a53"
+      },
+      "modules": [
+        {
+          "name": "hosted-gateway.js",
+          "contentType": "application/javascript+module",
+          "bytes": 4595,
+          "sha256": "7985188956b86248ab7b5d06b22d390def67a0849d02411b7a25fb7ea8fe6779"
+        },
+        {
+          "name": "hosted-gateway.js.map",
+          "contentType": "application/source-map",
+          "bytes": 8239,
+          "sha256": "72c965c4b02bff28c6998642b44a735e63c7ba3ba20415a8c94b041295b48235",
+          "sourceCount": 1,
+          "sourcesContentCount": 1,
+          "absoluteSourcePaths": 0
+        }
+      ],
+      "applicationSources": [
+        {
+          "path": "src/hosted-gateway.ts",
+          "bytes": 4928,
+          "sha256": "43a0567c4e804b05bba0a326fbb1b0a102becabdf4415ccbe6632986badb0e22",
+          "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+          "archiveSHA256": "d28d82d2a4273df80cd1965ac11301369676dbde0baee47d61ae5f335cffe8af",
+          "byteIdenticalToArchive": false,
+          "containsRedirectError": true,
+          "containsRedirectManual": false
+        }
+      ]
+    },
+    {
+      "id": "a565165b-7025-42dc-9271-a6b06b2b8ce6",
+      "number": 3,
+      "created_on": "2026-10-22T19:37:02.064935Z",
+      "source": "wrangler",
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "main_module": "hosted-gateway.js",
+      "migration_tag": "v1",
+      "script": "pi-stripe-lab-gateway",
+      "selectedExecutionVersion": false,
+      "retrieval": {
+        "readAt": "2026-12-02T12:19:29.323881+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-gateway/versions/a565165b-7025-42dc-9271-a6b06b2b8ce6?include=modules,sourcemaps",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:19:28 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a47b1b99feb14-MAN"
+        },
+        "bytes": 20929,
+        "sha256": "22167c71ab0c675cc196efb0d4fa9830a947807fb028a4e0e57f05110c2e729b"
+      },
+      "modules": [
+        {
+          "name": "hosted-gateway.js",
+          "contentType": "application/javascript+module",
+          "bytes": 5165,
+          "sha256": "062ba0c37129eb3729d7e6fde00187d155345349835d39840ae1ec53bb4d7a42"
+        },
+        {
+          "name": "hosted-gateway.js.map",
+          "contentType": "application/source-map",
+          "bytes": 9226,
+          "sha256": "17e5dd60da1df465f907f9b525f0826d4b34c67f875a3b3a02a735ef8371f518",
+          "sourceCount": 1,
+          "sourcesContentCount": 1,
+          "absoluteSourcePaths": 0
+        }
+      ],
+      "applicationSources": [
+        {
+          "path": "src/hosted-gateway.ts",
+          "bytes": 5519,
+          "sha256": "b62695303ceeca0d2972a2220c199f25741a94f74ca681fbd75e96d5e0423743",
+          "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+          "archiveSHA256": "d28d82d2a4273df80cd1965ac11301369676dbde0baee47d61ae5f335cffe8af",
+          "byteIdenticalToArchive": false,
+          "containsRedirectError": true,
+          "containsRedirectManual": false
+        }
+      ]
+    },
+    {
+      "id": "ba9a5d9f-dcf0-4cf5-b5da-cbd028d63da1",
+      "number": 6,
+      "created_on": "2026-10-22T19:46:08.593748Z",
+      "source": "wrangler",
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "main_module": "hosted-gateway.js",
+      "migration_tag": "v1",
+      "script": "pi-stripe-lab-gateway",
+      "selectedExecutionVersion": false,
+      "retrieval": {
+        "readAt": "2026-12-02T12:19:24.397853+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-gateway/versions/ba9a5d9f-dcf0-4cf5-b5da-cbd028d63da1?include=modules,sourcemaps",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:19:24 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a47948d50b14c-MAN"
+        },
+        "bytes": 23561,
+        "sha256": "bab24c0646f5ca49a6d9991f9c2cc8349f77b7dcba84801ed9b361dd4f53af4e"
+      },
+      "modules": [
+        {
+          "name": "hosted-gateway.js",
+          "contentType": "application/javascript+module",
+          "bytes": 5930,
+          "sha256": "3d071c09300d45db3bcf4ad5a5ba25c4e12fb211cda43059be8ea5a2bd537294"
+        },
+        {
+          "name": "hosted-gateway.js.map",
+          "contentType": "application/source-map",
+          "bytes": 10558,
+          "sha256": "e9d7f62ac0acad753c0711b8d8df1fae2248b682132a30cd205f76c1472e1aa7",
+          "sourceCount": 1,
+          "sourcesContentCount": 1,
+          "absoluteSourcePaths": 0
+        }
+      ],
+      "applicationSources": [
+        {
+          "path": "src/hosted-gateway.ts",
+          "bytes": 6302,
+          "sha256": "d28d82d2a4273df80cd1965ac11301369676dbde0baee47d61ae5f335cffe8af",
+          "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+          "archiveSHA256": "d28d82d2a4273df80cd1965ac11301369676dbde0baee47d61ae5f335cffe8af",
+          "byteIdenticalToArchive": true,
+          "containsRedirectError": false,
+          "containsRedirectManual": true
+        }
+      ]
+    },
+    {
+      "id": "3a996f99-67ab-44ac-b5f1-492b60e59914",
+      "number": 1,
+      "created_on": "2026-10-22T19:34:58.900247Z",
+      "source": "wrangler",
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "main_module": "hosted-webhook.js",
+      "migration_tag": "v1",
+      "script": "pi-stripe-lab-webhook",
+      "selectedExecutionVersion": false,
+      "retrieval": {
+        "readAt": "2026-12-02T12:19:43.599903+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-webhook/versions/3a996f99-67ab-44ac-b5f1-492b60e59914?include=modules,sourcemaps",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:19:41 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a48037f75ae37-MAN"
+        },
+        "bytes": 14543,
+        "sha256": "c23d75ecc48a03c73edb3cd26d6ce2cc5c2d578ebff2b9346d3b0d98944dd2b8"
+      },
+      "modules": [
+        {
+          "name": "hosted-webhook.js",
+          "contentType": "application/javascript+module",
+          "bytes": 3581,
+          "sha256": "72d8e10f6217722c344d2e59894025b0d5038792301dce3255d9dfc9c9eaed9f"
+        },
+        {
+          "name": "hosted-webhook.js.map",
+          "contentType": "application/source-map",
+          "bytes": 6148,
+          "sha256": "6b8f10e636ec7ecdf54528ab29e8281f69027b585039f5a8fd2fb3292f1d23dc",
+          "sourceCount": 1,
+          "sourcesContentCount": 1,
+          "absoluteSourcePaths": 0
+        }
+      ],
+      "applicationSources": [
+        {
+          "path": "src/hosted-webhook.ts",
+          "bytes": 3262,
+          "sha256": "6ab33eae1440d3e9b04acc9fd9ca60589803646abd13caa49cdc65e6a56cf9b8",
+          "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+          "archiveSHA256": "6ab33eae1440d3e9b04acc9fd9ca60589803646abd13caa49cdc65e6a56cf9b8",
+          "byteIdenticalToArchive": true,
+          "containsRedirectError": false,
+          "containsRedirectManual": false
+        }
+      ]
+    },
+    {
+      "id": "44c31a6e-3828-4418-8ad8-4175b2706f3c",
+      "number": 3,
+      "created_on": "2026-10-22T19:40:00.817643Z",
+      "source": "wrangler",
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "main_module": "hosted-webhook.js",
+      "migration_tag": "v1",
+      "script": "pi-stripe-lab-webhook",
+      "selectedExecutionVersion": true,
+      "retrieval": {
+        "readAt": "2026-12-02T12:17:37.893749+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-webhook/versions/44c31a6e-3828-4418-8ad8-4175b2706f3c?include=modules,sourcemaps",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:17:36 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a44f52e03b364-MAN"
+        },
+        "bytes": 14869,
+        "sha256": "4236b2a30619c49f8620a72f63e464cf65b1e7c459925f86a7cf3f94860d10e6"
+      },
+      "modules": [
+        {
+          "name": "hosted-webhook.js",
+          "contentType": "application/javascript+module",
+          "bytes": 3581,
+          "sha256": "72d8e10f6217722c344d2e59894025b0d5038792301dce3255d9dfc9c9eaed9f",
+          "path": "modules/pi-stripe-lab-webhook/hosted-webhook.js"
+        },
+        {
+          "name": "hosted-webhook.js.map",
+          "contentType": "application/source-map",
+          "bytes": 6148,
+          "sha256": "6b8f10e636ec7ecdf54528ab29e8281f69027b585039f5a8fd2fb3292f1d23dc",
+          "sourceCount": 1,
+          "sourcesContentCount": 1,
+          "absoluteSourcePaths": 0,
+          "path": "modules/pi-stripe-lab-webhook/hosted-webhook.js.map"
+        }
+      ],
+      "applicationSources": [
+        {
+          "path": "src/hosted-webhook.ts",
+          "bytes": 3262,
+          "sha256": "6ab33eae1440d3e9b04acc9fd9ca60589803646abd13caa49cdc65e6a56cf9b8",
+          "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+          "archiveSHA256": "6ab33eae1440d3e9b04acc9fd9ca60589803646abd13caa49cdc65e6a56cf9b8",
+          "byteIdenticalToArchive": true,
+          "containsRedirectError": false,
+          "containsRedirectManual": false
+        }
+      ],
+      "publicFiles": {
+        "metadata": "versions/pi-stripe-lab-webhook.json",
+        "history": "history/pi-stripe-lab-webhook.json",
+        "versionReceipt": "receipts/pi-stripe-lab-webhook-version.json",
+        "historyReceipt": "receipts/pi-stripe-lab-webhook-deployments.json",
+        "modulesDirectory": "modules/pi-stripe-lab-webhook"
+      }
+    },
+    {
+      "id": "61cf620f-145c-43e3-a3aa-51fa8330a574",
+      "number": 2,
+      "created_on": "2026-10-22T19:35:08.391169Z",
+      "source": "wrangler",
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "main_module": "hosted-webhook.js",
+      "migration_tag": "v1",
+      "script": "pi-stripe-lab-webhook",
+      "selectedExecutionVersion": false,
+      "retrieval": {
+        "readAt": "2026-12-02T12:19:41.356631+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-webhook/versions/61cf620f-145c-43e3-a3aa-51fa8330a574?include=modules,sourcemaps",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:19:39 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a47f5ef5a33dd-MAN"
+        },
+        "bytes": 14855,
+        "sha256": "b989e2239d5a7c6ac953bb34aebd64b14f6c3499cffd2e029d4b3ca96bede456"
+      },
+      "modules": [
+        {
+          "name": "hosted-webhook.js",
+          "contentType": "application/javascript+module",
+          "bytes": 3581,
+          "sha256": "72d8e10f6217722c344d2e59894025b0d5038792301dce3255d9dfc9c9eaed9f"
+        },
+        {
+          "name": "hosted-webhook.js.map",
+          "contentType": "application/source-map",
+          "bytes": 6148,
+          "sha256": "6b8f10e636ec7ecdf54528ab29e8281f69027b585039f5a8fd2fb3292f1d23dc",
+          "sourceCount": 1,
+          "sourcesContentCount": 1,
+          "absoluteSourcePaths": 0
+        }
+      ],
+      "applicationSources": [
+        {
+          "path": "src/hosted-webhook.ts",
+          "bytes": 3262,
+          "sha256": "6ab33eae1440d3e9b04acc9fd9ca60589803646abd13caa49cdc65e6a56cf9b8",
+          "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+          "archiveSHA256": "6ab33eae1440d3e9b04acc9fd9ca60589803646abd13caa49cdc65e6a56cf9b8",
+          "byteIdenticalToArchive": true,
+          "containsRedirectError": false,
+          "containsRedirectManual": false
+        }
+      ]
+    },
+    {
+      "id": "710b64ac-cbf5-413d-a56e-c3593d101b95",
+      "number": 4,
+      "created_on": "2026-10-22T19:46:13.134968Z",
+      "source": "wrangler",
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "main_module": "hosted-webhook.js",
+      "migration_tag": "v1",
+      "script": "pi-stripe-lab-webhook",
+      "selectedExecutionVersion": false,
+      "retrieval": {
+        "readAt": "2026-12-02T12:19:38.946994+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-webhook/versions/710b64ac-cbf5-413d-a56e-c3593d101b95?include=modules,sourcemaps",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:19:37 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a47e7ccd9eb19-MAN"
+        },
+        "bytes": 14701,
+        "sha256": "45d28196aa2515a75b38e902e577fe7e7160467a4a953658c6efa8bdb9643071"
+      },
+      "modules": [
+        {
+          "name": "hosted-webhook.js",
+          "contentType": "application/javascript+module",
+          "bytes": 3581,
+          "sha256": "72d8e10f6217722c344d2e59894025b0d5038792301dce3255d9dfc9c9eaed9f"
+        },
+        {
+          "name": "hosted-webhook.js.map",
+          "contentType": "application/source-map",
+          "bytes": 6148,
+          "sha256": "6b8f10e636ec7ecdf54528ab29e8281f69027b585039f5a8fd2fb3292f1d23dc",
+          "sourceCount": 1,
+          "sourcesContentCount": 1,
+          "absoluteSourcePaths": 0
+        }
+      ],
+      "applicationSources": [
+        {
+          "path": "src/hosted-webhook.ts",
+          "bytes": 3262,
+          "sha256": "6ab33eae1440d3e9b04acc9fd9ca60589803646abd13caa49cdc65e6a56cf9b8",
+          "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+          "archiveSHA256": "6ab33eae1440d3e9b04acc9fd9ca60589803646abd13caa49cdc65e6a56cf9b8",
+          "byteIdenticalToArchive": true,
+          "containsRedirectError": false,
+          "containsRedirectManual": false
+        }
+      ]
+    },
+    {
+      "id": "ed182895-04b1-4674-b797-bad1da37364e",
+      "number": 5,
+      "created_on": "2026-10-22T19:47:10.125533Z",
+      "source": "wrangler",
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "main_module": "hosted-webhook.js",
+      "migration_tag": "v1",
+      "script": "pi-stripe-lab-webhook",
+      "selectedExecutionVersion": false,
+      "retrieval": {
+        "readAt": "2026-12-02T12:19:36.457617+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-webhook/versions/ed182895-04b1-4674-b797-bad1da37364e?include=modules,sourcemaps",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:19:35 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a47da5870b35b-MAN"
+        },
+        "bytes": 14709,
+        "sha256": "6e542e4a1b652fb0c3d32f770f8796e444c7f3dafc5f6baa50789a915a1d59bb"
+      },
+      "modules": [
+        {
+          "name": "hosted-webhook.js",
+          "contentType": "application/javascript+module",
+          "bytes": 3581,
+          "sha256": "72d8e10f6217722c344d2e59894025b0d5038792301dce3255d9dfc9c9eaed9f"
+        },
+        {
+          "name": "hosted-webhook.js.map",
+          "contentType": "application/source-map",
+          "bytes": 6148,
+          "sha256": "6b8f10e636ec7ecdf54528ab29e8281f69027b585039f5a8fd2fb3292f1d23dc",
+          "sourceCount": 1,
+          "sourcesContentCount": 1,
+          "absoluteSourcePaths": 0
+        }
+      ],
+      "applicationSources": [
+        {
+          "path": "src/hosted-webhook.ts",
+          "bytes": 3262,
+          "sha256": "6ab33eae1440d3e9b04acc9fd9ca60589803646abd13caa49cdc65e6a56cf9b8",
+          "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+          "archiveSHA256": "6ab33eae1440d3e9b04acc9fd9ca60589803646abd13caa49cdc65e6a56cf9b8",
+          "byteIdenticalToArchive": true,
+          "containsRedirectError": false,
+          "containsRedirectManual": false
+        }
+      ]
+    }
+  ],
+  "deploymentHistories": [
+    {
+      "script": "pi-stripe-lab-agent",
+      "deployments": [
+        {
+          "id": "03698683-b1e2-47be-a1d9-e5003334d38d",
+          "created_on": "2026-10-22T19:46:54.519028Z",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "version_id": "764ee892-c737-4a6e-8376-b7ecc618e950",
+              "percentage": 100
+            }
+          ]
+        },
+        {
+          "id": "5f826419-9b63-4d5d-b3eb-6eee9021deb2",
+          "created_on": "2026-10-22T19:40:38.010829Z",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "version_id": "c8b0f468-56a3-40eb-874e-b59441403875",
+              "percentage": 100
+            }
+          ]
+        },
+        {
+          "id": "40cf4de5-a61c-4c39-8bc3-68ff724b1f2e",
+          "created_on": "2026-10-22T19:38:47.147562Z",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "version_id": "882d6869-1a49-4a02-b35c-13921feb43ad",
+              "percentage": 100
+            }
+          ]
+        },
+        {
+          "id": "23eb8804-ec74-464c-8af6-939fd29b5245",
+          "created_on": "2026-10-22T19:32:51.213318Z",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "version_id": "21ce040b-293f-4dbb-9c45-b679b0904500",
+              "percentage": 100
+            }
+          ]
+        },
+        {
+          "id": "ad06ecf6-c7dc-4bf3-9107-2d4d8129a43a",
+          "created_on": "2026-10-22T19:32:39.514835Z",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "version_id": "17f030f6-b88d-4ec3-b438-82669afc4613",
+              "percentage": 100
+            }
+          ]
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "per_page": 10,
+        "count": 5,
+        "total_count": 5,
+        "total_pages": 1
+      },
+      "retrieval": {
+        "readAt": "2026-12-02T12:18:12.600735+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/scripts/pi-stripe-lab-agent/deployments",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:18:10 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a45cc38eeeb11-MAN"
+        },
+        "bytes": 2630,
+        "sha256": "f21645ba3cb4eeade2b280944af608b36a988a7a1986dfb189556491a9c6e6ab"
+      }
+    },
+    {
+      "script": "pi-stripe-lab-gateway",
+      "deployments": [
+        {
+          "id": "6f44613e-bfb7-48de-924c-a113772d440d",
+          "created_on": "2026-10-22T19:46:08.593748Z",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "version_id": "ba9a5d9f-dcf0-4cf5-b5da-cbd028d63da1",
+              "percentage": 100
+            }
+          ]
+        },
+        {
+          "id": "6014596e-72fd-40df-bd49-172b463730d7",
+          "created_on": "2026-10-22T19:39:47.518321Z",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "version_id": "67bbaa67-08f9-4c68-bfce-bad9c3bec6c8",
+              "percentage": 100
+            }
+          ]
+        },
+        {
+          "id": "24c8a7b9-eaa4-4720-a77b-a309c0de9d6c",
+          "created_on": "2026-10-22T19:38:24.36391Z",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "version_id": "77060b5f-fb5f-4191-ade8-e9a8af5fb638",
+              "percentage": 100
+            }
+          ]
+        },
+        {
+          "id": "62d06526-7688-4900-9780-501c9883c03e",
+          "created_on": "2026-10-22T19:37:03.55152Z",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "version_id": "a565165b-7025-42dc-9271-a6b06b2b8ce6",
+              "percentage": 100
+            }
+          ]
+        },
+        {
+          "id": "4afd42e5-5699-43ed-8b19-a87dc941a654",
+          "created_on": "2026-10-22T19:32:47.343245Z",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "version_id": "9e4aaf69-a06a-49c4-b1d0-ace712bd473c",
+              "percentage": 100
+            }
+          ]
+        },
+        {
+          "id": "d224924b-f474-4eec-a077-01510a9b5a3b",
+          "created_on": "2026-10-22T19:32:05.748805Z",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "version_id": "78997091-b3f5-48b5-afe3-58b92ff1dd24",
+              "percentage": 100
+            }
+          ]
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "per_page": 10,
+        "count": 6,
+        "total_count": 6,
+        "total_pages": 1
+      },
+      "retrieval": {
+        "readAt": "2026-12-02T12:18:17.014503+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/scripts/pi-stripe-lab-gateway/deployments",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:18:14 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a45e62ebbb3c9-MAN"
+        },
+        "bytes": 3095,
+        "sha256": "aee44a8915ff677d07c6682012bb1f072456415e2070e15ba342136d7c70a47f"
+      }
+    },
+    {
+      "script": "pi-stripe-lab-webhook",
+      "deployments": [
+        {
+          "id": "820da3cf-d1a7-418e-bf2a-b17a4c60db69",
+          "created_on": "2026-10-22T19:47:11.889539Z",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "version_id": "ed182895-04b1-4674-b797-bad1da37364e",
+              "percentage": 100
+            }
+          ]
+        },
+        {
+          "id": "2587c1b3-4f6e-45c4-91ea-ad178079106f",
+          "created_on": "2026-10-22T19:46:13.134968Z",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "version_id": "710b64ac-cbf5-413d-a56e-c3593d101b95",
+              "percentage": 100
+            }
+          ]
+        },
+        {
+          "id": "a90328c6-6e8a-4fdc-892d-8370c4496ea2",
+          "created_on": "2026-10-22T19:40:02.410535Z",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "version_id": "44c31a6e-3828-4418-8ad8-4175b2706f3c",
+              "percentage": 100
+            }
+          ]
+        },
+        {
+          "id": "51f267b9-b104-4ac9-b6b3-98c92e43cd3f",
+          "created_on": "2026-10-22T19:35:08.391169Z",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "version_id": "61cf620f-145c-43e3-a3aa-51fa8330a574",
+              "percentage": 100
+            }
+          ]
+        },
+        {
+          "id": "fec875c7-b3cf-48b8-8a33-78d4943c30cf",
+          "created_on": "2026-10-22T19:34:58.900247Z",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "version_id": "3a996f99-67ab-44ac-b5f1-492b60e59914",
+              "percentage": 100
+            }
+          ]
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "per_page": 10,
+        "count": 5,
+        "total_count": 5,
+        "total_pages": 1
+      },
+      "retrieval": {
+        "readAt": "2026-12-02T12:18:21.418597+00:00",
+        "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/scripts/pi-stripe-lab-webhook/deployments",
+        "httpStatus": 200,
+        "headers": {
+          "Date": "Wed, 02 Dec 2026 12:18:18 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "CF-Ray": "a63a45fecd532dd8-MAN"
+        },
+        "bytes": 2626,
+        "sha256": "9e75298c150f30148f9fad4794e151739cc384010cd0ad42ec3262e1dd38ed5d"
+      }
+    }
+  ],
+  "limitations": [
+    "Source maps are reconstructed by Cloudflare; these recovered map bytes are not claimed identical to originally uploaded map files.",
+    "Cloudflare versions do not contain the separately run local Node test runner or its unsaved intermediate observations.",
+    "Deployment timestamps record control-plane activation; this does not independently attest which version every individual request executed."
+  ],
+  "documentation": [
+    "https://developers.cloudflare.com/api/resources/workers/subresources/beta/subresources/workers/subresources/versions/methods/get/",
+    "https://developers.cloudflare.com/workers/versions-and-deployments/"
+  ],
+  "publicationScope": "All16versions were recovered privately. This public supplement publishes exact decoded modules/maps plus embedded application source for the3versions named in the original execution report; other13versions are metadata/source-hash summaries only."
+}

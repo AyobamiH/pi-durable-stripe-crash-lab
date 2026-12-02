@@ -1,0 +1,311 @@
+
+--- 2026-10-22T19:27:53.870Z debug
+🪵  Writing logs to "<user-home>/.config/.wrangler/logs/wrangler-2026-10-22_19-27-53_109.log"
+---
+
+--- 2026-10-22T19:27:53.870Z debug
+.env file not found at "<user-home>/pi-durable-stripe-lab/experiment/.env". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:27:53.872Z debug
+.env file not found at "<user-home>/pi-durable-stripe-lab/experiment/.env.local". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:27:53.943Z log
+
+ ⛅️ wrangler 4.151.1 (update available 4.152.0)
+───────────────────────────────────────────────
+---
+
+--- 2026-10-22T19:27:54.076Z log
+Getting User settings...
+---
+
+--- 2026-10-22T19:27:54.093Z debug
+Metrics dispatcher: Posting data {"deviceId":"[REDACTED_TELEMETRY_DEVICE]","event":"wrangler command started","timestamp":1792697274093,"properties":{"amplitude_session_id":"[REDACTED_TELEMETRY_ID]","amplitude_event_id":"[REDACTED_TELEMETRY_ID]","wranglerVersion":"4.151.1","wranglerMajorVersion":4,"wranglerMinorVersion":151,"wranglerPatchVersion":1,"osPlatform":"Linux","osVersion":"#1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"jsonc","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":null,"argsUsed":[],"argsCombination":"","sanitizedCommand":"whoami","sanitizedArgs":{},"currentAgentSkillsInstalled":null}}
+---
+
+--- 2026-10-22T19:27:54.131Z debug
+fetching auth token grant_type=refresh_token
+---
+
+--- 2026-10-22T19:27:54.131Z debug
+Checking if domain has Access enabled: dash.cloudflare.com
+---
+
+--- 2026-10-22T19:27:54.132Z debug
+Access switch not cached for: dash.cloudflare.com
+---
+
+--- 2026-10-22T19:27:54.629Z debug
+Caching access switch for: dash.cloudflare.com
+---
+
+--- 2026-10-22T19:27:54.634Z debug
+Fetching auth token from https://dash.cloudflare.com/oauth2/token
+---
+
+--- 2026-10-22T19:27:56.149Z debug
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/user
+---
+
+--- 2026-10-22T19:27:56.149Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:27:56.150Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:27:56.150Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:27:56.150Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-10-22T19:27:56.901Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-10-22T19:27:56.903Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:27:56.903Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:27:56.903Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-10-22T19:27:56.909Z debug
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts
+---
+
+--- 2026-10-22T19:27:56.909Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:27:56.909Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:27:56.909Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:27:56.909Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-10-22T19:27:56.911Z debug
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/memberships
+---
+
+--- 2026-10-22T19:27:56.911Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:27:56.911Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:27:56.911Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:27:56.912Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-10-22T19:27:57.697Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-10-22T19:27:57.697Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:27:57.697Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:27:57.697Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-10-22T19:27:58.174Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-10-22T19:27:58.175Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:27:58.175Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:27:58.175Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-10-22T19:27:58.182Z log
+👋 You are logged in with an OAuth Token, associated with the email [REDACTED_EMAIL].
+---
+
+--- 2026-10-22T19:27:58.184Z log
+🔐 Credentials are stored in: <user-home>/.config/.wrangler/config/default.toml
+---
+
+--- 2026-10-22T19:27:58.200Z log
+┌────────────────────────────────┬──────────────────────────────────┐
+│ Account Name                   │ Account ID                       │
+├────────────────────────────────┼──────────────────────────────────┤
+│ [REDACTED_EMAIL]'s Account │ 6ddcbcb8474f1a7e460b2f0aabec0e2f │
+└────────────────────────────────┴──────────────────────────────────┘
+---
+
+--- 2026-10-22T19:27:58.202Z log
+🔓 Token Permissions:
+---
+
+--- 2026-10-22T19:27:58.204Z log
+Scope (Access)
+---
+
+--- 2026-10-22T19:27:58.205Z log
+- user (read)
+---
+
+--- 2026-10-22T19:27:58.205Z log
+- offline_access 
+---
+
+--- 2026-10-22T19:27:58.206Z log
+- account (read)
+---
+
+--- 2026-10-22T19:27:58.207Z log
+- workers (write)
+---
+
+--- 2026-10-22T19:27:58.207Z log
+- workers_kv (write)
+---
+
+--- 2026-10-22T19:27:58.207Z log
+- workers_routes (write)
+---
+
+--- 2026-10-22T19:27:58.208Z log
+- workers_scripts (write)
+---
+
+--- 2026-10-22T19:27:58.208Z log
+- workers_tail (read)
+---
+
+--- 2026-10-22T19:27:58.208Z log
+- d1 (write)
+---
+
+--- 2026-10-22T19:27:58.209Z log
+- pages (write)
+---
+
+--- 2026-10-22T19:27:58.209Z log
+- zone (read)
+---
+
+--- 2026-10-22T19:27:58.209Z log
+- ssl_certs (write)
+---
+
+--- 2026-10-22T19:27:58.214Z log
+- ai (write)
+---
+
+--- 2026-10-22T19:27:58.214Z log
+- ai-search (write)
+---
+
+--- 2026-10-22T19:27:58.214Z log
+- ai-search (run)
+---
+
+--- 2026-10-22T19:27:58.214Z log
+- agent-memory (write)
+---
+
+--- 2026-10-22T19:27:58.214Z log
+- queues (write)
+---
+
+--- 2026-10-22T19:27:58.215Z log
+- pipelines (write)
+---
+
+--- 2026-10-22T19:27:58.215Z log
+- secrets_store (write)
+---
+
+--- 2026-10-22T19:27:58.215Z log
+- artifacts (write)
+---
+
+--- 2026-10-22T19:27:58.215Z log
+- flagship (write)
+---
+
+--- 2026-10-22T19:27:58.215Z log
+- containers (write)
+---
+
+--- 2026-10-22T19:27:58.215Z log
+- cloudchamber (write)
+---
+
+--- 2026-10-22T19:27:58.215Z log
+- connectivity (admin)
+---
+
+--- 2026-10-22T19:27:58.215Z log
+- email_routing (write)
+---
+
+--- 2026-10-22T19:27:58.215Z log
+- email_sending (write)
+---
+
+--- 2026-10-22T19:27:58.215Z log
+- browser (write)
+---
+
+--- 2026-10-22T19:27:58.215Z log
+- challenge-widgets.write 
+---
+
+--- 2026-10-22T19:27:58.216Z log
+
+---
+
+--- 2026-10-22T19:27:58.518Z log
+▲ [WARNING] Wrangler is missing some expected Oauth scopes. To fix this, run `wrangler login` to refresh your token. The missing scopes are:
+
+  - k2.read
+  - k2.write
+
+
+---
+
+--- 2026-10-22T19:27:58.525Z debug
+Metrics dispatcher: Posting data {"deviceId":"[REDACTED_TELEMETRY_DEVICE]","event":"view accounts","timestamp":1792697278525,"properties":{"amplitude_session_id":"[REDACTED_TELEMETRY_ID]","amplitude_event_id":"[REDACTED_TELEMETRY_ID]","wranglerVersion":"4.151.1","wranglerMajorVersion":4,"wranglerMinorVersion":151,"wranglerPatchVersion":1,"osPlatform":"Linux","osVersion":"#1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"none","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":null,"category":"Workers","os":"linux:x64","currentAgentSkillsInstalled":null}}
+---
+
+--- 2026-10-22T19:27:58.528Z debug
+Metrics dispatcher: Posting data {"deviceId":"[REDACTED_TELEMETRY_DEVICE]","event":"wrangler command completed","timestamp":1792697278528,"properties":{"amplitude_session_id":"[REDACTED_TELEMETRY_ID]","amplitude_event_id":"[REDACTED_TELEMETRY_ID]","wranglerVersion":"4.151.1","wranglerMajorVersion":4,"wranglerMinorVersion":151,"wranglerPatchVersion":1,"osPlatform":"Linux","osVersion":"#1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"jsonc","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":null,"argsUsed":[],"argsCombination":"","sanitizedCommand":"whoami","sanitizedArgs":{},"durationMs":4647,"currentAgentSkillsInstalled":null}}
+---

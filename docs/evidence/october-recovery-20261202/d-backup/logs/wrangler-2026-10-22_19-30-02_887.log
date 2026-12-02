@@ -1,0 +1,58 @@
+
+--- 2026-10-22T19:30:03.404Z debug
+🪵  Writing logs to "<user-home>/.config/.wrangler/logs/wrangler-2026-10-22_19-30-02_887.log"
+---
+
+--- 2026-10-22T19:30:03.404Z debug
+.env file not found at "<user-home>/pi-durable-stripe-lab/experiment/.env". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:30:03.405Z debug
+.env file not found at "<user-home>/pi-durable-stripe-lab/experiment/.env.local". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:30:03.430Z log
+
+ ⛅️ wrangler 4.151.1 (update available 4.152.0)
+───────────────────────────────────────────────
+---
+
+--- 2026-10-22T19:30:03.499Z debug
+Metrics dispatcher: Posting data {"deviceId":"[REDACTED_TELEMETRY_DEVICE]","event":"wrangler command started","timestamp":1792697403499,"properties":{"amplitude_session_id":"[REDACTED_TELEMETRY_ID]","amplitude_event_id":"[REDACTED_TELEMETRY_ID]","wranglerVersion":"4.151.1","wranglerMajorVersion":4,"wranglerMinorVersion":151,"wranglerPatchVersion":1,"osPlatform":"Linux","osVersion":"#1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"jsonc","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":null,"argsUsed":["config","dryRun"],"argsCombination":"config, dryRun","sanitizedCommand":"deploy","sanitizedArgs":{"dryRun":true,"path":null},"currentAgentSkillsInstalled":null}}
+---
+
+--- 2026-10-22T19:30:03.659Z log
+Total Upload: 4.49 KiB / gzip: 1.66 KiB
+---
+
+--- 2026-10-22T19:30:03.665Z log
+Your Worker has access to the following bindings:
+---
+
+--- 2026-10-22T19:30:03.666Z log
+Binding                                                Resource                  
+---
+
+--- 2026-10-22T19:30:03.666Z log
+env.PAYMENT_LEDGER (PaymentLedger)                     Durable Object            
+---
+
+--- 2026-10-22T19:30:03.666Z log
+env.LAB_OPERATION_ID ("lab-work-20261022-hosted")      Environment Variable      
+---
+
+--- 2026-10-22T19:30:03.666Z log
+
+---
+
+--- 2026-10-22T19:30:03.667Z log
+--dry-run: exiting now.
+---
+
+--- 2026-10-22T19:30:03.671Z debug
+Metrics dispatcher: Posting data {"deviceId":"[REDACTED_TELEMETRY_DEVICE]","event":"deploy worker script","timestamp":1792697403671,"properties":{"amplitude_session_id":"[REDACTED_TELEMETRY_ID]","amplitude_event_id":"[REDACTED_TELEMETRY_ID]","wranglerVersion":"4.151.1","wranglerMajorVersion":4,"wranglerMinorVersion":151,"wranglerPatchVersion":1,"osPlatform":"Linux","osVersion":"#1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"none","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":null,"category":"Workers","os":"linux:x64","usesTypeScript":true,"durationMs":92,"currentAgentSkillsInstalled":null}}
+---
+
+--- 2026-10-22T19:30:03.677Z debug
+Metrics dispatcher: Posting data {"deviceId":"[REDACTED_TELEMETRY_DEVICE]","event":"wrangler command completed","timestamp":1792697403677,"properties":{"amplitude_session_id":"[REDACTED_TELEMETRY_ID]","amplitude_event_id":"[REDACTED_TELEMETRY_ID]","wranglerVersion":"4.151.1","wranglerMajorVersion":4,"wranglerMinorVersion":151,"wranglerPatchVersion":1,"osPlatform":"Linux","osVersion":"#1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"jsonc","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":null,"argsUsed":["config","dryRun"],"argsCombination":"config, dryRun","sanitizedCommand":"deploy","sanitizedArgs":{"dryRun":true,"path":null},"durationMs":266,"currentAgentSkillsInstalled":null}}
+---

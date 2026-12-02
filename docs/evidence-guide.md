@@ -44,7 +44,7 @@ The hosted run used operation `lab-work-20261022-hosted-v2` and PaymentIntent `p
 | Separate provider query, completed by 19:45:57 UTC | One hosted PaymentIntent with matching operation metadata in the complete exported window | [Stripe readback](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/blob/ef235c267da51867b042a43e0cc8323781c19991/docs/stripe-independent-readback-20261022.json) |
 | Cleanup, 19:46 UTC | Temporary webhook deleted, hosted payment/signing secrets removed and public endpoints disabled | [Cleanup receipt](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/blob/ef235c267da51867b042a43e0cc8323781c19991/docs/evidence-20261022/cleanup.json) |
 
-These are selected exported observations. The original failure and follow-up refer to the same payment. The source snapshot includes the corrected runner, and the intermediate receipt samples were not individually retained. The qualifications below describe the remaining provenance gaps.
+These are selected exported observations. The original failure and follow-up refer to the same payment. The source snapshot includes the corrected runner, and the intermediate receipt samples were not individually exported in the original archive. The [2 December storage recovery](OCTOBER_ARCHIVE_RECOVERY_20261202.md) recovered all three hosted application sources and additional local records; the earlier Node runner revision and individual hosted response samples remain unlocated.
 
 ## Three levels of verification
 
@@ -86,7 +86,8 @@ These describe the original October executions. The separate December section be
 - October lost-response and concurrent-admission checks are mocked unit tests. They are not real Stripe outage trials.
 - The hosted success event's pending_webhooks=1 is account-wide metadata. It does not identify the pending endpoint; the lab receiver recorded its original delivery.
 - The gateway's stripeCreateRequests is an application attempt counter, incremented before fetch. Provider object readback supplies separate corroboration; the counter alone is not a Stripe request log.
-- The final source snapshot includes the corrected hosted runner. The preserved failed execution used its earlier marker assertion. Deployment version IDs are in the execution record; an immutable build provenance attestation mapping every deployed byte was not captured.
+- The final source snapshot includes the corrected hosted runner. The preserved failed execution used its earlier marker assertion; that earlier Node runner revision was not located in the recovery search.
+- The original three hosted Worker versions, modules, retained maps and deployment histories were recovered on 2 December. Their embedded application sources match the October snapshot byte for byte. This is recovered provider version/source evidence, not a historical attestation for every build input or individual request. [Recovery provenance](evidence/october-recovery-20261202/cloudflare/provenance.json)
 - The October final-answer assertion accepts the faux model's tool-interruption prefix. A provider-reconciled payment explanation was an additional acceptance criterion.
 - Separate Stripe enumeration corroborates the original payment count. The automatic hosted runner checks application and gateway state. Full provider enumeration within the runner and a real Stripe response-loss/reconciliation scenario were follow-up work at that closeout.
 - Results cover the pinned Agents 0.28.1/Pi 1.3.0 baseline. Current documentation may describe later versions.
@@ -132,3 +133,7 @@ A reproduction, a counterexample with an exact failure boundary, or a correction
 ## October publication validation
 
 [Publication validation](publication-validation-20261022.json) records the new offline checks, TypeScript check and unit-test rerun. Negative controls confirm that the archive checker rejects both changed bytes and a mismatched payment ID even when its file hash is updated. This validation created no new payment or hosted recovery run.
+
+## October recovery supplement: 2 December 2026
+
+[The recovery report](OCTOBER_ARCHIVE_RECOVERY_20261202.md) documents the retained Cloudflare versions, D: backup logs, local Pi database and trace exports, cloud manuscript package, transformations and search limits. The original 45-file archive remains unchanged. Run `node scripts/verify-october-recovery.mjs --self-test` to verify the separately hashed supplement without credentials or network access.

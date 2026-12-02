@@ -1,0 +1,90 @@
+{
+  "result": {
+    "id": "67bbaa67-08f9-4c68-bfce-bad9c3bec6c8",
+    "number": 5,
+    "startup_time_ms": 4,
+    "compatibility_date": "2026-10-22",
+    "compatibility_flags": [
+      "nodejs_compat"
+    ],
+    "main_module": "hosted-gateway.js",
+    "annotations": {
+      "workers/triggered_by": "version_upload"
+    },
+    "usage_model": "standard",
+    "migration_tag": "v1",
+    "urls": [],
+    "source": "wrangler",
+    "created_on": "2026-10-22T19:39:46.011474Z",
+    "bindings": [
+      {
+        "name": "LAB_OPERATION_ID",
+        "text": "lab-work-20261022-hosted-v2",
+        "type": "plain_text"
+      },
+      {
+        "class_name": "PaymentLedger",
+        "name": "PAYMENT_LEDGER",
+        "namespace_id": "333c82ec24f8470aa05a3c2ba85e9aca",
+        "type": "durable_object_namespace"
+      },
+      {
+        "name": "STRIPE_TEST_SECRET_KEY",
+        "type": "secret_text"
+      }
+    ],
+    "env": {
+      "LAB_OPERATION_ID": {
+        "text": "lab-work-20261022-hosted-v2",
+        "type": "plain_text"
+      },
+      "PAYMENT_LEDGER": {
+        "class_name": "PaymentLedger",
+        "namespace_id": "333c82ec24f8470aa05a3c2ba85e9aca",
+        "type": "durable_object_namespace"
+      },
+      "STRIPE_TEST_SECRET_KEY": {
+        "type": "secret_text"
+      }
+    }
+  },
+  "success": true,
+  "errors": [],
+  "messages": [],
+  "moduleManifest": [
+    {
+      "name": "hosted-gateway.js",
+      "contentType": "application/javascript+module",
+      "bytes": 5930,
+      "sha256": "3d071c09300d45db3bcf4ad5a5ba25c4e12fb211cda43059be8ea5a2bd537294"
+    },
+    {
+      "name": "hosted-gateway.js.map",
+      "contentType": "application/source-map",
+      "bytes": 10558,
+      "sha256": "e9d7f62ac0acad753c0711b8d8df1fae2248b682132a30cd205f76c1472e1aa7",
+      "sourceCount": 1,
+      "sourcesContentCount": 1,
+      "absoluteSourcePaths": 0
+    }
+  ],
+  "applicationSources": [
+    {
+      "path": "src/hosted-gateway.ts",
+      "bytes": 6302,
+      "sha256": "d28d82d2a4273df80cd1965ac11301369676dbde0baee47d61ae5f335cffe8af",
+      "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+      "archiveSHA256": "d28d82d2a4273df80cd1965ac11301369676dbde0baee47d61ae5f335cffe8af",
+      "byteIdenticalToArchive": true,
+      "containsRedirectError": false,
+      "containsRedirectManual": true
+    }
+  ],
+  "_recovery": {
+    "script": "pi-stripe-lab-gateway",
+    "rawResponseSHA256": "7b1c7665ada51566f13f148d2fe5b37c4cb86e1f9b2a8ba1d1ac878e253172b4",
+    "rawResponseBytes": 23731,
+    "receipt": "../receipts/pi-stripe-lab-gateway-version.json",
+    "projection": "Removed author identity fields and base64 module payloads; exact decoded module bytes are in modules/pi-stripe-lab-gateway/."
+  }
+}

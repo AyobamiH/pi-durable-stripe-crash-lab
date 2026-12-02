@@ -1,0 +1,11 @@
+{
+  "phase": "provider_accepted_waiting",
+  "provider_receipt": {
+    "operationId": "lab-work-20261022-local",
+    "id": "pi_3UTReLGbPfXt7ec50W8SyVvv",
+    "status": "succeeded",
+    "mode": "stripe-test",
+    "livemode": false
+  },
+  "tool_executions": 1
+}

@@ -1,0 +1,124 @@
+
+--- 2026-10-22T19:38:49.628Z debug
+🪵  Writing logs to "<user-home>/.config/.wrangler/logs/wrangler-2026-10-22_19-38-48_455.log"
+---
+
+--- 2026-10-22T19:38:49.628Z debug
+.env file not found at "<user-home>/pi-durable-stripe-lab/experiment/.env". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:38:49.633Z debug
+.env file not found at "<user-home>/pi-durable-stripe-lab/experiment/.env.local". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:38:49.677Z log
+
+ ⛅️ wrangler 4.151.1 (update available 4.152.0)
+───────────────────────────────────────────────
+---
+
+--- 2026-10-22T19:38:49.745Z debug
+setting config
+---
+
+--- 2026-10-22T19:38:49.746Z debug
+Updating config... undefined undefined
+---
+
+--- 2026-10-22T19:38:49.766Z debug
+Metrics dispatcher: Posting data {"deviceId":"[REDACTED_TELEMETRY_DEVICE]","event":"wrangler command started","timestamp":1792697929765,"properties":{"amplitude_session_id":"[REDACTED_TELEMETRY_ID]","amplitude_event_id":"[REDACTED_TELEMETRY_ID]","wranglerVersion":"4.151.1","wranglerMajorVersion":4,"wranglerMinorVersion":151,"wranglerPatchVersion":1,"osPlatform":"Linux","osVersion":"#1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"none","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":null,"argsUsed":["config","inspectorPort","persistTo","port","var"],"argsCombination":"config, inspectorPort, persistTo, port, var","sanitizedCommand":"dev","sanitizedArgs":{},"currentAgentSkillsInstalled":null}}
+---
+
+--- 2026-10-22T19:38:49.838Z debug
+local dev variables file not found at ".dev.vars". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:38:49.838Z debug
+.env file not found at "<user-home>/pi-durable-stripe-lab/experiment/.env". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:38:49.839Z debug
+.env file not found at "<user-home>/pi-durable-stripe-lab/experiment/.env.local". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:38:49.844Z log
+Your Worker has access to the following bindings:
+---
+
+--- 2026-10-22T19:38:49.844Z log
+Binding                                                     Resource                  Mode
+---
+
+--- 2026-10-22T19:38:49.845Z log
+env.PAYMENT_AGENT (PaymentAgent)                            Durable Object            local
+---
+
+--- 2026-10-22T19:38:49.845Z log
+env.STRIPE_TEST_GATEWAY_URL ("http://127.0.0.1:18962")      Environment Variable      local
+---
+
+--- 2026-10-22T19:38:49.845Z log
+env.LAB_CRASH_STAGE ("(hidden)")                            Environment Variable      local
+---
+
+--- 2026-10-22T19:38:49.845Z log
+
+---
+
+--- 2026-10-22T19:38:53.389Z debug
+RemoteRuntimeController teardown beginning...
+---
+
+--- 2026-10-22T19:38:53.389Z debug
+RemoteRuntimeController teardown complete
+---
+
+--- 2026-10-22T19:38:53.414Z log
+⎔ Starting local server...
+---
+
+--- 2026-10-22T19:38:53.460Z debug
+[InspectorProxyWorker] handleProxyControllerIncomingMessage {"type":"reloadStart"}
+---
+
+--- 2026-10-22T19:38:55.855Z debug
+[InspectorProxyWorker] handleProxyControllerIncomingMessage {"type":"reloadComplete","proxyData":{"userWorkerUrl":{"protocol":"http:","hostname":"127.0.0.1","port":"58744"},"userWorkerInspectorUrl":{"protocol":"ws:","hostname":"127.0.0.1","port":"57100","pathname":"/core:user:pi-stripe-crash-lab-local-only"},"userWorkerInnerUrlOverrides":{"protocol":"http:"},"headers":{"MF-Proxy-Shared-Secret":"[REDACTED_LOCAL_PROXY_SECRET]"},"liveReload":false,"proxyLogsToController":false}}
+---
+
+--- 2026-10-22T19:38:55.862Z debug
+[InspectorProxyWorker] reconnectRuntimeWebSocket
+---
+
+--- 2026-10-22T19:38:55.880Z debug
+[InspectorProxyWorker] NEW RUNTIME WEBSOCKET http://127.0.0.1:57100/core:user:pi-stripe-crash-lab-local-only
+---
+
+--- 2026-10-22T19:38:55.886Z debug
+[InspectorProxyWorker] SEND TO DEVTOOLS {"method":"Runtime.executionContextsCleared"}
+---
+
+--- 2026-10-22T19:38:55.935Z debug
+[InspectorProxyWorker] SEND TO RUNTIME {"method":"Runtime.enable","id":100000001}
+---
+
+--- 2026-10-22T19:38:55.941Z debug
+[InspectorProxyWorker] RUNTIME WEBSOCKET OPENED
+---
+
+--- 2026-10-22T19:38:56.290Z debug
+[InspectorProxyWorker] RUNTIME INCOMING MESSAGE {
+  method: 'Runtime.executionContextCreated',
+  params: {
+    context: {
+      id: 459992993,
+      origin: '',
+      name: 'Worker',
+      uniqueId: '8643779997739794000.-7650034590526428363'
+    }
+  }
+}
+---
+
+--- 2026-10-22T19:38:56.295Z debug
+[InspectorProxyWorker] RUNTIME INCOMING MESSAGE { id: 100000001, result: {} }
+---

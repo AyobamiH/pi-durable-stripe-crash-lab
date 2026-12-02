@@ -1,0 +1,12 @@
+{
+  "readAt": "2026-12-02T12:18:21.418597+00:00",
+  "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/scripts/pi-stripe-lab-webhook/deployments",
+  "httpStatus": 200,
+  "headers": {
+    "Date": "Wed, 02 Dec 2026 12:18:18 GMT",
+    "Content-Type": "application/json; charset=UTF-8",
+    "CF-Ray": "a63a45fecd532dd8-MAN"
+  },
+  "bytes": 2626,
+  "sha256": "9e75298c150f30148f9fad4794e151739cc384010cd0ad42ec3262e1dd38ed5d"
+}

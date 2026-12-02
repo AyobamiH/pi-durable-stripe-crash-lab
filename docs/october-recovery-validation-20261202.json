@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-02T12:31:03.656340+00:00",
+  "baseCommit": "43e1f1ead68666818cbfcb194be7aa1a9e0dbc8d",
+  "originalEvidenceSourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+  "checks": [
+    {
+      "script": "scripts/verify-evidence.mjs",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "validation": "offline archive integrity and cross-file consistency",
+        "evidenceSourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+        "filesChecked": 45,
+        "checks": 250,
+        "sourceArchive": "archive/2026-10-22",
+        "currentRuntimeVerified": false,
+        "providerRequestsMade": 0,
+        "independentThirdPartyAudit": false,
+        "qualifications": [
+          "Hosted original assertion failure retained; same-operation readback passed.",
+          "Webhook businessConsequences is a stored marker, not measured downstream fulfilment.",
+          "Hashes and consistency do not authenticate provider history."
+        ]
+      }
+    },
+    {
+      "script": "scripts/verify-recovery-completion.mjs",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "scope": "Offline retained-record consistency; no live provider authentication",
+        "manifestFiles": 76,
+        "operations": 2,
+        "observations": 210,
+        "httpExchanges": 95,
+        "runtimeWorkers": 5,
+        "cleanupGet404": 5,
+        "negativeControls": 4,
+        "clockRegressions": [
+          {
+            "scenario": "receipt",
+            "sequence": 4,
+            "deltaMs": -2536
+          }
+        ],
+        "runtimeSourceCommit": "9a188894aa5d862a049ad8577b4fa7f342d37083",
+        "verificationHelperCommit": "46f36ac795f867cc2bd1ed0f43eacaf5b46b1ee5",
+        "sourceMapsExcludedFromRuntimeByteIdentity": true
+      }
+    },
+    {
+      "script": "scripts/verify-october-recovery.mjs --self-test",
+      "exitCode": 0,
+      "result": {
+        "passed": true,
+        "files": 72,
+        "versions": 16,
+        "publishedModules": 6,
+        "exactApplicationSources": 3,
+        "piEntries": 5,
+        "spans": 592,
+        "logs": 38,
+        "redactedLogs": 37,
+        "localPostDuplicateStatusReads": 3,
+        "negativeControls": [
+          "changed module bytes",
+          "rehashed embedded source change",
+          "deployment outside recorded run"
+        ],
+        "limits": [
+          "Consistency and archive integrity only; raw provider response hashes are recorded but full private responses are not published.",
+          "Control-plane deployment history is not per-request attestation; recovered maps are not claimed identical to originally uploaded map files.",
+          "This does not recover unsaved hosted intermediate observations or the pre-correction external Node runner revision; the entire backup image has not been verified."
+        ]
+      }
+    }
+  ],
+  "recoveryManifestSHA256": "e442b48e1792986352ef67eb162491d34e08ad2fbe9a8bab918510f81ccd93de",
+  "recoveryVerifierSHA256": "532483d47889c79ab4fa9ed6656c69a586941ee61b12f453c2352af6a767c499",
+  "publicExportCredentialScan": {
+    "recognisedPatternMatches": 0,
+    "knownPrivateCredentialMatches": 0,
+    "privateAbsolutePathMatches": 0
+  },
+  "review": "Separate assistant review checked documentation scope, three source-file byte comparisons, recorded deployment windows and local database interpretation. This is not an independent third-party audit.",
+  "scope": "Read-only archival recovery; no payment or lab-runtime request, no deployment. Runtime unit/type tests were not rerun for documentation/evidence-only changes."
+}

@@ -1,0 +1,12 @@
+{
+  "readAt": "2026-12-02T12:17:35.367401+00:00",
+  "url": "https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-gateway/versions/67bbaa67-08f9-4c68-bfce-bad9c3bec6c8?include=modules,sourcemaps",
+  "httpStatus": 200,
+  "headers": {
+    "Date": "Wed, 02 Dec 2026 12:17:34 GMT",
+    "Content-Type": "application/json; charset=UTF-8",
+    "CF-Ray": "a63a44e6af52b0fb-MAN"
+  },
+  "bytes": 23731,
+  "sha256": "7b1c7665ada51566f13f148d2fe5b37c4cb86e1f9b2a8ba1d1ac878e253172b4"
+}

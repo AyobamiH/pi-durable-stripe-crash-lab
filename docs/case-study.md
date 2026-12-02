@@ -18,6 +18,8 @@ Start with the [execution record][execution], [local result][local], [hosted res
 
 **2 December update:** two fresh hosted Stripe test payments completed the corrected recovery run and a controlled provider-response-loss scenario. The latter recovered with an explicit unknown outcome, then used a safe read-only Pi tool to reconcile the original successful payment. Both runs verified the final assistant text against the raw Pi transcript and provider evidence. The [dated completion record](HOSTED_RECOVERY_COMPLETION_20261202.md) contains the new results and deployment provenance; the October record below retains its original qualifications.
 
+**October archive recovery, 2 December:** the original hosted modules, retained source maps and deployment histories were recovered from Cloudflare; October Wrangler logs were recovered from a D: backup. All three hosted application source files match the October commit byte for byte. Additional local traces retain the three status-request occurrences, but neither the individual hosted response bodies nor the earlier Node runner revision has been located. [Recovery scope, evidence and remaining limits](OCTOBER_ARCHIVE_RECOVERY_20261202.md).
+
 ## The question came from a publishing system
 
 The original engineering question was whether Pi Durable could improve recovery in Post-Once and a wider website estate.
@@ -100,7 +102,7 @@ The payment identifiers are:
 
 The exported provider-window list contains those two objects with `has_more: false`. This is a bounded observation made at 19:45:57 UTC on 22 October, not a claim that no future payment could ever be created.
 
-After the duplicate submission, the [hosted runner][readback-runner] sampled the agent and gateway three times. At each sample it checked that their receipts agreed for the operation and that all three counters equalled one. The archive retains the initial and final PaymentIntent IDs, which match. It contains no individual snapshots for the three intermediate checks.
+After the duplicate submission, the [hosted runner][readback-runner] sampled the agent and gateway three times. At each sample it checked that their receipts agreed for the operation and that all three counters equalled one. The original archive retains the initial and final PaymentIntent IDs, which match. It contains no individual snapshots for the three intermediate checks; none were located in the later [storage recovery](OCTOBER_ARCHIVE_RECOVERY_20261202.md).
 
 ## The failed assertion is part of the result
 
