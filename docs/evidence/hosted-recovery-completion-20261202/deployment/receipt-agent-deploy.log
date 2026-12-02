@@ -1,0 +1,24 @@
+
+ ⛅️ wrangler 4.151.1 (update available 4.170.0)
+───────────────────────────────────────────────
+Total Upload: 1158.41 KiB / gzip: 214.35 KiB
+Worker Startup Time: 5 ms
+Your Worker has access to the following bindings:
+Binding                                                                  Resource                     
+env.PAYMENT_AGENT (PaymentAgent)                                         Durable Object               
+env.STRIPE_GATEWAY (pi-recovery-261202-r-d1f5830a-gateway)               Worker                       
+env.CF_VERSION_METADATA                                                  Worker Version Metadata      
+env.LAB_OPERATION_ID ("lab-20261202-receipt-d1f5830a")                   Environment Variable         
+env.LAB_RECOVERY_COMPLETION ("true")                                     Environment Variable         
+env.LAB_SCENARIO ("receipt")                                             Environment Variable         
+env.LAB_EFFECT_EXPIRES_AT ("2026-12-02T13:56:50+00:00")                  Environment Variable         
+env.LAB_RECONCILE_FROM ("1796208950")                                    Environment Variable         
+env.STRIPE_API_VERSION ("2026-11-18.endive")                             Environment Variable         
+env.LAB_HOSTED ("true")                                                  Environment Variable         
+env.STRIPE_TEST_GATEWAY_URL ("https://gateway.internal")                 Environment Variable         
+env.LAB_CONTROL_TOKEN ("(hidden)")                                       Environment Variable         
+
+Uploaded pi-recovery-261202-r-d1f5830a-agent (7.51 sec)
+Deployed pi-recovery-261202-r-d1f5830a-agent triggers (2.16 sec)
+  https://pi-recovery-261202-r-d1f5830a-agent.woeinvests.workers.dev
+Current Version ID: ae649b72-3559-4518-a9bb-3aca3104f09b

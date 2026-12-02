@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-02T11:13:20.281937+00:00",
+  "body": {
+    "errors": [],
+    "messages": [],
+    "result": {
+      "deployments": [
+        {
+          "annotations": {
+            "workers/message": "Pi recovery completion 9a188894aa5d862a049ad857...",
+            "workers/triggered_by": "upload"
+          },
+          "author_email": "woeinvests@gmail.com",
+          "created_on": "2026-12-02T11:09:10.595527Z",
+          "id": "0208a9bf-05b2-4020-a901-477bf9d2c80d",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "versions": [
+            {
+              "percentage": 100,
+              "version_id": "ae649b72-3559-4518-a9bb-3aca3104f09b"
+            }
+          ]
+        }
+      ]
+    },
+    "result_info": {
+      "count": 1,
+      "page": 1,
+      "per_page": 10,
+      "total_count": 1,
+      "total_pages": 1
+    },
+    "success": true
+  },
+  "bodySha256": "80b41248fb7bb8eb786b71996e8903d94a9bf18f90b5ed9bba87c7c4802f942c",
+  "finishedAt": "2026-12-02T11:13:21.326576+00:00",
+  "headers": {
+    "cf-ray": "a639e6ce0c21f469-MAN",
+    "content-type": "application/json; charset=UTF-8",
+    "date": "Wed, 02 Dec 2026 11:13:19 GMT"
+  },
+  "httpStatus": 200,
+  "method": "GET",
+  "resource": "pi-recovery-261202-r-d1f5830a-agent/deployments"
+}

@@ -1,0 +1,127 @@
+{
+  "at": "2026-12-02T11:13:16.306148+00:00",
+  "body": {
+    "errors": [],
+    "messages": [],
+    "result": {
+      "annotations": {
+        "workers/message": "Pi recovery completion 9a188894aa5d862a049ad8577b4fa7f342d37083",
+        "workers/tag": "9a188894aa5d",
+        "workers/triggered_by": "upload"
+      },
+      "id": "ae649b72-3559-4518-a9bb-3aca3104f09b",
+      "metadata": {
+        "author_email": "woeinvests@gmail.com",
+        "author_id": "fa390983093cc2327f6d375158e5d8cd",
+        "created_on": "2026-12-02T11:09:10.595527Z",
+        "has_preview": false,
+        "source": "wrangler"
+      },
+      "number": 1,
+      "resources": {
+        "bindings": [
+          {
+            "name": "CF_VERSION_METADATA",
+            "type": "version_metadata"
+          },
+          {
+            "name": "LAB_CONTROL_TOKEN",
+            "type": "secret_text"
+          },
+          {
+            "name": "LAB_EFFECT_EXPIRES_AT",
+            "text": "2026-12-02T13:56:50+00:00",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_HOSTED",
+            "text": "true",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_OPERATION_ID",
+            "text": "lab-20261202-receipt-d1f5830a",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_RECONCILE_FROM",
+            "text": "1796208950",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_RECOVERY_COMPLETION",
+            "text": "true",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_SCENARIO",
+            "text": "receipt",
+            "type": "plain_text"
+          },
+          {
+            "class_name": "PaymentAgent",
+            "name": "PAYMENT_AGENT",
+            "namespace_id": "27944a687c8d48a0abec82161de54dde",
+            "type": "durable_object_namespace"
+          },
+          {
+            "name": "STRIPE_API_VERSION",
+            "text": "2026-11-18.endive",
+            "type": "plain_text"
+          },
+          {
+            "environment": "production",
+            "name": "STRIPE_GATEWAY",
+            "service": "pi-recovery-261202-r-d1f5830a-gateway",
+            "type": "service"
+          },
+          {
+            "name": "STRIPE_TEST_GATEWAY_URL",
+            "text": "https://gateway.internal",
+            "type": "plain_text"
+          }
+        ],
+        "script": {
+          "etag": "cfc8882111d3464f17d7e8c0ca1bf34d401767fa05036e46dcb5725662456d90",
+          "handlers": [
+            "fetch"
+          ],
+          "last_deployed_from": "wrangler",
+          "named_handlers": [
+            {
+              "handlers": [
+                "class"
+              ],
+              "name": "PaymentAgent"
+            },
+            {
+              "handlers": [
+                "class"
+              ],
+              "name": "narratePaymentState"
+            }
+          ]
+        },
+        "script_runtime": {
+          "compatibility_date": "2026-10-22",
+          "compatibility_flags": [
+            "nodejs_compat"
+          ],
+          "migration_tag": "v1",
+          "usage_model": "standard"
+        }
+      }
+    },
+    "success": true
+  },
+  "bodySha256": "b4fa80dffa5957113225c7bfbbdf67fcd44bf39b0b756c089935fa7af14a8cc6",
+  "finishedAt": "2026-12-02T11:13:17.390754+00:00",
+  "headers": {
+    "cf-ray": "a639e6b76d27eb17-MAN",
+    "content-type": "application/json; charset=UTF-8",
+    "date": "Wed, 02 Dec 2026 11:13:16 GMT"
+  },
+  "httpStatus": 200,
+  "method": "GET",
+  "resource": "pi-recovery-261202-r-d1f5830a-agent/versions/ae649b72-3559-4518-a9bb-3aca3104f09b"
+}

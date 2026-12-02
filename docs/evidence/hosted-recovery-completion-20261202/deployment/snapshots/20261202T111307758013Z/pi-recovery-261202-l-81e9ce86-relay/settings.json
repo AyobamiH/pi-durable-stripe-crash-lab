@@ -1,0 +1,80 @@
+{
+  "at": "2026-12-02T11:13:21.332212+00:00",
+  "body": {
+    "errors": [],
+    "messages": [],
+    "result": {
+      "annotations": {
+        "workers/message": "Pi recovery completion 9a188894aa5d862a049ad8577b4fa7f342d37083",
+        "workers/tag": "9a188894aa5d",
+        "workers/triggered_by": "upload"
+      },
+      "bindings": [
+        {
+          "name": "CF_VERSION_METADATA",
+          "type": "version_metadata"
+        },
+        {
+          "name": "LAB_EFFECT_EXPIRES_AT",
+          "text": "2026-12-02T13:56:50+00:00",
+          "type": "plain_text"
+        },
+        {
+          "name": "LAB_OPERATION_ID",
+          "text": "lab-20261202-response-loss-81e9ce86",
+          "type": "plain_text"
+        },
+        {
+          "name": "LAB_RECONCILE_FROM",
+          "text": "1796208950",
+          "type": "plain_text"
+        },
+        {
+          "name": "LAB_RECOVERY_COMPLETION",
+          "text": "true",
+          "type": "plain_text"
+        },
+        {
+          "name": "LAB_SCENARIO",
+          "text": "response-loss",
+          "type": "plain_text"
+        },
+        {
+          "class_name": "ResponseLossWitness",
+          "name": "RESPONSE_LOSS_WITNESS",
+          "namespace_id": "ef3c2fff881d422786181eebfb8febb2",
+          "type": "durable_object_namespace"
+        },
+        {
+          "name": "STRIPE_API_VERSION",
+          "text": "2026-11-18.endive",
+          "type": "plain_text"
+        },
+        {
+          "name": "STRIPE_TEST_SECRET_KEY",
+          "type": "secret_text"
+        }
+      ],
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "logpush": false,
+      "placement": {},
+      "tags": [],
+      "tail_consumers": [],
+      "usage_model": "standard"
+    },
+    "success": true
+  },
+  "bodySha256": "9bdd913d6a1531f3a89c38a194df037a3ff10476dd511458ba6ba444547054fc",
+  "finishedAt": "2026-12-02T11:13:22.511294+00:00",
+  "headers": {
+    "cf-ray": "a639e6d41fbc0ab7-MAN",
+    "content-type": "application/json; charset=UTF-8",
+    "date": "Wed, 02 Dec 2026 11:13:20 GMT"
+  },
+  "httpStatus": 200,
+  "method": "GET",
+  "resource": "pi-recovery-261202-l-81e9ce86-relay/settings"
+}

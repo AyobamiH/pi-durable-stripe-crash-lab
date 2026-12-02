@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "validation": "offline archive integrity and cross-file consistency",
+  "evidenceSourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+  "filesChecked": 45,
+  "checks": 250,
+  "sourceArchive": "archive/2026-10-22",
+  "currentRuntimeVerified": false,
+  "providerRequestsMade": 0,
+  "independentThirdPartyAudit": false,
+  "qualifications": [
+    "Hosted original assertion failure retained; same-operation readback passed.",
+    "Webhook businessConsequences is a stored marker, not measured downstream fulfilment.",
+    "Hashes and consistency do not authenticate provider history."
+  ]
+}

@@ -1,0 +1,328 @@
+--c80d48999d434341d49864b1038817e1f5b6b45a1899933155372c7ab66f
+Content-Disposition: form-data; name="hosted-gateway.js"; filename="hosted-gateway.js"
+Content-Type: application/javascript+module
+
+var __defProp = Object.defineProperty;
+var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
+
+// ../../src/hosted-gateway.ts
+import { DurableObject } from "cloudflare:workers";
+var ACCOUNT = "acct_1QNKKrGbPfXt7ec5";
+var emptyLedger = /* @__PURE__ */ __name(() => ({ gatewayRequests: 0, stripeCreateRequests: 0, accepted: {} }), "emptyLedger");
+var PaymentLedger = class extends DurableObject {
+  static {
+    __name(this, "PaymentLedger");
+  }
+  instanceId = crypto.randomUUID();
+  get completion() {
+    return this.env.LAB_RECOVERY_COMPLETION === "true";
+  }
+  headers() {
+    if (!/^sk_test_[A-Za-z0-9]{16,}$/.test(this.env.STRIPE_TEST_SECRET_KEY ?? "")) {
+      throw new Error("Test credential unavailable");
+    }
+    const headers = { authorization: "Bearer " + this.env.STRIPE_TEST_SECRET_KEY };
+    if (this.completion) {
+      if (this.env.STRIPE_API_VERSION !== "2026-11-18.endive") throw new Error("Unpinned Stripe API version");
+      headers["Stripe-Version"] = this.env.STRIPE_API_VERSION;
+    }
+    return headers;
+  }
+  async readStripe(route) {
+    const response = await fetch("https://api.stripe.com/v1/" + route, {
+      headers: this.headers(),
+      redirect: "manual",
+      signal: AbortSignal.timeout(1e4)
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error("Stripe GET " + route.split("?")[0] + " HTTP " + response.status);
+    return {
+      body,
+      requestId: response.headers.get("request-id"),
+      requestApiVersion: this.env.STRIPE_API_VERSION ?? null,
+      responseApiVersion: response.headers.get("stripe-version"),
+      observedAt: (/* @__PURE__ */ new Date()).toISOString()
+    };
+  }
+  async verifyAccount() {
+    const account = await this.readStripe("account");
+    const balance = await this.readStripe("balance");
+    if (account.body.id !== ACCOUNT || balance.body.livemode !== false) throw new Error("Wrong account or mode");
+    const verified = {
+      accountId: ACCOUNT,
+      livemode: false,
+      observedAt: (/* @__PURE__ */ new Date()).toISOString(),
+      accountRequestId: account.requestId,
+      balanceRequestId: balance.requestId,
+      requestApiVersion: this.env.STRIPE_API_VERSION ?? null
+    };
+    await this.ctx.storage.put("accountVerification", verified);
+    return verified;
+  }
+  async state() {
+    return {
+      mode: "stripe-test",
+      instanceId: this.instanceId,
+      ...await this.ctx.storage.get("ledger") ?? emptyLedger(),
+      credentialConfigured: /^sk_test_[A-Za-z0-9]{16,}$/.test(this.env.STRIPE_TEST_SECRET_KEY ?? ""),
+      diagnostic: await this.ctx.storage.get("diagnostic") ?? null,
+      accountVerification: await this.ctx.storage.get("accountVerification") ?? null,
+      reconciliation: await this.ctx.storage.get("reconciliation") ?? null
+    };
+  }
+  provenPayment(payment) {
+    return payment.livemode === false && payment.amount === 100 && payment.currency === "gbp" && payment.status === "succeeded" && typeof payment.id === "string" && /^pi_[A-Za-z0-9]+$/.test(payment.id) && (!this.completion || payment.amount_received === 100 && payment.metadata?.lab_operation === this.env.LAB_OPERATION_ID);
+  }
+  receipt(payment, requestId, responseApiVersion) {
+    return {
+      operationId: this.env.LAB_OPERATION_ID,
+      id: payment.id,
+      status: "succeeded",
+      mode: "stripe-test",
+      livemode: false,
+      amount: payment.amount,
+      amountReceived: payment.amount_received,
+      currency: payment.currency,
+      requestId,
+      requestApiVersion: this.env.STRIPE_API_VERSION ?? null,
+      responseApiVersion
+    };
+  }
+  async reconcile() {
+    const operationId = this.env.LAB_OPERATION_ID;
+    const initial = await this.ctx.storage.get("ledger") ?? emptyLedger();
+    if (!initial.accepted[operationId] || initial.stripeCreateRequests !== 1) {
+      return Response.json({ error: "No attempted operation to reconcile" }, { status: 409 });
+    }
+    const evidence = {
+      operationId,
+      startedAt: (/* @__PURE__ */ new Date()).toISOString(),
+      method: "GET",
+      complete: false,
+      outcome: "unknown",
+      pages: [],
+      matches: []
+    };
+    try {
+      evidence.account = await this.verifyAccount();
+      const from = Number(this.env.LAB_RECONCILE_FROM);
+      const to = Math.floor(Date.now() / 1e3);
+      if (!Number.isSafeInteger(from) || from < 1 || from > to || to - from > 86400) {
+        throw new Error("Invalid bounded reconciliation window");
+      }
+      evidence.window = { createdGte: from, createdLte: to };
+      const pages = [];
+      const matches = [];
+      let matchingPage;
+      const seen = /* @__PURE__ */ new Set();
+      let cursor;
+      let complete = false;
+      for (let page = 0; page < 100; page++) {
+        const query = new URLSearchParams({ limit: "100", "created[gte]": String(from), "created[lte]": String(to) });
+        if (cursor) query.set("starting_after", cursor);
+        const readback = await this.readStripe("payment_intents?" + query);
+        const body = readback.body;
+        if (body.object !== "list" || !Array.isArray(body.data) || typeof body.has_more !== "boolean") {
+          throw new Error("Invalid provider enumeration");
+        }
+        pages.push({
+          page,
+          request: Object.fromEntries(query),
+          requestId: readback.requestId,
+          requestApiVersion: readback.requestApiVersion,
+          responseApiVersion: readback.responseApiVersion,
+          observedAt: readback.observedAt,
+          count: body.data.length,
+          hasMore: body.has_more,
+          firstId: body.data.at(0)?.id ?? null,
+          lastId: body.data.at(-1)?.id ?? null
+        });
+        evidence.pages = pages;
+        for (const payment2 of body.data) {
+          if (!payment2.id || seen.has(payment2.id) || !Number.isInteger(payment2.created) || payment2.created < from || payment2.created > to || payment2.livemode !== false) {
+            throw new Error("Invalid, repeated or out-of-scope provider page");
+          }
+          seen.add(payment2.id);
+          if (payment2.metadata?.lab_operation === operationId) {
+            matches.push(payment2);
+            matchingPage = pages.at(-1);
+          }
+        }
+        evidence.matches = matches;
+        if (!body.has_more) {
+          complete = true;
+          break;
+        }
+        const next = body.data.at(-1)?.id;
+        if (!next || next === cursor) throw new Error("Non-progressing provider pagination");
+        cursor = next;
+      }
+      if (!complete) throw new Error("Incomplete provider enumeration");
+      evidence.complete = true;
+      evidence.scanned = seen.size;
+      if (matches.length !== 1 || !this.provenPayment(matches[0])) {
+        throw new Error("Exactly one successful fixed-scope PaymentIntent not proven");
+      }
+      const payment = matches[0];
+      const priorId = initial.accepted[operationId].id;
+      if (priorId !== null && priorId !== payment.id) throw new Error("Existing receipt disagrees with provider");
+      const receipt = this.receipt(payment, matchingPage.requestId, matchingPage.responseApiVersion);
+      await this.ctx.storage.transaction(async (txn) => {
+        const latest = await txn.get("ledger");
+        if (latest.stripeCreateRequests !== 1 || !latest.accepted[operationId] || latest.accepted[operationId].id !== null && latest.accepted[operationId].id !== payment.id) {
+          throw new Error("Operation changed during reconciliation");
+        }
+        latest.accepted[operationId] = receipt;
+        await txn.put("ledger", latest);
+      });
+      evidence.outcome = "succeeded";
+    } catch (error) {
+      evidence.error = error instanceof Error ? error.message : "Readback unavailable";
+    }
+    evidence.finishedAt = (/* @__PURE__ */ new Date()).toISOString();
+    await this.ctx.storage.put("reconciliation", evidence);
+    return Response.json(await this.state());
+  }
+  async fetch(request) {
+    const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname === "/state") {
+      let preflight;
+      if (url.searchParams.get("preflight") === "1") {
+        try {
+          preflight = await this.verifyAccount();
+        } catch (error) {
+          preflight = { error: error instanceof Error ? error.message : "Unknown error" };
+        }
+      }
+      return Response.json({ ...await this.state(), preflight });
+    }
+    if (this.completion && request.method === "GET" && url.pathname === "/reconcile") return this.reconcile();
+    if (this.completion && request.method === "GET" && url.pathname === "/fault-witness") {
+      if (!this.env.STRIPE_FAULT_RELAY) return Response.json({ error: "No response-loss relay" }, { status: 404 });
+      return this.env.STRIPE_FAULT_RELAY.fetch("https://relay.internal/witness");
+    }
+    if (this.completion && request.method === "POST" && url.pathname === "/crash") {
+      const ledger = await this.ctx.storage.get("ledger");
+      if (ledger?.stripeCreateRequests !== 1) return Response.json({ error: "No attempted operation" }, { status: 409 });
+      this.ctx.abort("Intentional payment ledger crash after attempted provider request");
+    }
+    if (request.method !== "POST" || url.pathname !== "/payment") return new Response("Not found", { status: 404 });
+    const payload = await request.json();
+    if (payload.operationId !== this.env.LAB_OPERATION_ID || payload.amount !== 100 || payload.currency !== "gbp") {
+      return Response.json({ error: "Outside fixed single-operation scope" }, { status: 403 });
+    }
+    const operationId = this.env.LAB_OPERATION_ID;
+    const admission = await this.ctx.storage.transaction(async (txn) => {
+      const current = await txn.get("ledger") ?? emptyLedger();
+      current.gatewayRequests++;
+      const prior = current.accepted[operationId];
+      if (prior) {
+        await txn.put("ledger", current);
+        return { prior };
+      }
+      current.accepted[operationId] = { operationId, status: "attempt_committed", id: null, mode: "stripe-test", livemode: false };
+      await txn.put("ledger", current);
+      return { prior: null };
+    });
+    if (admission.prior) return Response.json(admission.prior, { status: admission.prior.status === "succeeded" ? 200 : 409 });
+    try {
+      if (this.completion) {
+        const expires = Date.parse(this.env.LAB_EFFECT_EXPIRES_AT ?? "");
+        if (!Number.isFinite(expires) || Date.now() >= expires) throw new Error("Test dispatch window closed");
+        if (!["receipt", "response-loss"].includes(this.env.LAB_SCENARIO ?? "")) throw new Error("Invalid scenario");
+        if (this.env.LAB_SCENARIO === "response-loss" !== Boolean(this.env.STRIPE_FAULT_RELAY)) throw new Error("Relay scope mismatch");
+      }
+      const headers = this.headers();
+      await this.verifyAccount();
+      if (this.completion && Date.now() >= Date.parse(this.env.LAB_EFFECT_EXPIRES_AT)) throw new Error("Test dispatch window closed after preflight");
+      await this.ctx.storage.transaction(async (txn) => {
+        const current = await txn.get("ledger");
+        if (current.stripeCreateRequests !== 0 || current.accepted[operationId]?.status !== "attempt_committed") {
+          throw new Error("Stripe attempt already reserved or admission changed");
+        }
+        current.stripeCreateRequests = 1;
+        await txn.put("ledger", current);
+      });
+      let data;
+      let requestId;
+      let responseApiVersion;
+      if (this.env.STRIPE_FAULT_RELAY) {
+        const responsePromise = this.env.STRIPE_FAULT_RELAY.fetch(new Request("https://relay.internal/payment", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload)
+        })).then(async (response) => {
+          const body = await response.json();
+          if (!response.ok) throw new Error("Relay HTTP " + response.status);
+          return { body, requestId: response.headers.get("request-id"), responseApiVersion: response.headers.get("stripe-version") };
+        });
+        this.ctx.waitUntil(responsePromise.then(() => void 0, () => void 0));
+        let timer;
+        try {
+          const response = await Promise.race([responsePromise, new Promise((_, reject) => {
+            timer = setTimeout(() => reject(new Error("Controlled response-loss deadline exceeded after 3000ms")), 3e3);
+          })]);
+          data = response.body;
+          requestId = response.requestId;
+          responseApiVersion = response.responseApiVersion;
+        } finally {
+          if (timer !== void 0) clearTimeout(timer);
+        }
+      } else {
+        const response = await fetch("https://api.stripe.com/v1/payment_intents", {
+          method: "POST",
+          redirect: "manual",
+          signal: AbortSignal.timeout(15e3),
+          headers: { ...headers, "content-type": "application/x-www-form-urlencoded", "idempotency-key": "pi-crash-hosted-v1-" + operationId },
+          body: new URLSearchParams({
+            amount: "100",
+            currency: "gbp",
+            payment_method: "pm_card_visa",
+            confirm: "true",
+            "automatic_payment_methods[enabled]": "true",
+            "automatic_payment_methods[allow_redirects]": "never",
+            "metadata[lab_operation]": operationId
+          })
+        });
+        data = await response.json();
+        if (!response.ok) throw new Error("Payment POST HTTP " + response.status);
+        requestId = response.headers.get("request-id");
+        responseApiVersion = response.headers.get("stripe-version");
+      }
+      if (!this.provenPayment(data)) throw new Error("Payment unproven");
+      const receipt = this.receipt(data, requestId, responseApiVersion);
+      await this.ctx.storage.transaction(async (txn) => {
+        const latest = await txn.get("ledger");
+        latest.accepted[operationId] = receipt;
+        await txn.put("ledger", latest);
+      });
+      return Response.json(receipt);
+    } catch (error) {
+      const latest = await this.ctx.storage.get("ledger");
+      await this.ctx.storage.put("diagnostic", {
+        stage: latest.stripeCreateRequests === 0 ? "before_payment_request" : "payment_request_attempted",
+        at: (/* @__PURE__ */ new Date()).toISOString(),
+        error: error instanceof Error ? error.message : "Unknown error"
+      });
+      return Response.json({ error: "Outcome uncertain or rejected; no automatic retry" }, { status: 502 });
+    }
+  }
+};
+var hosted_gateway_default = {
+  async fetch(request, env) {
+    if (!/^lab-[a-z0-9-]{1,70}$/.test(env.LAB_OPERATION_ID ?? "")) return new Response("Disabled", { status: 503 });
+    return env.PAYMENT_LEDGER.getByName(env.LAB_OPERATION_ID).fetch(request);
+  }
+};
+export {
+  PaymentLedger,
+  hosted_gateway_default as default
+};
+//# sourceMappingURL=hosted-gateway.js.map
+
+--c80d48999d434341d49864b1038817e1f5b6b45a1899933155372c7ab66f
+Content-Disposition: form-data; name="hosted-gateway.js.map"; filename="hosted-gateway.js.map"
+Content-Type: application/source-map
+
+{"version":3,"file":"hosted-gateway.js","sourceRoot":"/home/johnh/.local/share/agent-worktrees/pi-durable-stripe-lab/hosted-recovery-completion-20261202/.evidence/completion-builds/response-loss-gateway","sources":["src/hosted-gateway.ts"],"sourcesContent":["import { DurableObject } from \"cloudflare:workers\";\n\ninterface Env {\n  PAYMENT_LEDGER: DurableObjectNamespace\u003cPaymentLedger\u003e;\n  STRIPE_TEST_SECRET_KEY: string;\n  LAB_OPERATION_ID: string;\n  LAB_RECOVERY_COMPLETION?: string;\n  LAB_SCENARIO?: string;\n  LAB_EFFECT_EXPIRES_AT?: string;\n  LAB_RECONCILE_FROM?: string;\n  STRIPE_API_VERSION?: string;\n  STRIPE_FAULT_RELAY?: Fetcher;\n}\ntype Receipt = {\n  operationId: string; status: string; id: string | null; mode: string; livemode: false;\n  amount?: number; amountReceived?: number; currency?: string;\n  requestId?: string | null; requestApiVersion?: string | null; responseApiVersion?: string | null;\n};\ntype Ledger = { gatewayRequests: number; stripeCreateRequests: number; accepted: Record\u003cstring, Receipt\u003e };\ntype Payment = {\n  id?: string; amount?: number; amount_received?: number; currency?: string;\n  livemode?: boolean; status?: string; metadata?: Record\u003cstring, string\u003e; created?: number;\n};\nconst ACCOUNT = \"acct_1QNKKrGbPfXt7ec5\";\nconst emptyLedger = (): Ledger =\u003e ({ gatewayRequests: 0, stripeCreateRequests: 0, accepted: {} });\n\nexport class PaymentLedger extends DurableObject\u003cEnv\u003e {\n  readonly instanceId = crypto.randomUUID();\n  get completion() { return this.env.LAB_RECOVERY_COMPLETION === \"true\"; }\n\n  private headers(): Record\u003cstring, string\u003e {\n    if (!/^sk_test_[A-Za-z0-9]{16,}$/.test(this.env.STRIPE_TEST_SECRET_KEY ?? \"\")) {\n      throw new Error(\"Test credential unavailable\");\n    }\n    const headers: Record\u003cstring, string\u003e = { authorization: \"Bearer \" + this.env.STRIPE_TEST_SECRET_KEY };\n    if (this.completion) {\n      if (this.env.STRIPE_API_VERSION !== \"2026-11-18.endive\") throw new Error(\"Unpinned Stripe API version\");\n      headers[\"Stripe-Version\"] = this.env.STRIPE_API_VERSION;\n    }\n    return headers;\n  }\n\n  private async readStripe(route: string) {\n    const response = await fetch(\"https://api.stripe.com/v1/\" + route, {\n      headers: this.headers(), redirect: \"manual\", signal: AbortSignal.timeout(10000)\n    });\n    const body = await response.json() as Record\u003cstring, unknown\u003e;\n    if (!response.ok) throw new Error(\"Stripe GET \" + route.split(\"?\")[0] + \" HTTP \" + response.status);\n    return { body, requestId: response.headers.get(\"request-id\"),\n      requestApiVersion: this.env.STRIPE_API_VERSION ?? null,\n      responseApiVersion: response.headers.get(\"stripe-version\"), observedAt: new Date().toISOString() };\n  }\n\n  private async verifyAccount() {\n    const account = await this.readStripe(\"account\");\n    const balance = await this.readStripe(\"balance\");\n    if (account.body.id !== ACCOUNT || balance.body.livemode !== false) throw new Error(\"Wrong account or mode\");\n    const verified = { accountId: ACCOUNT, livemode: false, observedAt: new Date().toISOString(),\n      accountRequestId: account.requestId, balanceRequestId: balance.requestId,\n      requestApiVersion: this.env.STRIPE_API_VERSION ?? null };\n    await this.ctx.storage.put(\"accountVerification\", verified);\n    return verified;\n  }\n\n  private async state() {\n    return { mode: \"stripe-test\", instanceId: this.instanceId,\n      ...((await this.ctx.storage.get\u003cLedger\u003e(\"ledger\")) ?? emptyLedger()),\n      credentialConfigured: /^sk_test_[A-Za-z0-9]{16,}$/.test(this.env.STRIPE_TEST_SECRET_KEY ?? \"\"),\n      diagnostic: (await this.ctx.storage.get(\"diagnostic\")) ?? null,\n      accountVerification: (await this.ctx.storage.get(\"accountVerification\")) ?? null,\n      reconciliation: (await this.ctx.storage.get(\"reconciliation\")) ?? null };\n  }\n\n  private provenPayment(payment: Payment) {\n    return payment.livemode === false \u0026\u0026 payment.amount === 100 \u0026\u0026 payment.currency === \"gbp\" \u0026\u0026\n      payment.status === \"succeeded\" \u0026\u0026 typeof payment.id === \"string\" \u0026\u0026 /^pi_[A-Za-z0-9]+$/.test(payment.id) \u0026\u0026\n      (!this.completion || (payment.amount_received === 100 \u0026\u0026 payment.metadata?.lab_operation === this.env.LAB_OPERATION_ID));\n  }\n\n  private receipt(payment: Payment, requestId: string | null, responseApiVersion: string | null): Receipt {\n    return { operationId: this.env.LAB_OPERATION_ID, id: payment.id!, status: \"succeeded\", mode: \"stripe-test\",\n      livemode: false, amount: payment.amount, amountReceived: payment.amount_received, currency: payment.currency,\n      requestId, requestApiVersion: this.env.STRIPE_API_VERSION ?? null, responseApiVersion };\n  }\n\n  private async reconcile(): Promise\u003cResponse\u003e {\n    const operationId = this.env.LAB_OPERATION_ID;\n    const initial = (await this.ctx.storage.get\u003cLedger\u003e(\"ledger\")) ?? emptyLedger();\n    if (!initial.accepted[operationId] || initial.stripeCreateRequests !== 1) {\n      return Response.json({ error: \"No attempted operation to reconcile\" }, { status: 409 });\n    }\n    const evidence: Record\u003cstring, unknown\u003e = { operationId, startedAt: new Date().toISOString(),\n      method: \"GET\", complete: false, outcome: \"unknown\", pages: [], matches: [] };\n    try {\n      evidence.account = await this.verifyAccount();\n      const from = Number(this.env.LAB_RECONCILE_FROM);\n      const to = Math.floor(Date.now() / 1000);\n      if (!Number.isSafeInteger(from) || from \u003c 1 || from \u003e to || to - from \u003e 86400) {\n        throw new Error(\"Invalid bounded reconciliation window\");\n      }\n      evidence.window = { createdGte: from, createdLte: to };\n      const pages: Array\u003cRecord\u003cstring, unknown\u003e\u003e = [];\n      const matches: Payment[] = [];\n      let matchingPage: Record\u003cstring, unknown\u003e | undefined;\n      const seen = new Set\u003cstring\u003e();\n      let cursor: string | undefined;\n      let complete = false;\n      for (let page = 0; page \u003c 100; page++) {\n        const query = new URLSearchParams({ limit: \"100\", \"created[gte]\": String(from), \"created[lte]\": String(to) });\n        if (cursor) query.set(\"starting_after\", cursor);\n        const readback = await this.readStripe(\"payment_intents?\" + query);\n        const body = readback.body as { data?: Payment[]; has_more?: boolean; object?: string };\n        if (body.object !== \"list\" || !Array.isArray(body.data) || typeof body.has_more !== \"boolean\") {\n          throw new Error(\"Invalid provider enumeration\");\n        }\n        pages.push({ page, request: Object.fromEntries(query), requestId: readback.requestId,\n          requestApiVersion: readback.requestApiVersion, responseApiVersion: readback.responseApiVersion,\n          observedAt: readback.observedAt, count: body.data.length, hasMore: body.has_more,\n          firstId: body.data.at(0)?.id ?? null, lastId: body.data.at(-1)?.id ?? null });\n        evidence.pages = pages;\n        for (const payment of body.data) {\n          if (!payment.id || seen.has(payment.id) || !Number.isInteger(payment.created) ||\n              payment.created! \u003c from || payment.created! \u003e to || payment.livemode !== false) {\n            throw new Error(\"Invalid, repeated or out-of-scope provider page\");\n          }\n          seen.add(payment.id);\n          if (payment.metadata?.lab_operation === operationId) { matches.push(payment); matchingPage = pages.at(-1); }\n        }\n        evidence.matches = matches;\n        if (!body.has_more) { complete = true; break; }\n        const next = body.data.at(-1)?.id;\n        if (!next || next === cursor) throw new Error(\"Non-progressing provider pagination\");\n        cursor = next;\n      }\n      if (!complete) throw new Error(\"Incomplete provider enumeration\");\n      evidence.complete = true;\n      evidence.scanned = seen.size;\n      if (matches.length !== 1 || !this.provenPayment(matches[0])) {\n        throw new Error(\"Exactly one successful fixed-scope PaymentIntent not proven\");\n      }\n      const payment = matches[0];\n      const priorId = initial.accepted[operationId].id;\n      if (priorId !== null \u0026\u0026 priorId !== payment.id) throw new Error(\"Existing receipt disagrees with provider\");\n      const receipt = this.receipt(payment, matchingPage!.requestId as string | null, matchingPage!.responseApiVersion as string | null);\n      await this.ctx.storage.transaction(async txn =\u003e {\n        const latest = (await txn.get\u003cLedger\u003e(\"ledger\"))!;\n        if (latest.stripeCreateRequests !== 1 || !latest.accepted[operationId] ||\n            (latest.accepted[operationId].id !== null \u0026\u0026 latest.accepted[operationId].id !== payment.id)) {\n          throw new Error(\"Operation changed during reconciliation\");\n        }\n        latest.accepted[operationId] = receipt;\n        await txn.put(\"ledger\", latest);\n      });\n      evidence.outcome = \"succeeded\";\n    } catch (error) {\n      evidence.error = error instanceof Error ? error.message : \"Readback unavailable\";\n      // Unavailable, empty or ambiguous readback never authorises another POST.\n    }\n    evidence.finishedAt = new Date().toISOString();\n    await this.ctx.storage.put(\"reconciliation\", evidence);\n    return Response.json(await this.state());\n  }\n\n  async fetch(request: Request): Promise\u003cResponse\u003e {\n    const url = new URL(request.url);\n    if (request.method === \"GET\" \u0026\u0026 url.pathname === \"/state\") {\n      let preflight;\n      if (url.searchParams.get(\"preflight\") === \"1\") {\n        try { preflight = await this.verifyAccount(); }\n        catch (error) { preflight = { error: error instanceof Error ? error.message : \"Unknown error\" }; }\n      }\n      return Response.json({ ...await this.state(), preflight });\n    }\n    if (this.completion \u0026\u0026 request.method === \"GET\" \u0026\u0026 url.pathname === \"/reconcile\") return this.reconcile();\n    if (this.completion \u0026\u0026 request.method === \"GET\" \u0026\u0026 url.pathname === \"/fault-witness\") {\n      if (!this.env.STRIPE_FAULT_RELAY) return Response.json({ error: \"No response-loss relay\" }, { status: 404 });\n      return this.env.STRIPE_FAULT_RELAY.fetch(\"https://relay.internal/witness\");\n    }\n    if (this.completion \u0026\u0026 request.method === \"POST\" \u0026\u0026 url.pathname === \"/crash\") {\n      const ledger = await this.ctx.storage.get\u003cLedger\u003e(\"ledger\");\n      if (ledger?.stripeCreateRequests !== 1) return Response.json({ error: \"No attempted operation\" }, { status: 409 });\n      this.ctx.abort(\"Intentional payment ledger crash after attempted provider request\");\n    }\n    if (request.method !== \"POST\" || url.pathname !== \"/payment\") return new Response(\"Not found\", { status: 404 });\n    const payload = await request.json() as { operationId?: string; amount?: number; currency?: string };\n    if (payload.operationId !== this.env.LAB_OPERATION_ID || payload.amount !== 100 || payload.currency !== \"gbp\") {\n      return Response.json({ error: \"Outside fixed single-operation scope\" }, { status: 403 });\n    }\n    const operationId = this.env.LAB_OPERATION_ID;\n    const admission = await this.ctx.storage.transaction(async txn =\u003e {\n      const current = (await txn.get\u003cLedger\u003e(\"ledger\")) ?? emptyLedger();\n      current.gatewayRequests++;\n      const prior = current.accepted[operationId];\n      if (prior) { await txn.put(\"ledger\", current); return { prior }; }\n      current.accepted[operationId] = { operationId, status: \"attempt_committed\", id: null, mode: \"stripe-test\", livemode: false };\n      await txn.put(\"ledger\", current);\n      return { prior: null };\n    });\n    if (admission.prior) return Response.json(admission.prior, { status: admission.prior.status === \"succeeded\" ? 200 : 409 });\n    try {\n      if (this.completion) {\n        const expires = Date.parse(this.env.LAB_EFFECT_EXPIRES_AT ?? \"\");\n        if (!Number.isFinite(expires) || Date.now() \u003e= expires) throw new Error(\"Test dispatch window closed\");\n        if (![\"receipt\", \"response-loss\"].includes(this.env.LAB_SCENARIO ?? \"\")) throw new Error(\"Invalid scenario\");\n        if ((this.env.LAB_SCENARIO === \"response-loss\") !== Boolean(this.env.STRIPE_FAULT_RELAY)) throw new Error(\"Relay scope mismatch\");\n      }\n      const headers = this.headers();\n      await this.verifyAccount();\n      if (this.completion \u0026\u0026 Date.now() \u003e= Date.parse(this.env.LAB_EFFECT_EXPIRES_AT!)) throw new Error(\"Test dispatch window closed after preflight\");\n      await this.ctx.storage.transaction(async txn =\u003e {\n        const current = (await txn.get\u003cLedger\u003e(\"ledger\"))!;\n        if (current.stripeCreateRequests !== 0 || current.accepted[operationId]?.status !== \"attempt_committed\") {\n          throw new Error(\"Stripe attempt already reserved or admission changed\");\n        }\n        current.stripeCreateRequests = 1;\n        await txn.put(\"ledger\", current);\n      });\n      let data: Payment;\n      let requestId: string | null;\n      let responseApiVersion: string | null;\n      if (this.env.STRIPE_FAULT_RELAY) {\n        // The relay performs a real Stripe POST and withholds its response.\n        // The controller receives neither the receipt nor the witness's ID.\n        const responsePromise = this.env.STRIPE_FAULT_RELAY.fetch(new Request(\"https://relay.internal/payment\", {\n          method: \"POST\", headers: { \"content-type\": \"application/json\" }, body: JSON.stringify(payload)\n        })).then(async response =\u003e {\n          const body = await response.json() as Payment;\n          if (!response.ok) throw new Error(\"Relay HTTP \" + response.status);\n          return { body, requestId: response.headers.get(\"request-id\"), responseApiVersion: response.headers.get(\"stripe-version\") };\n        });\n        this.ctx.waitUntil(responsePromise.then(() =\u003e undefined, () =\u003e undefined));\n        let timer: ReturnType\u003ctypeof setTimeout\u003e | undefined;\n        try {\n          const response = await Promise.race([responsePromise, new Promise\u003cnever\u003e((_, reject) =\u003e {\n            timer = setTimeout(() =\u003e reject(new Error(\"Controlled response-loss deadline exceeded after 3000ms\")), 3000);\n          })]);\n          data = response.body; requestId = response.requestId; responseApiVersion = response.responseApiVersion;\n        } finally { if (timer !== undefined) clearTimeout(timer); }\n      } else {\n        const response = await fetch(\"https://api.stripe.com/v1/payment_intents\", {\n          method: \"POST\", redirect: \"manual\", signal: AbortSignal.timeout(15000),\n          headers: { ...headers, \"content-type\": \"application/x-www-form-urlencoded\", \"idempotency-key\": \"pi-crash-hosted-v1-\" + operationId },\n          body: new URLSearchParams({ amount: \"100\", currency: \"gbp\", payment_method: \"pm_card_visa\", confirm: \"true\",\n            \"automatic_payment_methods[enabled]\": \"true\", \"automatic_payment_methods[allow_redirects]\": \"never\", \"metadata[lab_operation]\": operationId })\n        });\n        data = await response.json() as Payment;\n        if (!response.ok) throw new Error(\"Payment POST HTTP \" + response.status);\n        requestId = response.headers.get(\"request-id\"); responseApiVersion = response.headers.get(\"stripe-version\");\n      }\n      if (!this.provenPayment(data)) throw new Error(\"Payment unproven\");\n      const receipt = this.receipt(data, requestId, responseApiVersion);\n      await this.ctx.storage.transaction(async txn =\u003e {\n        const latest = (await txn.get\u003cLedger\u003e(\"ledger\"))!;\n        latest.accepted[operationId] = receipt;\n        await txn.put(\"ledger\", latest);\n      });\n      return Response.json(receipt);\n    } catch (error) {\n      const latest = (await this.ctx.storage.get\u003cLedger\u003e(\"ledger\"))!;\n      await this.ctx.storage.put(\"diagnostic\", { stage: latest.stripeCreateRequests === 0 ? \"before_payment_request\" : \"payment_request_attempted\",\n        at: new Date().toISOString(), error: error instanceof Error ? error.message : \"Unknown error\" });\n      return Response.json({ error: \"Outcome uncertain or rejected; no automatic retry\" }, { status: 502 });\n    }\n  }\n}\nexport default {\n  async fetch(request: Request, env: Env): Promise\u003cResponse\u003e {\n    if (!/^lab-[a-z0-9-]{1,70}$/.test(env.LAB_OPERATION_ID ?? \"\")) return new Response(\"Disabled\", { status: 503 });\n    return env.PAYMENT_LEDGER.getByName(env.LAB_OPERATION_ID).fetch(request);\n  }\n};\n"],"names":["payment"],"mappings":";;;;AAAA,SAAS,qBAAqB;AAuB9B,IAAM,UAAU;AAChB,IAAM,cAAc,8BAAe,EAAE,iBAAiB,GAAG,sBAAsB,GAAG,UAAU,CAAC,EAAE,IAA3E;AAEb,IAAM,gBAAN,cAA4B,cAAmB;AAAA,EA1BtD,OA0BsD;AAAA;AAAA;AAAA,EAC3C,aAAa,OAAO,WAAW;AAAA,EACxC,IAAI,aAAa;AAAE,WAAO,KAAK,IAAI,4BAA4B;AAAA,EAAQ;AAAA,EAE/D,UAAkC;AACxC,QAAI,CAAC,6BAA6B,KAAK,KAAK,IAAI,0BAA0B,EAAE,GAAG;AAC7E,YAAM,IAAI,MAAM,6BAA6B;AAAA,IAC/C;AACA,UAAM,UAAkC,EAAE,eAAe,YAAY,KAAK,IAAI,uBAAuB;AACrG,QAAI,KAAK,YAAY;AACnB,UAAI,KAAK,IAAI,uBAAuB,oBAAqB,OAAM,IAAI,MAAM,6BAA6B;AACtG,cAAQ,gBAAgB,IAAI,KAAK,IAAI;AAAA,IACvC;AACA,WAAO;AAAA,EACT;AAAA,EAEA,MAAc,WAAW,OAAe;AACtC,UAAM,WAAW,MAAM,MAAM,+BAA+B,OAAO;AAAA,MACjE,SAAS,KAAK,QAAQ;AAAA,MAAG,UAAU;AAAA,MAAU,QAAQ,YAAY,QAAQ,GAAK;AAAA,IAChF,CAAC;AACD,UAAM,OAAO,MAAM,SAAS,KAAK;AACjC,QAAI,CAAC,SAAS,GAAI,OAAM,IAAI,MAAM,gBAAgB,MAAM,MAAM,GAAG,EAAE,CAAC,IAAI,WAAW,SAAS,MAAM;AAClG,WAAO;AAAA,MAAE;AAAA,MAAM,WAAW,SAAS,QAAQ,IAAI,YAAY;AAAA,MACzD,mBAAmB,KAAK,IAAI,sBAAsB;AAAA,MAClD,oBAAoB,SAAS,QAAQ,IAAI,gBAAgB;AAAA,MAAG,aAAY,oBAAI,KAAK,GAAE,YAAY;AAAA,IAAE;AAAA,EACrG;AAAA,EAEA,MAAc,gBAAgB;AAC5B,UAAM,UAAU,MAAM,KAAK,WAAW,SAAS;AAC/C,UAAM,UAAU,MAAM,KAAK,WAAW,SAAS;AAC/C,QAAI,QAAQ,KAAK,OAAO,WAAW,QAAQ,KAAK,aAAa,MAAO,OAAM,IAAI,MAAM,uBAAuB;AAC3G,UAAM,WAAW;AAAA,MAAE,WAAW;AAAA,MAAS,UAAU;AAAA,MAAO,aAAY,oBAAI,KAAK,GAAE,YAAY;AAAA,MACzF,kBAAkB,QAAQ;AAAA,MAAW,kBAAkB,QAAQ;AAAA,MAC/D,mBAAmB,KAAK,IAAI,sBAAsB;AAAA,IAAK;AACzD,UAAM,KAAK,IAAI,QAAQ,IAAI,uBAAuB,QAAQ;AAC1D,WAAO;AAAA,EACT;AAAA,EAEA,MAAc,QAAQ;AACpB,WAAO;AAAA,MAAE,MAAM;AAAA,MAAe,YAAY,KAAK;AAAA,MAC7C,GAAK,MAAM,KAAK,IAAI,QAAQ,IAAY,QAAQ,KAAM,YAAY;AAAA,MAClE,sBAAsB,6BAA6B,KAAK,KAAK,IAAI,0BAA0B,EAAE;AAAA,MAC7F,YAAa,MAAM,KAAK,IAAI,QAAQ,IAAI,YAAY,KAAM;AAAA,MAC1D,qBAAsB,MAAM,KAAK,IAAI,QAAQ,IAAI,qBAAqB,KAAM;AAAA,MAC5E,gBAAiB,MAAM,KAAK,IAAI,QAAQ,IAAI,gBAAgB,KAAM;AAAA,IAAK;AAAA,EAC3E;AAAA,EAEQ,cAAc,SAAkB;AACtC,WAAO,QAAQ,aAAa,SAAS,QAAQ,WAAW,OAAO,QAAQ,aAAa,SAClF,QAAQ,WAAW,eAAe,OAAO,QAAQ,OAAO,YAAY,oBAAoB,KAAK,QAAQ,EAAE,MACtG,CAAC,KAAK,cAAe,QAAQ,oBAAoB,OAAO,QAAQ,UAAU,kBAAkB,KAAK,IAAI;AAAA,EAC1G;AAAA,EAEQ,QAAQ,SAAkB,WAA0B,oBAA4C;AACtG,WAAO;AAAA,MAAE,aAAa,KAAK,IAAI;AAAA,MAAkB,IAAI,QAAQ;AAAA,MAAK,QAAQ;AAAA,MAAa,MAAM;AAAA,MAC3F,UAAU;AAAA,MAAO,QAAQ,QAAQ;AAAA,MAAQ,gBAAgB,QAAQ;AAAA,MAAiB,UAAU,QAAQ;AAAA,MACpG;AAAA,MAAW,mBAAmB,KAAK,IAAI,sBAAsB;AAAA,MAAM;AAAA,IAAmB;AAAA,EAC1F;AAAA,EAEA,MAAc,YAA+B;AAC3C,UAAM,cAAc,KAAK,IAAI;AAC7B,UAAM,UAAW,MAAM,KAAK,IAAI,QAAQ,IAAY,QAAQ,KAAM,YAAY;AAC9E,QAAI,CAAC,QAAQ,SAAS,WAAW,KAAK,QAAQ,yBAAyB,GAAG;AACxE,aAAO,SAAS,KAAK,EAAE,OAAO,sCAAsC,GAAG,EAAE,QAAQ,IAAI,CAAC;AAAA,IACxF;AACA,UAAM,WAAoC;AAAA,MAAE;AAAA,MAAa,YAAW,oBAAI,KAAK,GAAE,YAAY;AAAA,MACzF,QAAQ;AAAA,MAAO,UAAU;AAAA,MAAO,SAAS;AAAA,MAAW,OAAO,CAAC;AAAA,MAAG,SAAS,CAAC;AAAA,IAAE;AAC7E,QAAI;AACF,eAAS,UAAU,MAAM,KAAK,cAAc;AAC5C,YAAM,OAAO,OAAO,KAAK,IAAI,kBAAkB;AAC/C,YAAM,KAAK,KAAK,MAAM,KAAK,IAAI,IAAI,GAAI;AACvC,UAAI,CAAC,OAAO,cAAc,IAAI,KAAK,OAAO,KAAK,OAAO,MAAM,KAAK,OAAO,OAAO;AAC7E,cAAM,IAAI,MAAM,uCAAuC;AAAA,MACzD;AACA,eAAS,SAAS,EAAE,YAAY,MAAM,YAAY,GAAG;AACrD,YAAM,QAAwC,CAAC;AAC/C,YAAM,UAAqB,CAAC;AAC5B,UAAI;AACJ,YAAM,OAAO,oBAAI,IAAY;AAC7B,UAAI;AACJ,UAAI,WAAW;AACf,eAAS,OAAO,GAAG,OAAO,KAAK,QAAQ;AACrC,cAAM,QAAQ,IAAI,gBAAgB,EAAE,OAAO,OAAO,gBAAgB,OAAO,IAAI,GAAG,gBAAgB,OAAO,EAAE,EAAE,CAAC;AAC5G,YAAI,OAAQ,OAAM,IAAI,kBAAkB,MAAM;AAC9C,cAAM,WAAW,MAAM,KAAK,WAAW,qBAAqB,KAAK;AACjE,cAAM,OAAO,SAAS;AACtB,YAAI,KAAK,WAAW,UAAU,CAAC,MAAM,QAAQ,KAAK,IAAI,KAAK,OAAO,KAAK,aAAa,WAAW;AAC7F,gBAAM,IAAI,MAAM,8BAA8B;AAAA,QAChD;AACA,cAAM,KAAK;AAAA,UAAE;AAAA,UAAM,SAAS,OAAO,YAAY,KAAK;AAAA,UAAG,WAAW,SAAS;AAAA,UACzE,mBAAmB,SAAS;AAAA,UAAmB,oBAAoB,SAAS;AAAA,UAC5E,YAAY,SAAS;AAAA,UAAY,OAAO,KAAK,KAAK;AAAA,UAAQ,SAAS,KAAK;AAAA,UACxE,SAAS,KAAK,KAAK,GAAG,CAAC,GAAG,MAAM;AAAA,UAAM,QAAQ,KAAK,KAAK,GAAG,EAAE,GAAG,MAAM;AAAA,QAAK,CAAC;AAC9E,iBAAS,QAAQ;AACjB,mBAAWA,YAAW,KAAK,MAAM;AAC/B,cAAI,CAACA,SAAQ,MAAM,KAAK,IAAIA,SAAQ,EAAE,KAAK,CAAC,OAAO,UAAUA,SAAQ,OAAO,KACxEA,SAAQ,UAAW,QAAQA,SAAQ,UAAW,MAAMA,SAAQ,aAAa,OAAO;AAClF,kBAAM,IAAI,MAAM,iDAAiD;AAAA,UACnE;AACA,eAAK,IAAIA,SAAQ,EAAE;AACnB,cAAIA,SAAQ,UAAU,kBAAkB,aAAa;AAAE,oBAAQ,KAAKA,QAAO;AAAG,2BAAe,MAAM,GAAG,EAAE;AAAA,UAAG;AAAA,QAC7G;AACA,iBAAS,UAAU;AACnB,YAAI,CAAC,KAAK,UAAU;AAAE,qBAAW;AAAM;AAAA,QAAO;AAC9C,cAAM,OAAO,KAAK,KAAK,GAAG,EAAE,GAAG;AAC/B,YAAI,CAAC,QAAQ,SAAS,OAAQ,OAAM,IAAI,MAAM,qCAAqC;AACnF,iBAAS;AAAA,MACX;AACA,UAAI,CAAC,SAAU,OAAM,IAAI,MAAM,iCAAiC;AAChE,eAAS,WAAW;AACpB,eAAS,UAAU,KAAK;AACxB,UAAI,QAAQ,WAAW,KAAK,CAAC,KAAK,cAAc,QAAQ,CAAC,CAAC,GAAG;AAC3D,cAAM,IAAI,MAAM,6DAA6D;AAAA,MAC/E;AACA,YAAM,UAAU,QAAQ,CAAC;AACzB,YAAM,UAAU,QAAQ,SAAS,WAAW,EAAE;AAC9C,UAAI,YAAY,QAAQ,YAAY,QAAQ,GAAI,OAAM,IAAI,MAAM,0CAA0C;AAC1G,YAAM,UAAU,KAAK,QAAQ,SAAS,aAAc,WAA4B,aAAc,kBAAmC;AACjI,YAAM,KAAK,IAAI,QAAQ,YAAY,OAAM,QAAO;AAC9C,cAAM,SAAU,MAAM,IAAI,IAAY,QAAQ;AAC9C,YAAI,OAAO,yBAAyB,KAAK,CAAC,OAAO,SAAS,WAAW,KAChE,OAAO,SAAS,WAAW,EAAE,OAAO,QAAQ,OAAO,SAAS,WAAW,EAAE,OAAO,QAAQ,IAAK;AAChG,gBAAM,IAAI,MAAM,yCAAyC;AAAA,QAC3D;AACA,eAAO,SAAS,WAAW,IAAI;AAC/B,cAAM,IAAI,IAAI,UAAU,MAAM;AAAA,MAChC,CAAC;AACD,eAAS,UAAU;AAAA,IACrB,SAAS,OAAO;AACd,eAAS,QAAQ,iBAAiB,QAAQ,MAAM,UAAU;AAAA,IAE5D;AACA,aAAS,cAAa,oBAAI,KAAK,GAAE,YAAY;AAC7C,UAAM,KAAK,IAAI,QAAQ,IAAI,kBAAkB,QAAQ;AACrD,WAAO,SAAS,KAAK,MAAM,KAAK,MAAM,CAAC;AAAA,EACzC;AAAA,EAEA,MAAM,MAAM,SAAqC;AAC/C,UAAM,MAAM,IAAI,IAAI,QAAQ,GAAG;AAC/B,QAAI,QAAQ,WAAW,SAAS,IAAI,aAAa,UAAU;AACzD,UAAI;AACJ,UAAI,IAAI,aAAa,IAAI,WAAW,MAAM,KAAK;AAC7C,YAAI;AAAE,sBAAY,MAAM,KAAK,cAAc;AAAA,QAAG,SACvC,OAAO;AAAE,sBAAY,EAAE,OAAO,iBAAiB,QAAQ,MAAM,UAAU,gBAAgB;AAAA,QAAG;AAAA,MACnG;AACA,aAAO,SAAS,KAAK,EAAE,GAAG,MAAM,KAAK,MAAM,GAAG,UAAU,CAAC;AAAA,IAC3D;AACA,QAAI,KAAK,cAAc,QAAQ,WAAW,SAAS,IAAI,aAAa,aAAc,QAAO,KAAK,UAAU;AACxG,QAAI,KAAK,cAAc,QAAQ,WAAW,SAAS,IAAI,aAAa,kBAAkB;AACpF,UAAI,CAAC,KAAK,IAAI,mBAAoB,QAAO,SAAS,KAAK,EAAE,OAAO,yBAAyB,GAAG,EAAE,QAAQ,IAAI,CAAC;AAC3G,aAAO,KAAK,IAAI,mBAAmB,MAAM,gCAAgC;AAAA,IAC3E;AACA,QAAI,KAAK,cAAc,QAAQ,WAAW,UAAU,IAAI,aAAa,UAAU;AAC7E,YAAM,SAAS,MAAM,KAAK,IAAI,QAAQ,IAAY,QAAQ;AAC1D,UAAI,QAAQ,yBAAyB,EAAG,QAAO,SAAS,KAAK,EAAE,OAAO,yBAAyB,GAAG,EAAE,QAAQ,IAAI,CAAC;AACjH,WAAK,IAAI,MAAM,mEAAmE;AAAA,IACpF;AACA,QAAI,QAAQ,WAAW,UAAU,IAAI,aAAa,WAAY,QAAO,IAAI,SAAS,aAAa,EAAE,QAAQ,IAAI,CAAC;AAC9G,UAAM,UAAU,MAAM,QAAQ,KAAK;AACnC,QAAI,QAAQ,gBAAgB,KAAK,IAAI,oBAAoB,QAAQ,WAAW,OAAO,QAAQ,aAAa,OAAO;AAC7G,aAAO,SAAS,KAAK,EAAE,OAAO,uCAAuC,GAAG,EAAE,QAAQ,IAAI,CAAC;AAAA,IACzF;AACA,UAAM,cAAc,KAAK,IAAI;AAC7B,UAAM,YAAY,MAAM,KAAK,IAAI,QAAQ,YAAY,OAAM,QAAO;AAChE,YAAM,UAAW,MAAM,IAAI,IAAY,QAAQ,KAAM,YAAY;AACjE,cAAQ;AACR,YAAM,QAAQ,QAAQ,SAAS,WAAW;AAC1C,UAAI,OAAO;AAAE,cAAM,IAAI,IAAI,UAAU,OAAO;AAAG,eAAO,EAAE,MAAM;AAAA,MAAG;AACjE,cAAQ,SAAS,WAAW,IAAI,EAAE,aAAa,QAAQ,qBAAqB,IAAI,MAAM,MAAM,eAAe,UAAU,MAAM;AAC3H,YAAM,IAAI,IAAI,UAAU,OAAO;AAC/B,aAAO,EAAE,OAAO,KAAK;AAAA,IACvB,CAAC;AACD,QAAI,UAAU,MAAO,QAAO,SAAS,KAAK,UAAU,OAAO,EAAE,QAAQ,UAAU,MAAM,WAAW,cAAc,MAAM,IAAI,CAAC;AACzH,QAAI;AACF,UAAI,KAAK,YAAY;AACnB,cAAM,UAAU,KAAK,MAAM,KAAK,IAAI,yBAAyB,EAAE;AAC/D,YAAI,CAAC,OAAO,SAAS,OAAO,KAAK,KAAK,IAAI,KAAK,QAAS,OAAM,IAAI,MAAM,6BAA6B;AACrG,YAAI,CAAC,CAAC,WAAW,eAAe,EAAE,SAAS,KAAK,IAAI,gBAAgB,EAAE,EAAG,OAAM,IAAI,MAAM,kBAAkB;AAC3G,YAAK,KAAK,IAAI,iBAAiB,oBAAqB,QAAQ,KAAK,IAAI,kBAAkB,EAAG,OAAM,IAAI,MAAM,sBAAsB;AAAA,MAClI;AACA,YAAM,UAAU,KAAK,QAAQ;AAC7B,YAAM,KAAK,cAAc;AACzB,UAAI,KAAK,cAAc,KAAK,IAAI,KAAK,KAAK,MAAM,KAAK,IAAI,qBAAsB,EAAG,OAAM,IAAI,MAAM,6CAA6C;AAC/I,YAAM,KAAK,IAAI,QAAQ,YAAY,OAAM,QAAO;AAC9C,cAAM,UAAW,MAAM,IAAI,IAAY,QAAQ;AAC/C,YAAI,QAAQ,yBAAyB,KAAK,QAAQ,SAAS,WAAW,GAAG,WAAW,qBAAqB;AACvG,gBAAM,IAAI,MAAM,sDAAsD;AAAA,QACxE;AACA,gBAAQ,uBAAuB;AAC/B,cAAM,IAAI,IAAI,UAAU,OAAO;AAAA,MACjC,CAAC;AACD,UAAI;AACJ,UAAI;AACJ,UAAI;AACJ,UAAI,KAAK,IAAI,oBAAoB;AAG/B,cAAM,kBAAkB,KAAK,IAAI,mBAAmB,MAAM,IAAI,QAAQ,kCAAkC;AAAA,UACtG,QAAQ;AAAA,UAAQ,SAAS,EAAE,gBAAgB,mBAAmB;AAAA,UAAG,MAAM,KAAK,UAAU,OAAO;AAAA,QAC/F,CAAC,CAAC,EAAE,KAAK,OAAM,aAAY;AACzB,gBAAM,OAAO,MAAM,SAAS,KAAK;AACjC,cAAI,CAAC,SAAS,GAAI,OAAM,IAAI,MAAM,gBAAgB,SAAS,MAAM;AACjE,iBAAO,EAAE,MAAM,WAAW,SAAS,QAAQ,IAAI,YAAY,GAAG,oBAAoB,SAAS,QAAQ,IAAI,gBAAgB,EAAE;AAAA,QAC3H,CAAC;AACD,aAAK,IAAI,UAAU,gBAAgB,KAAK,MAAM,QAAW,MAAM,MAAS,CAAC;AACzE,YAAI;AACJ,YAAI;AACF,gBAAM,WAAW,MAAM,QAAQ,KAAK,CAAC,iBAAiB,IAAI,QAAe,CAAC,GAAG,WAAW;AACtF,oBAAQ,WAAW,MAAM,OAAO,IAAI,MAAM,yDAAyD,CAAC,GAAG,GAAI;AAAA,UAC7G,CAAC,CAAC,CAAC;AACH,iBAAO,SAAS;AAAM,sBAAY,SAAS;AAAW,+BAAqB,SAAS;AAAA,QACtF,UAAE;AAAU,cAAI,UAAU,OAAW,cAAa,KAAK;AAAA,QAAG;AAAA,MAC5D,OAAO;AACL,cAAM,WAAW,MAAM,MAAM,6CAA6C;AAAA,UACxE,QAAQ;AAAA,UAAQ,UAAU;AAAA,UAAU,QAAQ,YAAY,QAAQ,IAAK;AAAA,UACrE,SAAS,EAAE,GAAG,SAAS,gBAAgB,qCAAqC,mBAAmB,wBAAwB,YAAY;AAAA,UACnI,MAAM,IAAI,gBAAgB;AAAA,YAAE,QAAQ;AAAA,YAAO,UAAU;AAAA,YAAO,gBAAgB;AAAA,YAAgB,SAAS;AAAA,YACnG,sCAAsC;AAAA,YAAQ,8CAA8C;AAAA,YAAS,2BAA2B;AAAA,UAAY,CAAC;AAAA,QACjJ,CAAC;AACD,eAAO,MAAM,SAAS,KAAK;AAC3B,YAAI,CAAC,SAAS,GAAI,OAAM,IAAI,MAAM,uBAAuB,SAAS,MAAM;AACxE,oBAAY,SAAS,QAAQ,IAAI,YAAY;AAAG,6BAAqB,SAAS,QAAQ,IAAI,gBAAgB;AAAA,MAC5G;AACA,UAAI,CAAC,KAAK,cAAc,IAAI,EAAG,OAAM,IAAI,MAAM,kBAAkB;AACjE,YAAM,UAAU,KAAK,QAAQ,MAAM,WAAW,kBAAkB;AAChE,YAAM,KAAK,IAAI,QAAQ,YAAY,OAAM,QAAO;AAC9C,cAAM,SAAU,MAAM,IAAI,IAAY,QAAQ;AAC9C,eAAO,SAAS,WAAW,IAAI;AAC/B,cAAM,IAAI,IAAI,UAAU,MAAM;AAAA,MAChC,CAAC;AACD,aAAO,SAAS,KAAK,OAAO;AAAA,IAC9B,SAAS,OAAO;AACd,YAAM,SAAU,MAAM,KAAK,IAAI,QAAQ,IAAY,QAAQ;AAC3D,YAAM,KAAK,IAAI,QAAQ,IAAI,cAAc;AAAA,QAAE,OAAO,OAAO,yBAAyB,IAAI,2BAA2B;AAAA,QAC/G,KAAI,oBAAI,KAAK,GAAE,YAAY;AAAA,QAAG,OAAO,iBAAiB,QAAQ,MAAM,UAAU;AAAA,MAAgB,CAAC;AACjG,aAAO,SAAS,KAAK,EAAE,OAAO,oDAAoD,GAAG,EAAE,QAAQ,IAAI,CAAC;AAAA,IACtG;AAAA,EACF;AACF;AACA,IAAO,yBAAQ;AAAA,EACb,MAAM,MAAM,SAAkB,KAA6B;AACzD,QAAI,CAAC,wBAAwB,KAAK,IAAI,oBAAoB,EAAE,EAAG,QAAO,IAAI,SAAS,YAAY,EAAE,QAAQ,IAAI,CAAC;AAC9G,WAAO,IAAI,eAAe,UAAU,IAAI,gBAAgB,EAAE,MAAM,OAAO;AAAA,EACzE;AACF;"}
+--c80d48999d434341d49864b1038817e1f5b6b45a1899933155372c7ab66f--

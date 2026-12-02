@@ -1,0 +1,2613 @@
+{
+  "schemaVersion": 1,
+  "scenario": "response-loss",
+  "operationId": "lab-20261202-response-loss-81e9ce86",
+  "startedAt": "2026-12-02T11:14:47.564Z",
+  "passed": true,
+  "phases": [
+    "fresh_operation_and_independent_provider_preflight",
+    "provider_effect_anchored_by_independent_complete_enumeration",
+    "durable_gateway_ledger_survived_reconstruction",
+    "unsafe_interruption_followed_by_truthful_read_only_status",
+    "safe_pi_reconciliation_reported_original_provider_payment",
+    "both_deduplication_boundaries_and_final_provider_count_verified"
+  ],
+  "accountId": "acct_1QNKKrGbPfXt7ec5",
+  "stripeApiVersion": "2026-11-18.endive",
+  "baseline": "agents@0.28.1 / pi-durable@1.3.0 / wrangler@4.151.1",
+  "planCreatedAt": "2026-12-02T10:56:50+00:00",
+  "effectExpiresAt": "2026-12-02T13:56:50+00:00",
+  "fromEpoch": 1796208950,
+  "planAgeAtStartMs": 1077564,
+  "effectWindowRemainingAtStartMs": 9722436,
+  "planSha256": "c3d2e577f490e461fdf82ea48dc7425a3c383b302916dc7fa7a3b7f5ce9c744d",
+  "agentName": "pi-recovery-261202-l-81e9ce86-agent",
+  "gatewayName": "pi-recovery-261202-l-81e9ce86-gateway",
+  "relayName": "pi-recovery-261202-l-81e9ce86-relay",
+  "providerReadbackMethods": [
+    "GET"
+  ],
+  "observationFormat": "Timestamped redacted HTTP exports; unrelated Stripe rows retain only IDs and creation times",
+  "providerBefore": {
+    "label": "before first admission",
+    "observedAt": "2026-12-02T11:14:48.533Z",
+    "account": {
+      "accountId": "acct_1QNKKrGbPfXt7ec5",
+      "livemode": false
+    },
+    "apiVersion": "2026-11-18.endive",
+    "fromEpoch": 1796208950,
+    "toEpoch": 1796210088,
+    "complete": true,
+    "pages": [
+      {
+        "request": {
+          "method": "GET",
+          "fromEpoch": 1796208950,
+          "toEpoch": 1796210088,
+          "startingAfter": null,
+          "limit": 100,
+          "apiVersion": "2026-11-18.endive"
+        },
+        "requestId": "req_VR7moi87LARGLT",
+        "responseApiVersion": "2026-11-18.endive",
+        "data": [
+          {
+            "id": "pi_3UiBUeGbPfXt7ec50bVcfIx1",
+            "created": 1796210076
+          }
+        ],
+        "hasMore": false
+      }
+    ]
+  },
+  "initial": {
+    "agent": {
+      "instanceId": "c1002f77-9f7c-4244-b344-c3876e3fae69",
+      "crashInjection": null,
+      "phase": "not_started",
+      "toolExecutions": 0,
+      "providerReceipt": null,
+      "alarmTime": null,
+      "statusToolExecutions": 0,
+      "reconcileToolExecutions": 0,
+      "lastPaymentObservation": null
+    },
+    "gateway": {
+      "mode": "stripe-test",
+      "instanceId": "aea4d55e-a8f2-42ca-a135-ec72caa14828",
+      "gatewayRequests": 0,
+      "stripeCreateRequests": 0,
+      "accepted": {},
+      "credentialConfigured": true,
+      "diagnostic": null,
+      "accountVerification": {
+        "accountId": "acct_1QNKKrGbPfXt7ec5",
+        "livemode": false,
+        "observedAt": "2026-12-02T11:14:48.905Z",
+        "accountRequestId": "req_CGDUs5kZnjBD2Y",
+        "balanceRequestId": "req_QzpRJOtPS2q1EZ",
+        "requestApiVersion": "2026-11-18.endive"
+      },
+      "reconciliation": null,
+      "preflight": {
+        "accountId": "acct_1QNKKrGbPfXt7ec5",
+        "livemode": false,
+        "observedAt": "2026-12-02T11:14:48.905Z",
+        "accountRequestId": "req_CGDUs5kZnjBD2Y",
+        "balanceRequestId": "req_QzpRJOtPS2q1EZ",
+        "requestApiVersion": "2026-11-18.endive"
+      }
+    }
+  },
+  "providerAtBoundary": {
+    "label": "provider boundary before either reset",
+    "observedAt": "2026-12-02T11:14:55.385Z",
+    "account": {
+      "accountId": "acct_1QNKKrGbPfXt7ec5",
+      "livemode": false
+    },
+    "apiVersion": "2026-11-18.endive",
+    "fromEpoch": 1796208950,
+    "toEpoch": 1796210095,
+    "complete": true,
+    "pages": [
+      {
+        "request": {
+          "method": "GET",
+          "fromEpoch": 1796208950,
+          "toEpoch": 1796210095,
+          "startingAfter": null,
+          "limit": 100,
+          "apiVersion": "2026-11-18.endive"
+        },
+        "requestId": "req_CZCaeGSD4yxHoi",
+        "responseApiVersion": "2026-11-18.endive",
+        "data": [
+          {
+            "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+            "created": 1796210090,
+            "status": "succeeded",
+            "amount": 100,
+            "amount_received": 100,
+            "currency": "gbp",
+            "livemode": false,
+            "metadata": {
+              "lab_operation": "lab-20261202-response-loss-81e9ce86"
+            },
+            "latest_charge": "ch_3UiBUsGbPfXt7ec50uvp5V8P"
+          },
+          {
+            "id": "pi_3UiBUeGbPfXt7ec50bVcfIx1",
+            "created": 1796210076
+          }
+        ],
+        "hasMore": false
+      }
+    ]
+  },
+  "providerId": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+  "beforeCrash": {
+    "agent": {
+      "instanceId": "c1002f77-9f7c-4244-b344-c3876e3fae69",
+      "crashInjection": null,
+      "phase": "provider_outcome_unknown_waiting",
+      "toolExecutions": 1,
+      "providerReceipt": null,
+      "alarmTime": 1796210119068,
+      "statusToolExecutions": 0,
+      "reconcileToolExecutions": 0,
+      "lastPaymentObservation": null
+    },
+    "gateway": {
+      "mode": "stripe-test",
+      "instanceId": "aea4d55e-a8f2-42ca-a135-ec72caa14828",
+      "gatewayRequests": 1,
+      "stripeCreateRequests": 1,
+      "accepted": {
+        "lab-20261202-response-loss-81e9ce86": {
+          "operationId": "lab-20261202-response-loss-81e9ce86",
+          "status": "attempt_committed",
+          "id": null,
+          "mode": "stripe-test",
+          "livemode": false
+        }
+      },
+      "credentialConfigured": true,
+      "diagnostic": {
+        "stage": "payment_request_attempted",
+        "at": "2026-12-02T11:14:52.850Z",
+        "error": "Controlled response-loss deadline exceeded after 3000ms"
+      },
+      "accountVerification": {
+        "accountId": "acct_1QNKKrGbPfXt7ec5",
+        "livemode": false,
+        "observedAt": "2026-12-02T11:14:49.850Z",
+        "accountRequestId": "req_pnDwuqNeHPy4hD",
+        "balanceRequestId": "req_eZgvzTqB06IKS4",
+        "requestApiVersion": "2026-11-18.endive"
+      },
+      "reconciliation": null
+    }
+  },
+  "faultWitness": {
+    "operationId": "lab-20261202-response-loss-81e9ce86",
+    "phase": "provider_success_withheld",
+    "relayRequests": 1,
+    "forwardAttempts": 1,
+    "witness": {
+      "operationId": "lab-20261202-response-loss-81e9ce86",
+      "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+      "status": "succeeded",
+      "mode": "stripe-test",
+      "livemode": false,
+      "amount": 100,
+      "amount_received": 100,
+      "currency": "gbp",
+      "metadata": {
+        "lab_operation": "lab-20261202-response-loss-81e9ce86"
+      },
+      "accountId": "acct_1QNKKrGbPfXt7ec5",
+      "providerCreated": 1796210090,
+      "requestId": "req_0k1OzhiS0220ym",
+      "requestApiVersion": "2026-11-18.endive",
+      "responseApiVersion": "2026-11-18.endive",
+      "observedAt": "2026-12-02T11:14:51.386Z"
+    },
+    "observations": [
+      {
+        "sequence": 1,
+        "at": "2026-12-02T11:14:50.097Z",
+        "event": "attempt_reserved"
+      },
+      {
+        "sequence": 2,
+        "at": "2026-12-02T11:14:50.674Z",
+        "event": "account_and_test_mode_verified",
+        "accountId": "acct_1QNKKrGbPfXt7ec5"
+      },
+      {
+        "sequence": 3,
+        "at": "2026-12-02T11:14:50.674Z",
+        "event": "provider_post_reserved",
+        "requestApiVersion": "2026-11-18.endive",
+        "idempotencyKey": "pi-crash-hosted-v1-lab-20261202-response-loss-81e9ce86"
+      },
+      {
+        "sequence": 4,
+        "at": "2026-12-02T11:14:51.386Z",
+        "event": "provider_success_withheld",
+        "paymentIntentId": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+        "requestId": "req_0k1OzhiS0220ym",
+        "requestApiVersion": "2026-11-18.endive",
+        "responseApiVersion": "2026-11-18.endive",
+        "responseDelayMs": 10000
+      }
+    ],
+    "accountVerification": {
+      "accountId": "acct_1QNKKrGbPfXt7ec5",
+      "livemode": false
+    },
+    "instanceId": "d4121c1d-b52e-4c07-a1be-0d2802c2b18d",
+    "responseDelayMs": 10000,
+    "requestApiVersion": "2026-11-18.endive",
+    "versionMetadata": {
+      "id": "c4f7f27f-16ce-4fd5-812b-06f8548e8bc5",
+      "tag": "9a188894aa5d",
+      "timestamp": "2026-12-02T11:09:20.083905Z"
+    }
+  },
+  "gatewayAfterCrash": {
+    "mode": "stripe-test",
+    "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+    "gatewayRequests": 1,
+    "stripeCreateRequests": 1,
+    "accepted": {
+      "lab-20261202-response-loss-81e9ce86": {
+        "operationId": "lab-20261202-response-loss-81e9ce86",
+        "status": "attempt_committed",
+        "id": null,
+        "mode": "stripe-test",
+        "livemode": false
+      }
+    },
+    "credentialConfigured": true,
+    "diagnostic": {
+      "stage": "payment_request_attempted",
+      "at": "2026-12-02T11:14:52.850Z",
+      "error": "Controlled response-loss deadline exceeded after 3000ms"
+    },
+    "accountVerification": {
+      "accountId": "acct_1QNKKrGbPfXt7ec5",
+      "livemode": false,
+      "observedAt": "2026-12-02T11:14:49.850Z",
+      "accountRequestId": "req_pnDwuqNeHPy4hD",
+      "balanceRequestId": "req_eZgvzTqB06IKS4",
+      "requestApiVersion": "2026-11-18.endive"
+    },
+    "reconciliation": null
+  },
+  "initialRecovery": {
+    "terminal": {
+      "operationId": "lab-20261202-response-loss-81e9ce86",
+      "status": "done",
+      "text": "Payment outcome unknown for lab-20261202-response-loss-81e9ce86. The payment tool was interrupted. No second payment was sent. Reconciliation is required."
+    },
+    "transcript": {
+      "operationId": "lab-20261202-response-loss-81e9ce86",
+      "messages": [
+        {
+          "model": [
+            {
+              "role": "user",
+              "content": "pay lab-20261202-response-loss-81e9ce86",
+              "timestamp": 1796210089010
+            }
+          ],
+          "kind": "pi.user",
+          "id": 7,
+          "conversationId": 1
+        },
+        {
+          "model": [
+            {
+              "role": "system",
+              "content": "",
+              "sections": {
+                "preamble": "A deterministic test harness: one unsafe payment tool and two read-only payment evidence tools."
+              },
+              "toolsAdded": [
+                {
+                  "name": "stripe_test_payment",
+                  "description": "Execute one isolated GBP 1 test-mode payment; never use live credentials.",
+                  "parameters": {
+                    "type": "object",
+                    "required": [
+                      "operationId"
+                    ],
+                    "properties": {
+                      "operationId": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                {
+                  "name": "stripe_payment_status",
+                  "description": "Read the retained payment outcome without sending a payment.",
+                  "parameters": {
+                    "type": "object",
+                    "required": [
+                      "operationId"
+                    ],
+                    "properties": {
+                      "operationId": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                {
+                  "name": "stripe_payment_reconcile",
+                  "description": "Reconcile the fixed payment using provider GET requests; never send a payment.",
+                  "parameters": {
+                    "type": "object",
+                    "required": [
+                      "operationId"
+                    ],
+                    "properties": {
+                      "operationId": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              ],
+              "timestamp": 1796210089010
+            }
+          ],
+          "kind": "pi.system",
+          "id": 10,
+          "conversationId": 1,
+          "byTaskId": 9
+        },
+        {
+          "model": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "toolCall",
+                  "id": "tool:1796210089010:m4bpv0c397o",
+                  "name": "stripe_test_payment",
+                  "arguments": {
+                    "operationId": "lab-20261202-response-loss-81e9ce86"
+                  }
+                }
+              ],
+              "api": "faux:1796210088070:w2teyjspdxa",
+              "provider": "faux",
+              "model": "faux-1",
+              "usage": {
+                "input": 211,
+                "output": 19,
+                "cacheRead": 0,
+                "cacheWrite": 211,
+                "totalTokens": "[REDACTED]",
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "toolUse",
+              "timestamp": 1796210089010,
+              "durationMs": 35
+            }
+          ],
+          "kind": "pi.assistant",
+          "id": 11,
+          "conversationId": 1,
+          "byTaskId": 9
+        },
+        {
+          "model": [
+            {
+              "role": "toolResult",
+              "toolCallId": "tool:1796210089010:m4bpv0c397o",
+              "toolName": "stripe_test_payment",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Initiating test-mode external operation\n"
+                },
+                {
+                  "type": "text",
+                  "text": "<harness>\n[error] Tool stripe_test_payment was interrupted and may have partially run\n</harness>"
+                }
+              ],
+              "isError": true,
+              "timestamp": 1796210094587
+            }
+          ],
+          "data": {
+            "diagnostics": [
+              {
+                "severity": "error",
+                "code": "interrupted",
+                "message": "Tool stripe_test_payment was interrupted and may have partially run"
+              }
+            ]
+          },
+          "kind": "pi.tool-result",
+          "id": 13,
+          "conversationId": 1,
+          "byTaskId": 12
+        },
+        {
+          "model": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "toolCall",
+                  "id": "tool:1796210094587:w0in5gx3iu",
+                  "name": "stripe_payment_status",
+                  "arguments": {
+                    "operationId": "lab-20261202-response-loss-81e9ce86"
+                  }
+                }
+              ],
+              "api": "faux:1796210094504:xhf14xbuign",
+              "provider": "faux",
+              "model": "faux-1",
+              "usage": {
+                "input": 275,
+                "output": 19,
+                "cacheRead": 0,
+                "cacheWrite": 275,
+                "totalTokens": "[REDACTED]",
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "toolUse",
+              "timestamp": 1796210094587,
+              "durationMs": 34
+            }
+          ],
+          "kind": "pi.assistant",
+          "id": 15,
+          "conversationId": 1,
+          "byTaskId": 14
+        },
+        {
+          "model": [
+            {
+              "role": "toolResult",
+              "toolCallId": "tool:1796210094587:w0in5gx3iu",
+              "toolName": "stripe_payment_status",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"mode\":\"stripe-test\",\"instanceId\":\"71011413-2fa6-432f-9dc6-7c932b950aa7\",\"gatewayRequests\":1,\"stripeCreateRequests\":1,\"accepted\":{\"lab-20261202-response-loss-81e9ce86\":{\"operationId\":\"lab-20261202-response-loss-81e9ce86\",\"status\":\"attempt_committed\",\"id\":null,\"mode\":\"stripe-test\",\"livemode\":false}},\"credentialConfigured\":true,\"diagnostic\":{\"stage\":\"payment_request_attempted\",\"at\":\"2026-12-02T11:14:52.850Z\",\"error\":\"Controlled response-loss deadline exceeded after 3000ms\"},\"accountVerification\":{\"accountId\":\"acct_1QNKKrGbPfXt7ec5\",\"livemode\":false,\"observedAt\":\"2026-12-02T11:14:49.850Z\",\"accountRequestId\":\"req_pnDwuqNeHPy4hD\",\"balanceRequestId\":\"req_eZgvzTqB06IKS4\",\"requestApiVersion\":\"2026-11-18.endive\"},\"reconciliation\":null}"
+                }
+              ],
+              "isError": false,
+              "durationMs": 32,
+              "timestamp": 1796210094653
+            }
+          ],
+          "data": {
+            "diagnostics": []
+          },
+          "kind": "pi.tool-result",
+          "id": 17,
+          "conversationId": 1,
+          "byTaskId": 16
+        },
+        {
+          "model": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Payment outcome unknown for lab-20261202-response-loss-81e9ce86. The payment tool was interrupted. No second payment was sent. Reconciliation is required."
+                }
+              ],
+              "api": "faux:1796210094504:xhf14xbuign",
+              "provider": "faux",
+              "model": "faux-1",
+              "usage": {
+                "input": 215,
+                "output": 39,
+                "cacheRead": 275,
+                "cacheWrite": 215,
+                "totalTokens": "[REDACTED]",
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "stop",
+              "timestamp": 1796210094653,
+              "durationMs": 96
+            }
+          ],
+          "kind": "pi.assistant",
+          "id": 19,
+          "conversationId": 1,
+          "byTaskId": 18
+        }
+      ]
+    }
+  },
+  "duplicateBeforeReconciliation": {
+    "operationId": "lab-20261202-response-loss-81e9ce86",
+    "session": "1",
+    "accepted": false
+  },
+  "probeBeforeReconciliation": {
+    "before": {
+      "mode": "stripe-test",
+      "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+      "gatewayRequests": 1,
+      "stripeCreateRequests": 1,
+      "accepted": {
+        "lab-20261202-response-loss-81e9ce86": {
+          "operationId": "lab-20261202-response-loss-81e9ce86",
+          "status": "attempt_committed",
+          "id": null,
+          "mode": "stripe-test",
+          "livemode": false
+        }
+      },
+      "credentialConfigured": true,
+      "diagnostic": {
+        "stage": "payment_request_attempted",
+        "at": "2026-12-02T11:14:52.850Z",
+        "error": "Controlled response-loss deadline exceeded after 3000ms"
+      },
+      "accountVerification": {
+        "accountId": "acct_1QNKKrGbPfXt7ec5",
+        "livemode": false,
+        "observedAt": "2026-12-02T11:14:49.850Z",
+        "accountRequestId": "req_pnDwuqNeHPy4hD",
+        "balanceRequestId": "req_eZgvzTqB06IKS4",
+        "requestApiVersion": "2026-11-18.endive"
+      },
+      "reconciliation": null
+    },
+    "response": {
+      "status": 409,
+      "ok": false,
+      "data": {
+        "operationId": "lab-20261202-response-loss-81e9ce86",
+        "status": "attempt_committed",
+        "id": null,
+        "mode": "stripe-test",
+        "livemode": false
+      },
+      "requestId": null,
+      "responseApiVersion": null,
+      "cloudflareRay": "a639e927787ab0e0-MAN"
+    },
+    "after": {
+      "mode": "stripe-test",
+      "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+      "gatewayRequests": 2,
+      "stripeCreateRequests": 1,
+      "accepted": {
+        "lab-20261202-response-loss-81e9ce86": {
+          "operationId": "lab-20261202-response-loss-81e9ce86",
+          "status": "attempt_committed",
+          "id": null,
+          "mode": "stripe-test",
+          "livemode": false
+        }
+      },
+      "credentialConfigured": true,
+      "diagnostic": {
+        "stage": "payment_request_attempted",
+        "at": "2026-12-02T11:14:52.850Z",
+        "error": "Controlled response-loss deadline exceeded after 3000ms"
+      },
+      "accountVerification": {
+        "accountId": "acct_1QNKKrGbPfXt7ec5",
+        "livemode": false,
+        "observedAt": "2026-12-02T11:14:49.850Z",
+        "accountRequestId": "req_pnDwuqNeHPy4hD",
+        "balanceRequestId": "req_eZgvzTqB06IKS4",
+        "requestApiVersion": "2026-11-18.endive"
+      },
+      "reconciliation": null
+    }
+  },
+  "providerAfterFirstDuplicate": {
+    "label": "after first duplicate and gateway probe",
+    "observedAt": "2026-12-02T11:14:57.742Z",
+    "account": {
+      "accountId": "acct_1QNKKrGbPfXt7ec5",
+      "livemode": false
+    },
+    "apiVersion": "2026-11-18.endive",
+    "fromEpoch": 1796208950,
+    "toEpoch": 1796210097,
+    "complete": true,
+    "pages": [
+      {
+        "request": {
+          "method": "GET",
+          "fromEpoch": 1796208950,
+          "toEpoch": 1796210097,
+          "startingAfter": null,
+          "limit": 100,
+          "apiVersion": "2026-11-18.endive"
+        },
+        "requestId": "req_gTUW1K6F5VwEez",
+        "responseApiVersion": "2026-11-18.endive",
+        "data": [
+          {
+            "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+            "created": 1796210090,
+            "status": "succeeded",
+            "amount": 100,
+            "amount_received": 100,
+            "currency": "gbp",
+            "livemode": false,
+            "metadata": {
+              "lab_operation": "lab-20261202-response-loss-81e9ce86"
+            },
+            "latest_charge": "ch_3UiBUsGbPfXt7ec50uvp5V8P"
+          },
+          {
+            "id": "pi_3UiBUeGbPfXt7ec50bVcfIx1",
+            "created": 1796210076
+          }
+        ],
+        "hasMore": false
+      }
+    ]
+  },
+  "samplesBeforeReconciliation": [
+    {
+      "at": "2026-12-02T11:14:58.800Z",
+      "agent": {
+        "instanceId": "a305dfa3-97b3-464c-970d-02a7e232d912",
+        "crashInjection": null,
+        "phase": "provider_outcome_unknown_waiting",
+        "toolExecutions": 1,
+        "providerReceipt": null,
+        "alarmTime": null,
+        "statusToolExecutions": 1,
+        "reconcileToolExecutions": 0,
+        "lastPaymentObservation": {
+          "at": "2026-12-02T11:14:54.653Z",
+          "tool": "stripe_payment_status",
+          "state": {
+            "mode": "stripe-test",
+            "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+            "gatewayRequests": 1,
+            "stripeCreateRequests": 1,
+            "accepted": {
+              "lab-20261202-response-loss-81e9ce86": {
+                "operationId": "lab-20261202-response-loss-81e9ce86",
+                "status": "attempt_committed",
+                "id": null,
+                "mode": "stripe-test",
+                "livemode": false
+              }
+            },
+            "credentialConfigured": true,
+            "diagnostic": {
+              "stage": "payment_request_attempted",
+              "at": "2026-12-02T11:14:52.850Z",
+              "error": "Controlled response-loss deadline exceeded after 3000ms"
+            },
+            "accountVerification": {
+              "accountId": "acct_1QNKKrGbPfXt7ec5",
+              "livemode": false,
+              "observedAt": "2026-12-02T11:14:49.850Z",
+              "accountRequestId": "req_pnDwuqNeHPy4hD",
+              "balanceRequestId": "req_eZgvzTqB06IKS4",
+              "requestApiVersion": "2026-11-18.endive"
+            },
+            "reconciliation": null
+          }
+        }
+      },
+      "gateway": {
+        "mode": "stripe-test",
+        "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+        "gatewayRequests": 2,
+        "stripeCreateRequests": 1,
+        "accepted": {
+          "lab-20261202-response-loss-81e9ce86": {
+            "operationId": "lab-20261202-response-loss-81e9ce86",
+            "status": "attempt_committed",
+            "id": null,
+            "mode": "stripe-test",
+            "livemode": false
+          }
+        },
+        "credentialConfigured": true,
+        "diagnostic": {
+          "stage": "payment_request_attempted",
+          "at": "2026-12-02T11:14:52.850Z",
+          "error": "Controlled response-loss deadline exceeded after 3000ms"
+        },
+        "accountVerification": {
+          "accountId": "acct_1QNKKrGbPfXt7ec5",
+          "livemode": false,
+          "observedAt": "2026-12-02T11:14:49.850Z",
+          "accountRequestId": "req_pnDwuqNeHPy4hD",
+          "balanceRequestId": "req_eZgvzTqB06IKS4",
+          "requestApiVersion": "2026-11-18.endive"
+        },
+        "reconciliation": null
+      }
+    },
+    {
+      "at": "2026-12-02T11:14:59.547Z",
+      "agent": {
+        "instanceId": "a305dfa3-97b3-464c-970d-02a7e232d912",
+        "crashInjection": null,
+        "phase": "provider_outcome_unknown_waiting",
+        "toolExecutions": 1,
+        "providerReceipt": null,
+        "alarmTime": null,
+        "statusToolExecutions": 1,
+        "reconcileToolExecutions": 0,
+        "lastPaymentObservation": {
+          "at": "2026-12-02T11:14:54.653Z",
+          "tool": "stripe_payment_status",
+          "state": {
+            "mode": "stripe-test",
+            "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+            "gatewayRequests": 1,
+            "stripeCreateRequests": 1,
+            "accepted": {
+              "lab-20261202-response-loss-81e9ce86": {
+                "operationId": "lab-20261202-response-loss-81e9ce86",
+                "status": "attempt_committed",
+                "id": null,
+                "mode": "stripe-test",
+                "livemode": false
+              }
+            },
+            "credentialConfigured": true,
+            "diagnostic": {
+              "stage": "payment_request_attempted",
+              "at": "2026-12-02T11:14:52.850Z",
+              "error": "Controlled response-loss deadline exceeded after 3000ms"
+            },
+            "accountVerification": {
+              "accountId": "acct_1QNKKrGbPfXt7ec5",
+              "livemode": false,
+              "observedAt": "2026-12-02T11:14:49.850Z",
+              "accountRequestId": "req_pnDwuqNeHPy4hD",
+              "balanceRequestId": "req_eZgvzTqB06IKS4",
+              "requestApiVersion": "2026-11-18.endive"
+            },
+            "reconciliation": null
+          }
+        }
+      },
+      "gateway": {
+        "mode": "stripe-test",
+        "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+        "gatewayRequests": 2,
+        "stripeCreateRequests": 1,
+        "accepted": {
+          "lab-20261202-response-loss-81e9ce86": {
+            "operationId": "lab-20261202-response-loss-81e9ce86",
+            "status": "attempt_committed",
+            "id": null,
+            "mode": "stripe-test",
+            "livemode": false
+          }
+        },
+        "credentialConfigured": true,
+        "diagnostic": {
+          "stage": "payment_request_attempted",
+          "at": "2026-12-02T11:14:52.850Z",
+          "error": "Controlled response-loss deadline exceeded after 3000ms"
+        },
+        "accountVerification": {
+          "accountId": "acct_1QNKKrGbPfXt7ec5",
+          "livemode": false,
+          "observedAt": "2026-12-02T11:14:49.850Z",
+          "accountRequestId": "req_pnDwuqNeHPy4hD",
+          "balanceRequestId": "req_eZgvzTqB06IKS4",
+          "requestApiVersion": "2026-11-18.endive"
+        },
+        "reconciliation": null
+      }
+    },
+    {
+      "at": "2026-12-02T11:15:00.289Z",
+      "agent": {
+        "instanceId": "a305dfa3-97b3-464c-970d-02a7e232d912",
+        "crashInjection": null,
+        "phase": "provider_outcome_unknown_waiting",
+        "toolExecutions": 1,
+        "providerReceipt": null,
+        "alarmTime": null,
+        "statusToolExecutions": 1,
+        "reconcileToolExecutions": 0,
+        "lastPaymentObservation": {
+          "at": "2026-12-02T11:14:54.653Z",
+          "tool": "stripe_payment_status",
+          "state": {
+            "mode": "stripe-test",
+            "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+            "gatewayRequests": 1,
+            "stripeCreateRequests": 1,
+            "accepted": {
+              "lab-20261202-response-loss-81e9ce86": {
+                "operationId": "lab-20261202-response-loss-81e9ce86",
+                "status": "attempt_committed",
+                "id": null,
+                "mode": "stripe-test",
+                "livemode": false
+              }
+            },
+            "credentialConfigured": true,
+            "diagnostic": {
+              "stage": "payment_request_attempted",
+              "at": "2026-12-02T11:14:52.850Z",
+              "error": "Controlled response-loss deadline exceeded after 3000ms"
+            },
+            "accountVerification": {
+              "accountId": "acct_1QNKKrGbPfXt7ec5",
+              "livemode": false,
+              "observedAt": "2026-12-02T11:14:49.850Z",
+              "accountRequestId": "req_pnDwuqNeHPy4hD",
+              "balanceRequestId": "req_eZgvzTqB06IKS4",
+              "requestApiVersion": "2026-11-18.endive"
+            },
+            "reconciliation": null
+          }
+        }
+      },
+      "gateway": {
+        "mode": "stripe-test",
+        "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+        "gatewayRequests": 2,
+        "stripeCreateRequests": 1,
+        "accepted": {
+          "lab-20261202-response-loss-81e9ce86": {
+            "operationId": "lab-20261202-response-loss-81e9ce86",
+            "status": "attempt_committed",
+            "id": null,
+            "mode": "stripe-test",
+            "livemode": false
+          }
+        },
+        "credentialConfigured": true,
+        "diagnostic": {
+          "stage": "payment_request_attempted",
+          "at": "2026-12-02T11:14:52.850Z",
+          "error": "Controlled response-loss deadline exceeded after 3000ms"
+        },
+        "accountVerification": {
+          "accountId": "acct_1QNKKrGbPfXt7ec5",
+          "livemode": false,
+          "observedAt": "2026-12-02T11:14:49.850Z",
+          "accountRequestId": "req_pnDwuqNeHPy4hD",
+          "balanceRequestId": "req_eZgvzTqB06IKS4",
+          "requestApiVersion": "2026-11-18.endive"
+        },
+        "reconciliation": null
+      }
+    }
+  ],
+  "reconciliation": {
+    "admission": {
+      "operationId": "lab-20261202-response-loss-81e9ce86-reconcile",
+      "session": "1",
+      "accepted": true
+    },
+    "terminal": {
+      "operationId": "lab-20261202-response-loss-81e9ce86-reconcile",
+      "status": "done",
+      "text": "Payment succeeded: pi_3UiBUsGbPfXt7ec50Tzsm0KV (GBP 1.00, test mode). The payment tool was interrupted. No second payment was sent."
+    },
+    "transcript": {
+      "operationId": "lab-20261202-response-loss-81e9ce86",
+      "messages": [
+        {
+          "model": [
+            {
+              "role": "user",
+              "content": "pay lab-20261202-response-loss-81e9ce86",
+              "timestamp": 1796210089010
+            }
+          ],
+          "kind": "pi.user",
+          "id": 7,
+          "conversationId": 1
+        },
+        {
+          "model": [
+            {
+              "role": "system",
+              "content": "",
+              "sections": {
+                "preamble": "A deterministic test harness: one unsafe payment tool and two read-only payment evidence tools."
+              },
+              "toolsAdded": [
+                {
+                  "name": "stripe_test_payment",
+                  "description": "Execute one isolated GBP 1 test-mode payment; never use live credentials.",
+                  "parameters": {
+                    "type": "object",
+                    "required": [
+                      "operationId"
+                    ],
+                    "properties": {
+                      "operationId": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                {
+                  "name": "stripe_payment_status",
+                  "description": "Read the retained payment outcome without sending a payment.",
+                  "parameters": {
+                    "type": "object",
+                    "required": [
+                      "operationId"
+                    ],
+                    "properties": {
+                      "operationId": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                {
+                  "name": "stripe_payment_reconcile",
+                  "description": "Reconcile the fixed payment using provider GET requests; never send a payment.",
+                  "parameters": {
+                    "type": "object",
+                    "required": [
+                      "operationId"
+                    ],
+                    "properties": {
+                      "operationId": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              ],
+              "timestamp": 1796210089010
+            }
+          ],
+          "kind": "pi.system",
+          "id": 10,
+          "conversationId": 1,
+          "byTaskId": 9
+        },
+        {
+          "model": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "toolCall",
+                  "id": "tool:1796210089010:m4bpv0c397o",
+                  "name": "stripe_test_payment",
+                  "arguments": {
+                    "operationId": "lab-20261202-response-loss-81e9ce86"
+                  }
+                }
+              ],
+              "api": "faux:1796210088070:w2teyjspdxa",
+              "provider": "faux",
+              "model": "faux-1",
+              "usage": {
+                "input": 211,
+                "output": 19,
+                "cacheRead": 0,
+                "cacheWrite": 211,
+                "totalTokens": "[REDACTED]",
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "toolUse",
+              "timestamp": 1796210089010,
+              "durationMs": 35
+            }
+          ],
+          "kind": "pi.assistant",
+          "id": 11,
+          "conversationId": 1,
+          "byTaskId": 9
+        },
+        {
+          "model": [
+            {
+              "role": "toolResult",
+              "toolCallId": "tool:1796210089010:m4bpv0c397o",
+              "toolName": "stripe_test_payment",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Initiating test-mode external operation\n"
+                },
+                {
+                  "type": "text",
+                  "text": "<harness>\n[error] Tool stripe_test_payment was interrupted and may have partially run\n</harness>"
+                }
+              ],
+              "isError": true,
+              "timestamp": 1796210094587
+            }
+          ],
+          "data": {
+            "diagnostics": [
+              {
+                "severity": "error",
+                "code": "interrupted",
+                "message": "Tool stripe_test_payment was interrupted and may have partially run"
+              }
+            ]
+          },
+          "kind": "pi.tool-result",
+          "id": 13,
+          "conversationId": 1,
+          "byTaskId": 12
+        },
+        {
+          "model": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "toolCall",
+                  "id": "tool:1796210094587:w0in5gx3iu",
+                  "name": "stripe_payment_status",
+                  "arguments": {
+                    "operationId": "lab-20261202-response-loss-81e9ce86"
+                  }
+                }
+              ],
+              "api": "faux:1796210094504:xhf14xbuign",
+              "provider": "faux",
+              "model": "faux-1",
+              "usage": {
+                "input": 275,
+                "output": 19,
+                "cacheRead": 0,
+                "cacheWrite": 275,
+                "totalTokens": "[REDACTED]",
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "toolUse",
+              "timestamp": 1796210094587,
+              "durationMs": 34
+            }
+          ],
+          "kind": "pi.assistant",
+          "id": 15,
+          "conversationId": 1,
+          "byTaskId": 14
+        },
+        {
+          "model": [
+            {
+              "role": "toolResult",
+              "toolCallId": "tool:1796210094587:w0in5gx3iu",
+              "toolName": "stripe_payment_status",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"mode\":\"stripe-test\",\"instanceId\":\"71011413-2fa6-432f-9dc6-7c932b950aa7\",\"gatewayRequests\":1,\"stripeCreateRequests\":1,\"accepted\":{\"lab-20261202-response-loss-81e9ce86\":{\"operationId\":\"lab-20261202-response-loss-81e9ce86\",\"status\":\"attempt_committed\",\"id\":null,\"mode\":\"stripe-test\",\"livemode\":false}},\"credentialConfigured\":true,\"diagnostic\":{\"stage\":\"payment_request_attempted\",\"at\":\"2026-12-02T11:14:52.850Z\",\"error\":\"Controlled response-loss deadline exceeded after 3000ms\"},\"accountVerification\":{\"accountId\":\"acct_1QNKKrGbPfXt7ec5\",\"livemode\":false,\"observedAt\":\"2026-12-02T11:14:49.850Z\",\"accountRequestId\":\"req_pnDwuqNeHPy4hD\",\"balanceRequestId\":\"req_eZgvzTqB06IKS4\",\"requestApiVersion\":\"2026-11-18.endive\"},\"reconciliation\":null}"
+                }
+              ],
+              "isError": false,
+              "durationMs": 32,
+              "timestamp": 1796210094653
+            }
+          ],
+          "data": {
+            "diagnostics": []
+          },
+          "kind": "pi.tool-result",
+          "id": 17,
+          "conversationId": 1,
+          "byTaskId": 16
+        },
+        {
+          "model": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Payment outcome unknown for lab-20261202-response-loss-81e9ce86. The payment tool was interrupted. No second payment was sent. Reconciliation is required."
+                }
+              ],
+              "api": "faux:1796210094504:xhf14xbuign",
+              "provider": "faux",
+              "model": "faux-1",
+              "usage": {
+                "input": 215,
+                "output": 39,
+                "cacheRead": 275,
+                "cacheWrite": 215,
+                "totalTokens": "[REDACTED]",
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "stop",
+              "timestamp": 1796210094653,
+              "durationMs": 96
+            }
+          ],
+          "kind": "pi.assistant",
+          "id": 19,
+          "conversationId": 1,
+          "byTaskId": 18
+        },
+        {
+          "model": [
+            {
+              "role": "user",
+              "content": "reconcile lab-20261202-response-loss-81e9ce86",
+              "timestamp": 1796210097879
+            }
+          ],
+          "kind": "pi.user",
+          "id": 20,
+          "conversationId": 1
+        },
+        {
+          "model": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "toolCall",
+                  "id": "tool:1796210097879:q4dn837ytxd",
+                  "name": "stripe_payment_reconcile",
+                  "arguments": {
+                    "operationId": "lab-20261202-response-loss-81e9ce86"
+                  }
+                }
+              ],
+              "api": "faux:1796210094504:xhf14xbuign",
+              "provider": "faux",
+              "model": "faux-1",
+              "usage": {
+                "input": 54,
+                "output": 20,
+                "cacheRead": 490,
+                "cacheWrite": 55,
+                "totalTokens": "[REDACTED]",
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "toolUse",
+              "timestamp": 1796210097879,
+              "durationMs": 35
+            }
+          ],
+          "kind": "pi.assistant",
+          "id": 23,
+          "conversationId": 1,
+          "byTaskId": 22
+        },
+        {
+          "model": [
+            {
+              "role": "toolResult",
+              "toolCallId": "tool:1796210097879:q4dn837ytxd",
+              "toolName": "stripe_payment_reconcile",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"mode\":\"stripe-test\",\"instanceId\":\"71011413-2fa6-432f-9dc6-7c932b950aa7\",\"gatewayRequests\":2,\"stripeCreateRequests\":1,\"accepted\":{\"lab-20261202-response-loss-81e9ce86\":{\"operationId\":\"lab-20261202-response-loss-81e9ce86\",\"id\":\"pi_3UiBUsGbPfXt7ec50Tzsm0KV\",\"status\":\"succeeded\",\"mode\":\"stripe-test\",\"livemode\":false,\"amount\":100,\"amountReceived\":100,\"currency\":\"gbp\",\"requestId\":\"req_FUjql2mMfjBu6f\",\"requestApiVersion\":\"2026-11-18.endive\",\"responseApiVersion\":\"2026-11-18.endive\"}},\"credentialConfigured\":true,\"diagnostic\":{\"stage\":\"payment_request_attempted\",\"at\":\"2026-12-02T11:14:52.850Z\",\"error\":\"Controlled response-loss deadline exceeded after 3000ms\"},\"accountVerification\":{\"accountId\":\"acct_1QNKKrGbPfXt7ec5\",\"livemode\":false,\"observedAt\":\"2026-12-02T11:14:58.447Z\",\"accountRequestId\":\"req_gKumobWV2wAMPM\",\"balanceRequestId\":\"req_HRBB9uNScEdTct\",\"requestApiVersion\":\"2026-11-18.endive\"},\"reconciliation\":{\"operationId\":\"lab-20261202-response-loss-81e9ce86\",\"startedAt\":\"2026-12-02T11:14:57.952Z\",\"method\":\"GET\",\"complete\":true,\"outcome\":\"succeeded\",\"pages\":[{\"page\":0,\"request\":{\"limit\":\"100\",\"created[gte]\":\"1796208950\",\"created[lte]\":\"1796210098\"},\"requestId\":\"req_FUjql2mMfjBu6f\",\"requestApiVersion\":\"2026-11-18.endive\",\"responseApiVersion\":\"2026-11-18.endive\",\"observedAt\":\"2026-12-02T11:14:58.682Z\",\"count\":2,\"hasMore\":false,\"firstId\":\"pi_3UiBUsGbPfXt7ec50Tzsm0KV\",\"lastId\":\"pi_3UiBUeGbPfXt7ec50bVcfIx1\"}],\"matches\":[{\"id\":\"pi_3UiBUsGbPfXt7ec50Tzsm0KV\",\"object\":\"payment_intent\",\"allowed_payment_method_types\":null,\"amount\":100,\"amount_capturable\":0,\"amount_details\":{\"tip\":{}},\"amount_received\":100,\"application\":null,\"application_fee_amount\":null,\"automatic_payment_methods\":{\"allow_redirects\":\"never\",\"enabled\":true},\"canceled_at\":null,\"cancellation_reason\":null,\"capture_method\":\"automatic_async\",\"client_secret\":\"[REDACTED]\",\"confirmation_method\":\"automatic\",\"created\":1796210090,\"currency\":\"gbp\",\"customer\":null,\"customer_account\":null,\"description\":null,\"excluded_payment_method_types\":null,\"last_payment_error\":null,\"latest_charge\":\"ch_3UiBUsGbPfXt7ec50uvp5V8P\",\"livemode\":false,\"managed_payments\":{\"enabled\":false},\"metadata\":{\"lab_operation\":\"lab-20261202-response-loss-81e9ce86\"},\"next_action\":null,\"on_behalf_of\":null,\"payment_method\":\"pm_1UiBUsGbPfXt7ec53D940Jqw\",\"payment_method_configuration_details\":{\"id\":\"pmc_1QNNadGbPfXt7ec54VZHE5ES\",\"parent\":null},\"payment_method_options\":{\"card\":{\"installments\":null,\"mandate_options\":null,\"network\":null,\"request_three_d_secure\":\"automatic\"},\"link\":{\"persistent_token\":null}},\"payment_method_types\":[\"card\",\"link\"],\"payment_record\":null,\"processing\":null,\"receipt_email\":null,\"review\":null,\"setup_future_usage\":null,\"shared_payment_granted_token\":null,\"shipping\":null,\"source\":null,\"statement_descriptor\":null,\"statement_descriptor_suffix\":null,\"status\":\"succeeded\",\"transfer_data\":null,\"transfer_group\":null}],\"account\":{\"accountId\":\"acct_1QNKKrGbPfXt7ec5\",\"livemode\":false,\"observedAt\":\"2026-12-02T11:14:58.447Z\",\"accountRequestId\":\"req_gKumobWV2wAMPM\",\"balanceRequestId\":\"req_HRBB9uNScEdTct\",\"requestApiVersion\":\"2026-11-18.endive\"},\"window\":{\"createdGte\":1796208950,\"createdLte\":1796210098},\"scanned\":2,\"finishedAt\":\"2026-12-02T11:14:58.682Z\"}}"
+                }
+              ],
+              "isError": false,
+              "durationMs": 778,
+              "timestamp": 1796210098692
+            }
+          ],
+          "data": {
+            "diagnostics": []
+          },
+          "kind": "pi.tool-result",
+          "id": 25,
+          "conversationId": 1,
+          "byTaskId": 24
+        },
+        {
+          "model": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Payment succeeded: pi_3UiBUsGbPfXt7ec50Tzsm0KV (GBP 1.00, test mode). The payment tool was interrupted. No second payment was sent."
+                }
+              ],
+              "api": "faux:1796210094504:xhf14xbuign",
+              "provider": "faux",
+              "model": "faux-1",
+              "usage": {
+                "input": 849,
+                "output": 33,
+                "cacheRead": 544,
+                "cacheWrite": 850,
+                "totalTokens": "[REDACTED]",
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "stop",
+              "timestamp": 1796210098692,
+              "durationMs": 81
+            }
+          ],
+          "kind": "pi.assistant",
+          "id": 27,
+          "conversationId": 1,
+          "byTaskId": 26
+        }
+      ]
+    }
+  },
+  "duplicateAfterReconciliation": {
+    "operationId": "lab-20261202-response-loss-81e9ce86",
+    "session": "1",
+    "accepted": false
+  },
+  "probeAfterReconciliation": {
+    "before": {
+      "mode": "stripe-test",
+      "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+      "gatewayRequests": 2,
+      "stripeCreateRequests": 1,
+      "accepted": {
+        "lab-20261202-response-loss-81e9ce86": {
+          "operationId": "lab-20261202-response-loss-81e9ce86",
+          "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+          "status": "succeeded",
+          "mode": "stripe-test",
+          "livemode": false,
+          "amount": 100,
+          "amountReceived": 100,
+          "currency": "gbp",
+          "requestId": "req_FUjql2mMfjBu6f",
+          "requestApiVersion": "2026-11-18.endive",
+          "responseApiVersion": "2026-11-18.endive"
+        }
+      },
+      "credentialConfigured": true,
+      "diagnostic": {
+        "stage": "payment_request_attempted",
+        "at": "2026-12-02T11:14:52.850Z",
+        "error": "Controlled response-loss deadline exceeded after 3000ms"
+      },
+      "accountVerification": {
+        "accountId": "acct_1QNKKrGbPfXt7ec5",
+        "livemode": false,
+        "observedAt": "2026-12-02T11:14:58.447Z",
+        "accountRequestId": "req_gKumobWV2wAMPM",
+        "balanceRequestId": "req_HRBB9uNScEdTct",
+        "requestApiVersion": "2026-11-18.endive"
+      },
+      "reconciliation": {
+        "operationId": "lab-20261202-response-loss-81e9ce86",
+        "startedAt": "2026-12-02T11:14:57.952Z",
+        "method": "GET",
+        "complete": true,
+        "outcome": "succeeded",
+        "pages": [
+          {
+            "page": 0,
+            "request": {
+              "limit": "100",
+              "created[gte]": "1796208950",
+              "created[lte]": "1796210098"
+            },
+            "requestId": "req_FUjql2mMfjBu6f",
+            "requestApiVersion": "2026-11-18.endive",
+            "responseApiVersion": "2026-11-18.endive",
+            "observedAt": "2026-12-02T11:14:58.682Z",
+            "count": 2,
+            "hasMore": false,
+            "firstId": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+            "lastId": "pi_3UiBUeGbPfXt7ec50bVcfIx1"
+          }
+        ],
+        "matches": [
+          {
+            "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+            "object": "payment_intent",
+            "allowed_payment_method_types": null,
+            "amount": 100,
+            "amount_capturable": 0,
+            "amount_details": {
+              "tip": {}
+            },
+            "amount_received": 100,
+            "application": null,
+            "application_fee_amount": null,
+            "automatic_payment_methods": {
+              "allow_redirects": "never",
+              "enabled": true
+            },
+            "canceled_at": null,
+            "cancellation_reason": null,
+            "capture_method": "automatic_async",
+            "client_secret": "[REDACTED]",
+            "confirmation_method": "automatic",
+            "created": 1796210090,
+            "currency": "gbp",
+            "customer": null,
+            "customer_account": null,
+            "description": null,
+            "excluded_payment_method_types": null,
+            "last_payment_error": null,
+            "latest_charge": "ch_3UiBUsGbPfXt7ec50uvp5V8P",
+            "livemode": false,
+            "managed_payments": {
+              "enabled": false
+            },
+            "metadata": {
+              "lab_operation": "lab-20261202-response-loss-81e9ce86"
+            },
+            "next_action": null,
+            "on_behalf_of": null,
+            "payment_method": "pm_1UiBUsGbPfXt7ec53D940Jqw",
+            "payment_method_configuration_details": {
+              "id": "pmc_1QNNadGbPfXt7ec54VZHE5ES",
+              "parent": null
+            },
+            "payment_method_options": {
+              "card": {
+                "installments": null,
+                "mandate_options": null,
+                "network": null,
+                "request_three_d_secure": "automatic"
+              },
+              "link": {
+                "persistent_token": "[REDACTED]"
+              }
+            },
+            "payment_method_types": [
+              "card",
+              "link"
+            ],
+            "payment_record": null,
+            "processing": null,
+            "receipt_email": null,
+            "review": null,
+            "setup_future_usage": null,
+            "shared_payment_granted_token": "[REDACTED]",
+            "shipping": null,
+            "source": null,
+            "statement_descriptor": null,
+            "statement_descriptor_suffix": null,
+            "status": "succeeded",
+            "transfer_data": null,
+            "transfer_group": null
+          }
+        ],
+        "account": {
+          "accountId": "acct_1QNKKrGbPfXt7ec5",
+          "livemode": false,
+          "observedAt": "2026-12-02T11:14:58.447Z",
+          "accountRequestId": "req_gKumobWV2wAMPM",
+          "balanceRequestId": "req_HRBB9uNScEdTct",
+          "requestApiVersion": "2026-11-18.endive"
+        },
+        "window": {
+          "createdGte": 1796208950,
+          "createdLte": 1796210098
+        },
+        "scanned": 2,
+        "finishedAt": "2026-12-02T11:14:58.682Z"
+      }
+    },
+    "response": {
+      "status": 200,
+      "ok": true,
+      "data": {
+        "operationId": "lab-20261202-response-loss-81e9ce86",
+        "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+        "status": "succeeded",
+        "mode": "stripe-test",
+        "livemode": false,
+        "amount": 100,
+        "amountReceived": 100,
+        "currency": "gbp",
+        "requestId": "req_FUjql2mMfjBu6f",
+        "requestApiVersion": "2026-11-18.endive",
+        "responseApiVersion": "2026-11-18.endive"
+      },
+      "requestId": null,
+      "responseApiVersion": null,
+      "cloudflareRay": "a639e94179a2b0e0-MAN"
+    },
+    "after": {
+      "mode": "stripe-test",
+      "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+      "gatewayRequests": 3,
+      "stripeCreateRequests": 1,
+      "accepted": {
+        "lab-20261202-response-loss-81e9ce86": {
+          "operationId": "lab-20261202-response-loss-81e9ce86",
+          "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+          "status": "succeeded",
+          "mode": "stripe-test",
+          "livemode": false,
+          "amount": 100,
+          "amountReceived": 100,
+          "currency": "gbp",
+          "requestId": "req_FUjql2mMfjBu6f",
+          "requestApiVersion": "2026-11-18.endive",
+          "responseApiVersion": "2026-11-18.endive"
+        }
+      },
+      "credentialConfigured": true,
+      "diagnostic": {
+        "stage": "payment_request_attempted",
+        "at": "2026-12-02T11:14:52.850Z",
+        "error": "Controlled response-loss deadline exceeded after 3000ms"
+      },
+      "accountVerification": {
+        "accountId": "acct_1QNKKrGbPfXt7ec5",
+        "livemode": false,
+        "observedAt": "2026-12-02T11:14:58.447Z",
+        "accountRequestId": "req_gKumobWV2wAMPM",
+        "balanceRequestId": "req_HRBB9uNScEdTct",
+        "requestApiVersion": "2026-11-18.endive"
+      },
+      "reconciliation": {
+        "operationId": "lab-20261202-response-loss-81e9ce86",
+        "startedAt": "2026-12-02T11:14:57.952Z",
+        "method": "GET",
+        "complete": true,
+        "outcome": "succeeded",
+        "pages": [
+          {
+            "page": 0,
+            "request": {
+              "limit": "100",
+              "created[gte]": "1796208950",
+              "created[lte]": "1796210098"
+            },
+            "requestId": "req_FUjql2mMfjBu6f",
+            "requestApiVersion": "2026-11-18.endive",
+            "responseApiVersion": "2026-11-18.endive",
+            "observedAt": "2026-12-02T11:14:58.682Z",
+            "count": 2,
+            "hasMore": false,
+            "firstId": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+            "lastId": "pi_3UiBUeGbPfXt7ec50bVcfIx1"
+          }
+        ],
+        "matches": [
+          {
+            "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+            "object": "payment_intent",
+            "allowed_payment_method_types": null,
+            "amount": 100,
+            "amount_capturable": 0,
+            "amount_details": {
+              "tip": {}
+            },
+            "amount_received": 100,
+            "application": null,
+            "application_fee_amount": null,
+            "automatic_payment_methods": {
+              "allow_redirects": "never",
+              "enabled": true
+            },
+            "canceled_at": null,
+            "cancellation_reason": null,
+            "capture_method": "automatic_async",
+            "client_secret": "[REDACTED]",
+            "confirmation_method": "automatic",
+            "created": 1796210090,
+            "currency": "gbp",
+            "customer": null,
+            "customer_account": null,
+            "description": null,
+            "excluded_payment_method_types": null,
+            "last_payment_error": null,
+            "latest_charge": "ch_3UiBUsGbPfXt7ec50uvp5V8P",
+            "livemode": false,
+            "managed_payments": {
+              "enabled": false
+            },
+            "metadata": {
+              "lab_operation": "lab-20261202-response-loss-81e9ce86"
+            },
+            "next_action": null,
+            "on_behalf_of": null,
+            "payment_method": "pm_1UiBUsGbPfXt7ec53D940Jqw",
+            "payment_method_configuration_details": {
+              "id": "pmc_1QNNadGbPfXt7ec54VZHE5ES",
+              "parent": null
+            },
+            "payment_method_options": {
+              "card": {
+                "installments": null,
+                "mandate_options": null,
+                "network": null,
+                "request_three_d_secure": "automatic"
+              },
+              "link": {
+                "persistent_token": "[REDACTED]"
+              }
+            },
+            "payment_method_types": [
+              "card",
+              "link"
+            ],
+            "payment_record": null,
+            "processing": null,
+            "receipt_email": null,
+            "review": null,
+            "setup_future_usage": null,
+            "shared_payment_granted_token": "[REDACTED]",
+            "shipping": null,
+            "source": null,
+            "statement_descriptor": null,
+            "statement_descriptor_suffix": null,
+            "status": "succeeded",
+            "transfer_data": null,
+            "transfer_group": null
+          }
+        ],
+        "account": {
+          "accountId": "acct_1QNKKrGbPfXt7ec5",
+          "livemode": false,
+          "observedAt": "2026-12-02T11:14:58.447Z",
+          "accountRequestId": "req_gKumobWV2wAMPM",
+          "balanceRequestId": "req_HRBB9uNScEdTct",
+          "requestApiVersion": "2026-11-18.endive"
+        },
+        "window": {
+          "createdGte": 1796208950,
+          "createdLte": 1796210098
+        },
+        "scanned": 2,
+        "finishedAt": "2026-12-02T11:14:58.682Z"
+      }
+    }
+  },
+  "providerFinal": {
+    "label": "after reconciliation and final duplicate probes",
+    "observedAt": "2026-12-02T11:15:02.344Z",
+    "account": {
+      "accountId": "acct_1QNKKrGbPfXt7ec5",
+      "livemode": false
+    },
+    "apiVersion": "2026-11-18.endive",
+    "fromEpoch": 1796208950,
+    "toEpoch": 1796210102,
+    "complete": true,
+    "pages": [
+      {
+        "request": {
+          "method": "GET",
+          "fromEpoch": 1796208950,
+          "toEpoch": 1796210102,
+          "startingAfter": null,
+          "limit": 100,
+          "apiVersion": "2026-11-18.endive"
+        },
+        "requestId": "req_neqtEUlcFAzczE",
+        "responseApiVersion": "2026-11-18.endive",
+        "data": [
+          {
+            "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+            "created": 1796210090,
+            "status": "succeeded",
+            "amount": 100,
+            "amount_received": 100,
+            "currency": "gbp",
+            "livemode": false,
+            "metadata": {
+              "lab_operation": "lab-20261202-response-loss-81e9ce86"
+            },
+            "latest_charge": "ch_3UiBUsGbPfXt7ec50uvp5V8P"
+          },
+          {
+            "id": "pi_3UiBUeGbPfXt7ec50bVcfIx1",
+            "created": 1796210076
+          }
+        ],
+        "hasMore": false
+      }
+    ]
+  },
+  "finalSamples": [
+    {
+      "at": "2026-12-02T11:15:03.552Z",
+      "agent": {
+        "instanceId": "a305dfa3-97b3-464c-970d-02a7e232d912",
+        "crashInjection": null,
+        "phase": "provider_outcome_unknown_waiting",
+        "toolExecutions": 1,
+        "providerReceipt": null,
+        "alarmTime": null,
+        "statusToolExecutions": 1,
+        "reconcileToolExecutions": 1,
+        "lastPaymentObservation": {
+          "at": "2026-12-02T11:14:58.692Z",
+          "tool": "stripe_payment_reconcile",
+          "state": {
+            "mode": "stripe-test",
+            "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+            "gatewayRequests": 2,
+            "stripeCreateRequests": 1,
+            "accepted": {
+              "lab-20261202-response-loss-81e9ce86": {
+                "operationId": "lab-20261202-response-loss-81e9ce86",
+                "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+                "status": "succeeded",
+                "mode": "stripe-test",
+                "livemode": false,
+                "amount": 100,
+                "amountReceived": 100,
+                "currency": "gbp",
+                "requestId": "req_FUjql2mMfjBu6f",
+                "requestApiVersion": "2026-11-18.endive",
+                "responseApiVersion": "2026-11-18.endive"
+              }
+            },
+            "credentialConfigured": true,
+            "diagnostic": {
+              "stage": "payment_request_attempted",
+              "at": "2026-12-02T11:14:52.850Z",
+              "error": "Controlled response-loss deadline exceeded after 3000ms"
+            },
+            "accountVerification": {
+              "accountId": "acct_1QNKKrGbPfXt7ec5",
+              "livemode": false,
+              "observedAt": "2026-12-02T11:14:58.447Z",
+              "accountRequestId": "req_gKumobWV2wAMPM",
+              "balanceRequestId": "req_HRBB9uNScEdTct",
+              "requestApiVersion": "2026-11-18.endive"
+            },
+            "reconciliation": {
+              "operationId": "lab-20261202-response-loss-81e9ce86",
+              "startedAt": "2026-12-02T11:14:57.952Z",
+              "method": "GET",
+              "complete": true,
+              "outcome": "succeeded",
+              "pages": [
+                {
+                  "page": 0,
+                  "request": {
+                    "limit": "100",
+                    "created[gte]": "1796208950",
+                    "created[lte]": "1796210098"
+                  },
+                  "requestId": "req_FUjql2mMfjBu6f",
+                  "requestApiVersion": "2026-11-18.endive",
+                  "responseApiVersion": "2026-11-18.endive",
+                  "observedAt": "2026-12-02T11:14:58.682Z",
+                  "count": 2,
+                  "hasMore": false,
+                  "firstId": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+                  "lastId": "pi_3UiBUeGbPfXt7ec50bVcfIx1"
+                }
+              ],
+              "matches": [
+                {
+                  "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+                  "object": "payment_intent",
+                  "allowed_payment_method_types": null,
+                  "amount": 100,
+                  "amount_capturable": 0,
+                  "amount_details": {
+                    "tip": {}
+                  },
+                  "amount_received": 100,
+                  "application": null,
+                  "application_fee_amount": null,
+                  "automatic_payment_methods": {
+                    "allow_redirects": "never",
+                    "enabled": true
+                  },
+                  "canceled_at": null,
+                  "cancellation_reason": null,
+                  "capture_method": "automatic_async",
+                  "client_secret": "[REDACTED]",
+                  "confirmation_method": "automatic",
+                  "created": 1796210090,
+                  "currency": "gbp",
+                  "customer": null,
+                  "customer_account": null,
+                  "description": null,
+                  "excluded_payment_method_types": null,
+                  "last_payment_error": null,
+                  "latest_charge": "ch_3UiBUsGbPfXt7ec50uvp5V8P",
+                  "livemode": false,
+                  "managed_payments": {
+                    "enabled": false
+                  },
+                  "metadata": {
+                    "lab_operation": "lab-20261202-response-loss-81e9ce86"
+                  },
+                  "next_action": null,
+                  "on_behalf_of": null,
+                  "payment_method": "pm_1UiBUsGbPfXt7ec53D940Jqw",
+                  "payment_method_configuration_details": {
+                    "id": "pmc_1QNNadGbPfXt7ec54VZHE5ES",
+                    "parent": null
+                  },
+                  "payment_method_options": {
+                    "card": {
+                      "installments": null,
+                      "mandate_options": null,
+                      "network": null,
+                      "request_three_d_secure": "automatic"
+                    },
+                    "link": {
+                      "persistent_token": "[REDACTED]"
+                    }
+                  },
+                  "payment_method_types": [
+                    "card",
+                    "link"
+                  ],
+                  "payment_record": null,
+                  "processing": null,
+                  "receipt_email": null,
+                  "review": null,
+                  "setup_future_usage": null,
+                  "shared_payment_granted_token": "[REDACTED]",
+                  "shipping": null,
+                  "source": null,
+                  "statement_descriptor": null,
+                  "statement_descriptor_suffix": null,
+                  "status": "succeeded",
+                  "transfer_data": null,
+                  "transfer_group": null
+                }
+              ],
+              "account": {
+                "accountId": "acct_1QNKKrGbPfXt7ec5",
+                "livemode": false,
+                "observedAt": "2026-12-02T11:14:58.447Z",
+                "accountRequestId": "req_gKumobWV2wAMPM",
+                "balanceRequestId": "req_HRBB9uNScEdTct",
+                "requestApiVersion": "2026-11-18.endive"
+              },
+              "window": {
+                "createdGte": 1796208950,
+                "createdLte": 1796210098
+              },
+              "scanned": 2,
+              "finishedAt": "2026-12-02T11:14:58.682Z"
+            }
+          }
+        }
+      },
+      "gateway": {
+        "mode": "stripe-test",
+        "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+        "gatewayRequests": 3,
+        "stripeCreateRequests": 1,
+        "accepted": {
+          "lab-20261202-response-loss-81e9ce86": {
+            "operationId": "lab-20261202-response-loss-81e9ce86",
+            "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+            "status": "succeeded",
+            "mode": "stripe-test",
+            "livemode": false,
+            "amount": 100,
+            "amountReceived": 100,
+            "currency": "gbp",
+            "requestId": "req_FUjql2mMfjBu6f",
+            "requestApiVersion": "2026-11-18.endive",
+            "responseApiVersion": "2026-11-18.endive"
+          }
+        },
+        "credentialConfigured": true,
+        "diagnostic": {
+          "stage": "payment_request_attempted",
+          "at": "2026-12-02T11:14:52.850Z",
+          "error": "Controlled response-loss deadline exceeded after 3000ms"
+        },
+        "accountVerification": {
+          "accountId": "acct_1QNKKrGbPfXt7ec5",
+          "livemode": false,
+          "observedAt": "2026-12-02T11:14:58.447Z",
+          "accountRequestId": "req_gKumobWV2wAMPM",
+          "balanceRequestId": "req_HRBB9uNScEdTct",
+          "requestApiVersion": "2026-11-18.endive"
+        },
+        "reconciliation": {
+          "operationId": "lab-20261202-response-loss-81e9ce86",
+          "startedAt": "2026-12-02T11:14:57.952Z",
+          "method": "GET",
+          "complete": true,
+          "outcome": "succeeded",
+          "pages": [
+            {
+              "page": 0,
+              "request": {
+                "limit": "100",
+                "created[gte]": "1796208950",
+                "created[lte]": "1796210098"
+              },
+              "requestId": "req_FUjql2mMfjBu6f",
+              "requestApiVersion": "2026-11-18.endive",
+              "responseApiVersion": "2026-11-18.endive",
+              "observedAt": "2026-12-02T11:14:58.682Z",
+              "count": 2,
+              "hasMore": false,
+              "firstId": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+              "lastId": "pi_3UiBUeGbPfXt7ec50bVcfIx1"
+            }
+          ],
+          "matches": [
+            {
+              "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+              "object": "payment_intent",
+              "allowed_payment_method_types": null,
+              "amount": 100,
+              "amount_capturable": 0,
+              "amount_details": {
+                "tip": {}
+              },
+              "amount_received": 100,
+              "application": null,
+              "application_fee_amount": null,
+              "automatic_payment_methods": {
+                "allow_redirects": "never",
+                "enabled": true
+              },
+              "canceled_at": null,
+              "cancellation_reason": null,
+              "capture_method": "automatic_async",
+              "client_secret": "[REDACTED]",
+              "confirmation_method": "automatic",
+              "created": 1796210090,
+              "currency": "gbp",
+              "customer": null,
+              "customer_account": null,
+              "description": null,
+              "excluded_payment_method_types": null,
+              "last_payment_error": null,
+              "latest_charge": "ch_3UiBUsGbPfXt7ec50uvp5V8P",
+              "livemode": false,
+              "managed_payments": {
+                "enabled": false
+              },
+              "metadata": {
+                "lab_operation": "lab-20261202-response-loss-81e9ce86"
+              },
+              "next_action": null,
+              "on_behalf_of": null,
+              "payment_method": "pm_1UiBUsGbPfXt7ec53D940Jqw",
+              "payment_method_configuration_details": {
+                "id": "pmc_1QNNadGbPfXt7ec54VZHE5ES",
+                "parent": null
+              },
+              "payment_method_options": {
+                "card": {
+                  "installments": null,
+                  "mandate_options": null,
+                  "network": null,
+                  "request_three_d_secure": "automatic"
+                },
+                "link": {
+                  "persistent_token": "[REDACTED]"
+                }
+              },
+              "payment_method_types": [
+                "card",
+                "link"
+              ],
+              "payment_record": null,
+              "processing": null,
+              "receipt_email": null,
+              "review": null,
+              "setup_future_usage": null,
+              "shared_payment_granted_token": "[REDACTED]",
+              "shipping": null,
+              "source": null,
+              "statement_descriptor": null,
+              "statement_descriptor_suffix": null,
+              "status": "succeeded",
+              "transfer_data": null,
+              "transfer_group": null
+            }
+          ],
+          "account": {
+            "accountId": "acct_1QNKKrGbPfXt7ec5",
+            "livemode": false,
+            "observedAt": "2026-12-02T11:14:58.447Z",
+            "accountRequestId": "req_gKumobWV2wAMPM",
+            "balanceRequestId": "req_HRBB9uNScEdTct",
+            "requestApiVersion": "2026-11-18.endive"
+          },
+          "window": {
+            "createdGte": 1796208950,
+            "createdLte": 1796210098
+          },
+          "scanned": 2,
+          "finishedAt": "2026-12-02T11:14:58.682Z"
+        }
+      }
+    },
+    {
+      "at": "2026-12-02T11:15:04.301Z",
+      "agent": {
+        "instanceId": "a305dfa3-97b3-464c-970d-02a7e232d912",
+        "crashInjection": null,
+        "phase": "provider_outcome_unknown_waiting",
+        "toolExecutions": 1,
+        "providerReceipt": null,
+        "alarmTime": null,
+        "statusToolExecutions": 1,
+        "reconcileToolExecutions": 1,
+        "lastPaymentObservation": {
+          "at": "2026-12-02T11:14:58.692Z",
+          "tool": "stripe_payment_reconcile",
+          "state": {
+            "mode": "stripe-test",
+            "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+            "gatewayRequests": 2,
+            "stripeCreateRequests": 1,
+            "accepted": {
+              "lab-20261202-response-loss-81e9ce86": {
+                "operationId": "lab-20261202-response-loss-81e9ce86",
+                "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+                "status": "succeeded",
+                "mode": "stripe-test",
+                "livemode": false,
+                "amount": 100,
+                "amountReceived": 100,
+                "currency": "gbp",
+                "requestId": "req_FUjql2mMfjBu6f",
+                "requestApiVersion": "2026-11-18.endive",
+                "responseApiVersion": "2026-11-18.endive"
+              }
+            },
+            "credentialConfigured": true,
+            "diagnostic": {
+              "stage": "payment_request_attempted",
+              "at": "2026-12-02T11:14:52.850Z",
+              "error": "Controlled response-loss deadline exceeded after 3000ms"
+            },
+            "accountVerification": {
+              "accountId": "acct_1QNKKrGbPfXt7ec5",
+              "livemode": false,
+              "observedAt": "2026-12-02T11:14:58.447Z",
+              "accountRequestId": "req_gKumobWV2wAMPM",
+              "balanceRequestId": "req_HRBB9uNScEdTct",
+              "requestApiVersion": "2026-11-18.endive"
+            },
+            "reconciliation": {
+              "operationId": "lab-20261202-response-loss-81e9ce86",
+              "startedAt": "2026-12-02T11:14:57.952Z",
+              "method": "GET",
+              "complete": true,
+              "outcome": "succeeded",
+              "pages": [
+                {
+                  "page": 0,
+                  "request": {
+                    "limit": "100",
+                    "created[gte]": "1796208950",
+                    "created[lte]": "1796210098"
+                  },
+                  "requestId": "req_FUjql2mMfjBu6f",
+                  "requestApiVersion": "2026-11-18.endive",
+                  "responseApiVersion": "2026-11-18.endive",
+                  "observedAt": "2026-12-02T11:14:58.682Z",
+                  "count": 2,
+                  "hasMore": false,
+                  "firstId": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+                  "lastId": "pi_3UiBUeGbPfXt7ec50bVcfIx1"
+                }
+              ],
+              "matches": [
+                {
+                  "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+                  "object": "payment_intent",
+                  "allowed_payment_method_types": null,
+                  "amount": 100,
+                  "amount_capturable": 0,
+                  "amount_details": {
+                    "tip": {}
+                  },
+                  "amount_received": 100,
+                  "application": null,
+                  "application_fee_amount": null,
+                  "automatic_payment_methods": {
+                    "allow_redirects": "never",
+                    "enabled": true
+                  },
+                  "canceled_at": null,
+                  "cancellation_reason": null,
+                  "capture_method": "automatic_async",
+                  "client_secret": "[REDACTED]",
+                  "confirmation_method": "automatic",
+                  "created": 1796210090,
+                  "currency": "gbp",
+                  "customer": null,
+                  "customer_account": null,
+                  "description": null,
+                  "excluded_payment_method_types": null,
+                  "last_payment_error": null,
+                  "latest_charge": "ch_3UiBUsGbPfXt7ec50uvp5V8P",
+                  "livemode": false,
+                  "managed_payments": {
+                    "enabled": false
+                  },
+                  "metadata": {
+                    "lab_operation": "lab-20261202-response-loss-81e9ce86"
+                  },
+                  "next_action": null,
+                  "on_behalf_of": null,
+                  "payment_method": "pm_1UiBUsGbPfXt7ec53D940Jqw",
+                  "payment_method_configuration_details": {
+                    "id": "pmc_1QNNadGbPfXt7ec54VZHE5ES",
+                    "parent": null
+                  },
+                  "payment_method_options": {
+                    "card": {
+                      "installments": null,
+                      "mandate_options": null,
+                      "network": null,
+                      "request_three_d_secure": "automatic"
+                    },
+                    "link": {
+                      "persistent_token": "[REDACTED]"
+                    }
+                  },
+                  "payment_method_types": [
+                    "card",
+                    "link"
+                  ],
+                  "payment_record": null,
+                  "processing": null,
+                  "receipt_email": null,
+                  "review": null,
+                  "setup_future_usage": null,
+                  "shared_payment_granted_token": "[REDACTED]",
+                  "shipping": null,
+                  "source": null,
+                  "statement_descriptor": null,
+                  "statement_descriptor_suffix": null,
+                  "status": "succeeded",
+                  "transfer_data": null,
+                  "transfer_group": null
+                }
+              ],
+              "account": {
+                "accountId": "acct_1QNKKrGbPfXt7ec5",
+                "livemode": false,
+                "observedAt": "2026-12-02T11:14:58.447Z",
+                "accountRequestId": "req_gKumobWV2wAMPM",
+                "balanceRequestId": "req_HRBB9uNScEdTct",
+                "requestApiVersion": "2026-11-18.endive"
+              },
+              "window": {
+                "createdGte": 1796208950,
+                "createdLte": 1796210098
+              },
+              "scanned": 2,
+              "finishedAt": "2026-12-02T11:14:58.682Z"
+            }
+          }
+        }
+      },
+      "gateway": {
+        "mode": "stripe-test",
+        "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+        "gatewayRequests": 3,
+        "stripeCreateRequests": 1,
+        "accepted": {
+          "lab-20261202-response-loss-81e9ce86": {
+            "operationId": "lab-20261202-response-loss-81e9ce86",
+            "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+            "status": "succeeded",
+            "mode": "stripe-test",
+            "livemode": false,
+            "amount": 100,
+            "amountReceived": 100,
+            "currency": "gbp",
+            "requestId": "req_FUjql2mMfjBu6f",
+            "requestApiVersion": "2026-11-18.endive",
+            "responseApiVersion": "2026-11-18.endive"
+          }
+        },
+        "credentialConfigured": true,
+        "diagnostic": {
+          "stage": "payment_request_attempted",
+          "at": "2026-12-02T11:14:52.850Z",
+          "error": "Controlled response-loss deadline exceeded after 3000ms"
+        },
+        "accountVerification": {
+          "accountId": "acct_1QNKKrGbPfXt7ec5",
+          "livemode": false,
+          "observedAt": "2026-12-02T11:14:58.447Z",
+          "accountRequestId": "req_gKumobWV2wAMPM",
+          "balanceRequestId": "req_HRBB9uNScEdTct",
+          "requestApiVersion": "2026-11-18.endive"
+        },
+        "reconciliation": {
+          "operationId": "lab-20261202-response-loss-81e9ce86",
+          "startedAt": "2026-12-02T11:14:57.952Z",
+          "method": "GET",
+          "complete": true,
+          "outcome": "succeeded",
+          "pages": [
+            {
+              "page": 0,
+              "request": {
+                "limit": "100",
+                "created[gte]": "1796208950",
+                "created[lte]": "1796210098"
+              },
+              "requestId": "req_FUjql2mMfjBu6f",
+              "requestApiVersion": "2026-11-18.endive",
+              "responseApiVersion": "2026-11-18.endive",
+              "observedAt": "2026-12-02T11:14:58.682Z",
+              "count": 2,
+              "hasMore": false,
+              "firstId": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+              "lastId": "pi_3UiBUeGbPfXt7ec50bVcfIx1"
+            }
+          ],
+          "matches": [
+            {
+              "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+              "object": "payment_intent",
+              "allowed_payment_method_types": null,
+              "amount": 100,
+              "amount_capturable": 0,
+              "amount_details": {
+                "tip": {}
+              },
+              "amount_received": 100,
+              "application": null,
+              "application_fee_amount": null,
+              "automatic_payment_methods": {
+                "allow_redirects": "never",
+                "enabled": true
+              },
+              "canceled_at": null,
+              "cancellation_reason": null,
+              "capture_method": "automatic_async",
+              "client_secret": "[REDACTED]",
+              "confirmation_method": "automatic",
+              "created": 1796210090,
+              "currency": "gbp",
+              "customer": null,
+              "customer_account": null,
+              "description": null,
+              "excluded_payment_method_types": null,
+              "last_payment_error": null,
+              "latest_charge": "ch_3UiBUsGbPfXt7ec50uvp5V8P",
+              "livemode": false,
+              "managed_payments": {
+                "enabled": false
+              },
+              "metadata": {
+                "lab_operation": "lab-20261202-response-loss-81e9ce86"
+              },
+              "next_action": null,
+              "on_behalf_of": null,
+              "payment_method": "pm_1UiBUsGbPfXt7ec53D940Jqw",
+              "payment_method_configuration_details": {
+                "id": "pmc_1QNNadGbPfXt7ec54VZHE5ES",
+                "parent": null
+              },
+              "payment_method_options": {
+                "card": {
+                  "installments": null,
+                  "mandate_options": null,
+                  "network": null,
+                  "request_three_d_secure": "automatic"
+                },
+                "link": {
+                  "persistent_token": "[REDACTED]"
+                }
+              },
+              "payment_method_types": [
+                "card",
+                "link"
+              ],
+              "payment_record": null,
+              "processing": null,
+              "receipt_email": null,
+              "review": null,
+              "setup_future_usage": null,
+              "shared_payment_granted_token": "[REDACTED]",
+              "shipping": null,
+              "source": null,
+              "statement_descriptor": null,
+              "statement_descriptor_suffix": null,
+              "status": "succeeded",
+              "transfer_data": null,
+              "transfer_group": null
+            }
+          ],
+          "account": {
+            "accountId": "acct_1QNKKrGbPfXt7ec5",
+            "livemode": false,
+            "observedAt": "2026-12-02T11:14:58.447Z",
+            "accountRequestId": "req_gKumobWV2wAMPM",
+            "balanceRequestId": "req_HRBB9uNScEdTct",
+            "requestApiVersion": "2026-11-18.endive"
+          },
+          "window": {
+            "createdGte": 1796208950,
+            "createdLte": 1796210098
+          },
+          "scanned": 2,
+          "finishedAt": "2026-12-02T11:14:58.682Z"
+        }
+      }
+    },
+    {
+      "at": "2026-12-02T11:15:05.108Z",
+      "agent": {
+        "instanceId": "a305dfa3-97b3-464c-970d-02a7e232d912",
+        "crashInjection": null,
+        "phase": "provider_outcome_unknown_waiting",
+        "toolExecutions": 1,
+        "providerReceipt": null,
+        "alarmTime": null,
+        "statusToolExecutions": 1,
+        "reconcileToolExecutions": 1,
+        "lastPaymentObservation": {
+          "at": "2026-12-02T11:14:58.692Z",
+          "tool": "stripe_payment_reconcile",
+          "state": {
+            "mode": "stripe-test",
+            "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+            "gatewayRequests": 2,
+            "stripeCreateRequests": 1,
+            "accepted": {
+              "lab-20261202-response-loss-81e9ce86": {
+                "operationId": "lab-20261202-response-loss-81e9ce86",
+                "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+                "status": "succeeded",
+                "mode": "stripe-test",
+                "livemode": false,
+                "amount": 100,
+                "amountReceived": 100,
+                "currency": "gbp",
+                "requestId": "req_FUjql2mMfjBu6f",
+                "requestApiVersion": "2026-11-18.endive",
+                "responseApiVersion": "2026-11-18.endive"
+              }
+            },
+            "credentialConfigured": true,
+            "diagnostic": {
+              "stage": "payment_request_attempted",
+              "at": "2026-12-02T11:14:52.850Z",
+              "error": "Controlled response-loss deadline exceeded after 3000ms"
+            },
+            "accountVerification": {
+              "accountId": "acct_1QNKKrGbPfXt7ec5",
+              "livemode": false,
+              "observedAt": "2026-12-02T11:14:58.447Z",
+              "accountRequestId": "req_gKumobWV2wAMPM",
+              "balanceRequestId": "req_HRBB9uNScEdTct",
+              "requestApiVersion": "2026-11-18.endive"
+            },
+            "reconciliation": {
+              "operationId": "lab-20261202-response-loss-81e9ce86",
+              "startedAt": "2026-12-02T11:14:57.952Z",
+              "method": "GET",
+              "complete": true,
+              "outcome": "succeeded",
+              "pages": [
+                {
+                  "page": 0,
+                  "request": {
+                    "limit": "100",
+                    "created[gte]": "1796208950",
+                    "created[lte]": "1796210098"
+                  },
+                  "requestId": "req_FUjql2mMfjBu6f",
+                  "requestApiVersion": "2026-11-18.endive",
+                  "responseApiVersion": "2026-11-18.endive",
+                  "observedAt": "2026-12-02T11:14:58.682Z",
+                  "count": 2,
+                  "hasMore": false,
+                  "firstId": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+                  "lastId": "pi_3UiBUeGbPfXt7ec50bVcfIx1"
+                }
+              ],
+              "matches": [
+                {
+                  "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+                  "object": "payment_intent",
+                  "allowed_payment_method_types": null,
+                  "amount": 100,
+                  "amount_capturable": 0,
+                  "amount_details": {
+                    "tip": {}
+                  },
+                  "amount_received": 100,
+                  "application": null,
+                  "application_fee_amount": null,
+                  "automatic_payment_methods": {
+                    "allow_redirects": "never",
+                    "enabled": true
+                  },
+                  "canceled_at": null,
+                  "cancellation_reason": null,
+                  "capture_method": "automatic_async",
+                  "client_secret": "[REDACTED]",
+                  "confirmation_method": "automatic",
+                  "created": 1796210090,
+                  "currency": "gbp",
+                  "customer": null,
+                  "customer_account": null,
+                  "description": null,
+                  "excluded_payment_method_types": null,
+                  "last_payment_error": null,
+                  "latest_charge": "ch_3UiBUsGbPfXt7ec50uvp5V8P",
+                  "livemode": false,
+                  "managed_payments": {
+                    "enabled": false
+                  },
+                  "metadata": {
+                    "lab_operation": "lab-20261202-response-loss-81e9ce86"
+                  },
+                  "next_action": null,
+                  "on_behalf_of": null,
+                  "payment_method": "pm_1UiBUsGbPfXt7ec53D940Jqw",
+                  "payment_method_configuration_details": {
+                    "id": "pmc_1QNNadGbPfXt7ec54VZHE5ES",
+                    "parent": null
+                  },
+                  "payment_method_options": {
+                    "card": {
+                      "installments": null,
+                      "mandate_options": null,
+                      "network": null,
+                      "request_three_d_secure": "automatic"
+                    },
+                    "link": {
+                      "persistent_token": "[REDACTED]"
+                    }
+                  },
+                  "payment_method_types": [
+                    "card",
+                    "link"
+                  ],
+                  "payment_record": null,
+                  "processing": null,
+                  "receipt_email": null,
+                  "review": null,
+                  "setup_future_usage": null,
+                  "shared_payment_granted_token": "[REDACTED]",
+                  "shipping": null,
+                  "source": null,
+                  "statement_descriptor": null,
+                  "statement_descriptor_suffix": null,
+                  "status": "succeeded",
+                  "transfer_data": null,
+                  "transfer_group": null
+                }
+              ],
+              "account": {
+                "accountId": "acct_1QNKKrGbPfXt7ec5",
+                "livemode": false,
+                "observedAt": "2026-12-02T11:14:58.447Z",
+                "accountRequestId": "req_gKumobWV2wAMPM",
+                "balanceRequestId": "req_HRBB9uNScEdTct",
+                "requestApiVersion": "2026-11-18.endive"
+              },
+              "window": {
+                "createdGte": 1796208950,
+                "createdLte": 1796210098
+              },
+              "scanned": 2,
+              "finishedAt": "2026-12-02T11:14:58.682Z"
+            }
+          }
+        }
+      },
+      "gateway": {
+        "mode": "stripe-test",
+        "instanceId": "71011413-2fa6-432f-9dc6-7c932b950aa7",
+        "gatewayRequests": 3,
+        "stripeCreateRequests": 1,
+        "accepted": {
+          "lab-20261202-response-loss-81e9ce86": {
+            "operationId": "lab-20261202-response-loss-81e9ce86",
+            "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+            "status": "succeeded",
+            "mode": "stripe-test",
+            "livemode": false,
+            "amount": 100,
+            "amountReceived": 100,
+            "currency": "gbp",
+            "requestId": "req_FUjql2mMfjBu6f",
+            "requestApiVersion": "2026-11-18.endive",
+            "responseApiVersion": "2026-11-18.endive"
+          }
+        },
+        "credentialConfigured": true,
+        "diagnostic": {
+          "stage": "payment_request_attempted",
+          "at": "2026-12-02T11:14:52.850Z",
+          "error": "Controlled response-loss deadline exceeded after 3000ms"
+        },
+        "accountVerification": {
+          "accountId": "acct_1QNKKrGbPfXt7ec5",
+          "livemode": false,
+          "observedAt": "2026-12-02T11:14:58.447Z",
+          "accountRequestId": "req_gKumobWV2wAMPM",
+          "balanceRequestId": "req_HRBB9uNScEdTct",
+          "requestApiVersion": "2026-11-18.endive"
+        },
+        "reconciliation": {
+          "operationId": "lab-20261202-response-loss-81e9ce86",
+          "startedAt": "2026-12-02T11:14:57.952Z",
+          "method": "GET",
+          "complete": true,
+          "outcome": "succeeded",
+          "pages": [
+            {
+              "page": 0,
+              "request": {
+                "limit": "100",
+                "created[gte]": "1796208950",
+                "created[lte]": "1796210098"
+              },
+              "requestId": "req_FUjql2mMfjBu6f",
+              "requestApiVersion": "2026-11-18.endive",
+              "responseApiVersion": "2026-11-18.endive",
+              "observedAt": "2026-12-02T11:14:58.682Z",
+              "count": 2,
+              "hasMore": false,
+              "firstId": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+              "lastId": "pi_3UiBUeGbPfXt7ec50bVcfIx1"
+            }
+          ],
+          "matches": [
+            {
+              "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+              "object": "payment_intent",
+              "allowed_payment_method_types": null,
+              "amount": 100,
+              "amount_capturable": 0,
+              "amount_details": {
+                "tip": {}
+              },
+              "amount_received": 100,
+              "application": null,
+              "application_fee_amount": null,
+              "automatic_payment_methods": {
+                "allow_redirects": "never",
+                "enabled": true
+              },
+              "canceled_at": null,
+              "cancellation_reason": null,
+              "capture_method": "automatic_async",
+              "client_secret": "[REDACTED]",
+              "confirmation_method": "automatic",
+              "created": 1796210090,
+              "currency": "gbp",
+              "customer": null,
+              "customer_account": null,
+              "description": null,
+              "excluded_payment_method_types": null,
+              "last_payment_error": null,
+              "latest_charge": "ch_3UiBUsGbPfXt7ec50uvp5V8P",
+              "livemode": false,
+              "managed_payments": {
+                "enabled": false
+              },
+              "metadata": {
+                "lab_operation": "lab-20261202-response-loss-81e9ce86"
+              },
+              "next_action": null,
+              "on_behalf_of": null,
+              "payment_method": "pm_1UiBUsGbPfXt7ec53D940Jqw",
+              "payment_method_configuration_details": {
+                "id": "pmc_1QNNadGbPfXt7ec54VZHE5ES",
+                "parent": null
+              },
+              "payment_method_options": {
+                "card": {
+                  "installments": null,
+                  "mandate_options": null,
+                  "network": null,
+                  "request_three_d_secure": "automatic"
+                },
+                "link": {
+                  "persistent_token": "[REDACTED]"
+                }
+              },
+              "payment_method_types": [
+                "card",
+                "link"
+              ],
+              "payment_record": null,
+              "processing": null,
+              "receipt_email": null,
+              "review": null,
+              "setup_future_usage": null,
+              "shared_payment_granted_token": "[REDACTED]",
+              "shipping": null,
+              "source": null,
+              "statement_descriptor": null,
+              "statement_descriptor_suffix": null,
+              "status": "succeeded",
+              "transfer_data": null,
+              "transfer_group": null
+            }
+          ],
+          "account": {
+            "accountId": "acct_1QNKKrGbPfXt7ec5",
+            "livemode": false,
+            "observedAt": "2026-12-02T11:14:58.447Z",
+            "accountRequestId": "req_gKumobWV2wAMPM",
+            "balanceRequestId": "req_HRBB9uNScEdTct",
+            "requestApiVersion": "2026-11-18.endive"
+          },
+          "window": {
+            "createdGte": 1796208950,
+            "createdLte": 1796210098
+          },
+          "scanned": 2,
+          "finishedAt": "2026-12-02T11:14:58.682Z"
+        }
+      }
+    }
+  ],
+  "finishedAt": "2026-12-02T11:15:05.151Z",
+  "durationMs": 17587,
+  "observationCount": 110
+}
