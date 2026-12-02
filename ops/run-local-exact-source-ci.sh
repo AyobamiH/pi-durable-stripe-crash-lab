@@ -58,6 +58,9 @@ docker run --rm --init --name "$name" --network bridge \
       console.log("CI_VERIFIED_MATRIX 120/9/15/3");
     '\''
     echo "CI_PHASE hosted_pi14_evidence"; node experiments/pi14-hosted-inert/verify-evidence.mjs
+    echo "CI_PHASE october_archive"; node scripts/verify-evidence.mjs
+    echo "CI_PHASE october_recovery"; node scripts/verify-october-recovery.mjs --self-test
+    echo "CI_PHASE december_recovery"; node scripts/verify-recovery-completion.mjs --self-test
     echo "EXACT_SOURCE_LOCAL_CI_PASSED"
   ' >> "$log" 2>&1
 code=$?

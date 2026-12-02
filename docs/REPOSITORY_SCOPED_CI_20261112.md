@@ -1,5 +1,26 @@
 # Repository-scoped, zero-hosted-minute CI
 
+## Preferred route: owner-local CI (2 December 2026)
+
+Use the existing direct local executor for normal validation:
+
+~~~sh
+bash ops/run-local-exact-source-ci.sh FULL_40_CHARACTER_SHA main
+~~~
+
+For a reviewed owner branch, replace `main` with that branch name. Check the existing machine routing/ownership decision and actual resource headroom before launch. The recipe checks the remote branch SHA again, holds its single-run lock and uses the existing immutable container image. No GitHub runner registration or workflow queue is required.
+
+The test sequence includes the full pinned fixture and recovery suites below, the retained Pi 1.4 evidence check, and all three archive checks:
+
+- `node scripts/verify-evidence.mjs`
+- `node scripts/verify-october-recovery.mjs --self-test`
+- `node scripts/verify-recovery-completion.mjs --self-test`
+
+Every phase must succeed before `EXACT_SOURCE_LOCAL_CI_PASSED` is emitted. Retain the actual exit-code receipt and log hash against the executed commit. Report or publish an owner-local CI status under its own context; do not relabel a queued GitHub Actions job as passing.
+
+The GitHub registration routes below are historical/optional alternatives. Their provider-specific acceptance requirements apply when using those routes. They do not make GitHub Actions a prerequisite for the preferred owner-local run.
+
+
 The original GitHub Actions job for [PR #2](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/pull/2) failed before a runner was allocated and before any workflow step ran. The [failed job](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/actions/runs/43201874037/job/131127070004) contains no executable step log; that is **not** a failed TypeScript or recovery test.
 
 ## Implementation
