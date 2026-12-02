@@ -64,7 +64,7 @@ node scripts/replay-e2e.mjs
 
 The runner checks for occupied ports, starts its own processes, SIGKILLs only its own Wrangler process group, and restarts against the same Durable Object persistence. Raw runtime evidence is ignored under .evidence/. The replay probe has no payment capability.
 
-GitHub Actions declares the offline checks, but the repository-scoped runner session was invalidated server-side on 12 November 2026. The same commands can run in an owner-local disposable container using ops/run-local-exact-source-ci.sh; see [the CI guide](docs/REPOSITORY_SCOPED_CI_20261112.md). Its private receipt is distinct from a green GitHub Actions job. The historical hosted Cloudflare evidence remains separate.
+Owner-local, self-hosted CI is the preferred execution route. Run `bash ops/run-local-exact-source-ci.sh FULL_40_CHARACTER_SHA main` for an exact main revision, or supply the reviewed owner branch. The existing disposable container runs the complete fixture/recovery suites and all three archive verifiers without waiting for GitHub Actions. See [the CI guide](docs/REPOSITORY_SCOPED_CI_20261112.md) for source checks, isolation, ownership and receipts. Local CI results use their own status context; the historical hosted Cloudflare evidence remains separate.
 
 ## Stripe test execution
 
