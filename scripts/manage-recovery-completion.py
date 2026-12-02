@@ -402,6 +402,78 @@ def verify_bindings(config, body, kind):
     if actual != wanted:
         raise RuntimeError("Deployed secret binding names differ from the intended worker role")
 
+def verify_content(artifact, content, body):
+    """Runtime bytes are exact; debug sourcemaps have separate, explicit evidence."""
+    parts = content_modules(content, body)
+    modules = {name: data for name, data in parts.items() if not name.endswith(".map")}
+    maps = {name: data for name, data in parts.items() if name.endswith(".map")}
+    entry = content["headers"].get("cf-entrypoint")
+    if not entry and len(modules) == 1:
+        entry = next(iter(modules))
+    if entry not in modules:
+        raise RuntimeError("Cannot locate declared deployed runtime entry: " + artifact["name"])
+    hashes = {module: digest(data) for module, data in modules.items()}
+    local = {file["module"]: file["sha256"] for file in artifact["files"]
+             if not file["module"].endswith(".map")
+             and not Path(file["module"]).name.lower().startswith("readme")
+             and Path(file["module"]).name != "bundle-meta.json"}
+    if hashes[entry] != artifact["entrySha256"]:
+        raise RuntimeError("Deployed entry bytes differ from immutable build: " + artifact["name"])
+    single_js = (len(local) == 1 and artifact["entryModule"] in local and
+                 Path(artifact["entryModule"]).suffix in (".js", ".mjs"))
+    if single_js:
+        if len(hashes) != 1:
+            raise RuntimeError("Expected exactly one deployed runtime module: " + artifact["name"])
+    elif hashes != local:
+        raise RuntimeError("Deployed runtime module names or hashes differ from immutable build: " + artifact["name"])
+    local_files = {file["module"]: file for file in artifact["files"]}
+    map_records = []
+    for name, data in maps.items():
+        expected = local_files.get(name)
+        if expected is None and single_js and name == entry + ".map":
+            expected = local_files.get(artifact["entryModule"] + ".map")
+        record = {"module": name, "uploadedSha256": digest(data), "uploadedBytes": len(data),
+                  "localSha256": expected["sha256"] if expected else None,
+                  "byteIdentical": expected is not None and digest(data) == expected["sha256"],
+                  "runtimeByteEquivalence": False, "sourcesContentIdentityMatch": None}
+        map_records.append(record)
+        if expected is None:
+            record["comparisonUnavailable"] = "No corresponding local debug sourcemap"
+            continue
+        local_data = (ROOT / expected["path"]).read_bytes()
+        record["localBytes"] = len(local_data)
+        try:
+            original, uploaded = json.loads(local_data), json.loads(data)
+            record["changedFields"] = []
+            for field in sorted(set(original) | set(uploaded)):
+                if original.get(field) == uploaded.get(field):
+                    continue
+                before = original.get(field)
+                after = uploaded.get(field)
+                change = {"field": field,
+                          "localValueSha256": digest(json.dumps(before, sort_keys=True).encode()),
+                          "uploadedValueSha256": digest(json.dumps(after, sort_keys=True).encode())}
+                if field in ("version", "file", "sourceRoot", "sources"):
+                    change.update(local=before, uploaded=after)
+                record["changedFields"].append(change)
+            original_sources, uploaded_sources = original.get("sourcesContent"), uploaded.get("sourcesContent")
+            if isinstance(original_sources, list) and isinstance(uploaded_sources, list):
+                def source_hashes(values):
+                    if not all(isinstance(value, str) or value is None for value in values):
+                        raise ValueError("Invalid embedded source content")
+                    return [digest(value.encode()) if isinstance(value, str) else None for value in values]
+                before_hashes, after_hashes = source_hashes(original_sources), source_hashes(uploaded_sources)
+                record.update(localSourcesContentSha256=before_hashes,
+                              uploadedSourcesContentSha256=after_hashes,
+                              sourcesContentIdentityMatch=before_hashes == after_hashes)
+            else:
+                record["comparisonUnavailable"] = "Embedded source content is not present in both maps"
+        except (ValueError, TypeError, UnicodeError) as error:
+            record["comparisonUnavailable"] = str(error)
+    return {"entryModule": entry, "entrySha256": hashes[entry], "runtimeModuleSha256": hashes,
+            "runtimeModulesByteIdentical": True, "sourcemaps": map_records,
+            "sourcemapNote": "Wrangler may remap debug sourcemaps during upload; their byte hashes are retained separately from exact runtime-code verification."}
+
 def snapshot():
     _, workers = load_plan()
     manifest = json.loads((BUILD / "build-manifest.json").read_text())
@@ -410,6 +482,8 @@ def snapshot():
     directory = PUBLIC / "snapshots" / stamp()
     directory.mkdir(parents=True)
     report = {"schema": 1, "startedAt": now(), "sourceCommit": manifest["sourceCommit"],
+              "verificationSourceCommit": git("rev-parse", "HEAD"),
+              "verificationScriptSha256": digest(Path(__file__).read_bytes()),
               "planSha256": manifest["planSha256"], "workers": [], "verified": False}
     by_name = {worker["name"]: worker for worker in workers}
     try:
@@ -445,26 +519,8 @@ def snapshot():
                 raise RuntimeError("Credential-like content in script readback; raw response was not archived")
             (worker_dir / "content.multipart").write_bytes(body)
             write_json(worker_dir / "content-response.json", content)
-            modules = content_modules(content, body)
-            entry = content["headers"].get("cf-entrypoint")
-            if not entry and len(modules) == 1:
-                entry = next(iter(modules))
-            if entry not in modules:
-                raise RuntimeError("Cannot locate declared deployed entry module: " + name)
-            hashes = {module: digest(data) for module, data in modules.items()}
-            local = {file["module"]: file["sha256"] for file in artifact["files"]
-                     if not file["module"].endswith(".map")
-                     and not Path(file["module"]).name.lower().startswith("readme")
-                     and Path(file["module"]).name != "bundle-meta.json"}
-            if hashes[entry] != artifact["entrySha256"]:
-                raise RuntimeError("Deployed entry bytes differ from immutable build: " + name)
-            single_js = (len(local) == 1 and artifact["entryModule"] in local and
-                         Path(artifact["entryModule"]).suffix in (".js", ".mjs"))
-            if single_js:
-                if len(hashes) != 1:
-                    raise RuntimeError("Expected exactly one deployed runtime module: " + name)
-            elif hashes != local:
-                raise RuntimeError("Deployed runtime module names or hashes differ from immutable build: " + name)
+            comparison = verify_content(artifact, content, body)
+            write_json(worker_dir / "module-comparison.json", comparison)
             config = by_name[name]["config"]
             verify_bindings(config, settings_body, artifact["kind"])
             resources = version_body.get("resources", {})
@@ -483,8 +539,7 @@ def snapshot():
                 raise RuntimeError("Active deployment changed during source/configuration readback: " + name)
             item.update(verified=True, deploymentId=active["id"], versionId=version_id,
                         activeDeploymentStable=True, versionBindingsVerified=True, versionRuntimeVerified=True,
-                        entryModule=entry, entrySha256=hashes[entry], moduleSha256=hashes,
-                        evidenceDirectory=str(worker_dir.relative_to(ROOT)))
+                        **comparison, evidenceDirectory=str(worker_dir.relative_to(ROOT)))
         report["verified"] = True
     except Exception as error:
         report["error"] = safe_text(error)
