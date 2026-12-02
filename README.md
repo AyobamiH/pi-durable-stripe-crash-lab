@@ -14,6 +14,10 @@ Two fresh GBP 1.00 Stripe test payments passed complete hosted recovery tests: o
 
 Run `node scripts/verify-recovery-completion.mjs --self-test` to check the December exports, raw transcripts, runtime hashes and cleanup records without credentials or network access. The October checker above continues to verify the original archive separately.
 
+## October evidence recovered on 2 December 2026
+
+Read-only recovery found the original hosted Worker modules and maps, October deployment logs in a retained D: backup, and additional local Pi database/trace records. All three hosted application sources match the October commit byte for byte. The earlier Node runner revision and individual hosted response samples remain unlocated. [Recovery report and evidence](docs/OCTOBER_ARCHIVE_RECOVERY_20261202.md). Verify the supplement with `node scripts/verify-october-recovery.mjs --self-test`.
+
 ## Verified on 22 October 2026
 
 | Check | Outcome |

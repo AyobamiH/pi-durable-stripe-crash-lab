@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "mode": "stripe-test",
+  "accepted": {
+    "lab-work-20261022-local": {
+      "operationId": "lab-work-20261022-local",
+      "status": "succeeded",
+      "id": "pi_3UTReLGbPfXt7ec50W8SyVvv",
+      "livemode": false,
+      "requestId": "req_Y0VNQU86L1ixdd"
+    }
+  },
+  "gatewayRequests": 1,
+  "stripeCreateRequests": 1
+}

@@ -1,0 +1,155 @@
+
+--- 2026-10-22T19:43:45.803Z debug
+🪵  Writing logs to "<user-home>/.config/.wrangler/logs/wrangler-2026-10-22_19-43-44_957.log"
+---
+
+--- 2026-10-22T19:43:45.803Z debug
+.env file not found at "<user-home>/pi-durable-stripe-lab/experiment/.env". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:43:45.805Z debug
+.env file not found at "<user-home>/pi-durable-stripe-lab/experiment/.env.local". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:43:45.925Z log
+
+ ⛅️ wrangler 4.151.1 (update available 4.152.0)
+───────────────────────────────────────────────
+---
+
+--- 2026-10-22T19:43:46.042Z debug
+setting config
+---
+
+--- 2026-10-22T19:43:46.046Z debug
+Updating config... undefined undefined
+---
+
+--- 2026-10-22T19:43:46.076Z debug
+Metrics dispatcher: Posting data {"deviceId":"[REDACTED_TELEMETRY_DEVICE]","event":"wrangler command started","timestamp":1792698226076,"properties":{"amplitude_session_id":"[REDACTED_TELEMETRY_ID]","amplitude_event_id":"[REDACTED_TELEMETRY_ID]","wranglerVersion":"4.151.1","wranglerMajorVersion":4,"wranglerMinorVersion":151,"wranglerPatchVersion":1,"osPlatform":"Linux","osVersion":"#1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"none","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":null,"argsUsed":["config","inspectorPort","persistTo","port","var"],"argsCombination":"config, inspectorPort, persistTo, port, var","sanitizedCommand":"dev","sanitizedArgs":{},"currentAgentSkillsInstalled":null}}
+---
+
+--- 2026-10-22T19:43:46.273Z debug
+local dev variables file not found at ".dev.vars". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:43:46.275Z debug
+.env file not found at "<user-home>/pi-durable-stripe-lab/experiment/.env". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:43:46.276Z debug
+.env file not found at "<user-home>/pi-durable-stripe-lab/experiment/.env.local". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:43:46.286Z log
+Your Worker has access to the following bindings:
+---
+
+--- 2026-10-22T19:43:46.286Z log
+Binding                             Resource                  Mode
+---
+
+--- 2026-10-22T19:43:46.287Z log
+env.PROBE (ReplayProbe)             Durable Object            local
+---
+
+--- 2026-10-22T19:43:46.287Z log
+env.PROBE_REPLAY ("(hidden)")       Environment Variable      local
+---
+
+--- 2026-10-22T19:43:46.287Z log
+
+---
+
+--- 2026-10-22T19:43:47.474Z debug
+RemoteRuntimeController teardown beginning...
+---
+
+--- 2026-10-22T19:43:47.474Z debug
+RemoteRuntimeController teardown complete
+---
+
+--- 2026-10-22T19:43:47.481Z log
+⎔ Starting local server...
+---
+
+--- 2026-10-22T19:43:47.507Z debug
+[InspectorProxyWorker] handleProxyControllerIncomingMessage {"type":"reloadStart"}
+---
+
+--- 2026-10-22T19:43:47.848Z error
+✘ [ERROR] service core:user:pi-lab-local-replay-probe: This Worker requires compatibility date "2026-10-22", but the newest date supported by this server binary is "2026-10-19".
+
+
+---
+
+--- 2026-10-22T19:43:47.872Z debug
+Error in LocalRuntimeController: Error reloading local server
+ MiniflareCoreError [ERR_RUNTIME_FAILURE]: The Workers runtime failed to start. There was likely a problem with the workerd binary or your configuration.
+Runtime stderr:
+{"timestamp":"1792698227693","level":"error","source":"src/workerd/server/json-logger.c++:127","message":"service core:user:pi-lab-local-replay-probe: This Worker requires compatibility date \"2026-10-22\", but the newest date supported by this server binary is \"2026-10-19\".","context_depth":0}
+    at StartupLogBuffer.handleStartupFailure (<user-home>/pi-durable-stripe-lab/experiment/node_modules/miniflare/dist/src/index.js:117210:13)
+    at Runtime.updateConfig (<user-home>/pi-durable-stripe-lab/experiment/node_modules/miniflare/dist/src/index.js:117290:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async #assembleAndUpdateConfigInternal (<user-home>/pi-durable-stripe-lab/experiment/node_modules/miniflare/dist/src/index.js:134942:30)
+    at async #assembleAndUpdateConfig (<user-home>/pi-durable-stripe-lab/experiment/node_modules/miniflare/dist/src/index.js:134869:7)
+    at async <user-home>/pi-durable-stripe-lab/experiment/node_modules/miniflare/dist/src/index.js:133646:7
+    at async Mutex.runWith (<user-home>/pi-durable-stripe-lab/experiment/node_modules/miniflare/dist/src/index.js:80704:16)
+    at async #waitForReady (<user-home>/pi-durable-stripe-lab/experiment/node_modules/miniflare/dist/src/index.js:135077:5)
+    at async #onBundleComplete (<user-home>/pi-durable-stripe-lab/experiment/node_modules/wrangler/wrangler-dist/cli.js:370798:33)
+    at async Mutex.runWith (<user-home>/pi-durable-stripe-lab/experiment/node_modules/miniflare/dist/src/index.js:80704:16) {
+  code: 'ERR_RUNTIME_FAILURE',
+  cause: undefined
+}
+---
+
+--- 2026-10-22T19:43:47.872Z debug
+=> Error contextual data: undefined
+---
+
+--- 2026-10-22T19:43:47.875Z log
+
+---
+
+--- 2026-10-22T19:43:47.880Z error
+✘ [ERROR] The Workers runtime failed to start. There was likely a problem with the workerd binary or your configuration.
+
+  Runtime stderr:
+  {"timestamp":"1792698227693","level":"error","source":"src/workerd/server/json-logger.c++:127","message":"service core:user:pi-lab-local-replay-probe: This Worker requires compatibility date \"2026-10-22\", but the newest date supported by this server binary is \"2026-10-19\".","context_depth":0}
+
+
+---
+
+--- 2026-10-22T19:43:47.880Z debug
+MiniflareCoreError [ERR_RUNTIME_FAILURE]: The Workers runtime failed to start. There was likely a problem with the workerd binary or your configuration.
+Runtime stderr:
+{"timestamp":"1792698227693","level":"error","source":"src/workerd/server/json-logger.c++:127","message":"service core:user:pi-lab-local-replay-probe: This Worker requires compatibility date \"2026-10-22\", but the newest date supported by this server binary is \"2026-10-19\".","context_depth":0}
+    at StartupLogBuffer.handleStartupFailure (<user-home>/pi-durable-stripe-lab/experiment/node_modules/miniflare/dist/src/index.js:117210:13)
+    at Runtime.updateConfig (<user-home>/pi-durable-stripe-lab/experiment/node_modules/miniflare/dist/src/index.js:117290:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async #assembleAndUpdateConfigInternal (<user-home>/pi-durable-stripe-lab/experiment/node_modules/miniflare/dist/src/index.js:134942:30)
+    at async #assembleAndUpdateConfig (<user-home>/pi-durable-stripe-lab/experiment/node_modules/miniflare/dist/src/index.js:134869:7)
+    at async <user-home>/pi-durable-stripe-lab/experiment/node_modules/miniflare/dist/src/index.js:133646:7
+    at async Mutex.runWith (<user-home>/pi-durable-stripe-lab/experiment/node_modules/miniflare/dist/src/index.js:80704:16)
+    at async #waitForReady (<user-home>/pi-durable-stripe-lab/experiment/node_modules/miniflare/dist/src/index.js:135077:5)
+    at async #onBundleComplete (<user-home>/pi-durable-stripe-lab/experiment/node_modules/wrangler/wrangler-dist/cli.js:370798:33)
+    at async Mutex.runWith (<user-home>/pi-durable-stripe-lab/experiment/node_modules/miniflare/dist/src/index.js:80704:16)
+---
+
+--- 2026-10-22T19:43:47.880Z log
+If you think this is a bug then please create an issue at https://github.com/cloudflare/workers-sdk/issues/new/choose
+---
+
+--- 2026-10-22T19:43:47.881Z log
+Note that there is a newer version of Wrangler available (4.152.0). Consider checking whether upgrading resolves this error.
+---
+
+--- 2026-10-22T19:43:47.881Z debug
+Metrics dispatcher: Posting data {"deviceId":"[REDACTED_TELEMETRY_DEVICE]","event":"wrangler command errored","timestamp":1792698227881,"properties":{"amplitude_session_id":"[REDACTED_TELEMETRY_ID]","amplitude_event_id":"[REDACTED_TELEMETRY_ID]","wranglerVersion":"4.151.1","wranglerMajorVersion":4,"wranglerMinorVersion":151,"wranglerPatchVersion":1,"osPlatform":"Linux","osVersion":"#1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"none","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":null,"argsUsed":["config","inspectorPort","persistTo","port","var"],"argsCombination":"config, inspectorPort, persistTo, port, var","sanitizedCommand":"dev","sanitizedArgs":{},"durationMs":2053,"currentAgentSkillsInstalled":null}}
+---
+
+--- 2026-10-22T19:43:47.885Z debug
+Sentry: Reporting disabled - would have sent MiniflareCoreError [ERR_RUNTIME_FAILURE]: The Workers runtime failed to start. There was likely a problem with the workerd binary or your configuration.
+Runtime stderr:
+{"timestamp":"1792698227693","level":"error","source":"src/workerd/server/json-logger.c++:127","message":"service core:user:pi-lab-local-replay-probe: This Worker requires compatibility date \"2026-10-22\", but the newest date supported by this server binary is \"2026-10-19\".","context_depth":0}.
+---

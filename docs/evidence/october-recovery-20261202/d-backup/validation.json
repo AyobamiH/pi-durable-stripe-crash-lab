@@ -1,0 +1,10 @@
+{
+  "schema": "d-backup-public-export-validation/v1",
+  "checked_logs": 37,
+  "checked_original_and_derivative_hashes": true,
+  "deployment_ids_preserved": true,
+  "operation_ids_preserved": true,
+  "recognisable_secret_pattern_matches": 0,
+  "errors": [],
+  "passed": true
+}

@@ -1,0 +1,26 @@
+
+ ⛅️ wrangler 4.151.1 (update available 4.152.0)
+───────────────────────────────────────────────
+Your Worker has access to the following bindings:
+Binding                             Resource                  Mode
+env.PROBE (ReplayProbe)             Durable Object            local
+env.PROBE_REPLAY ("(hidden)")       Environment Variable      local
+
+⎔ Starting local server...
+[wrangler:info] Ready on http://localhost:18965
+[wrangler:info] GET /status 200 OK (2540ms)
+[wrangler:info] POST /start 200 OK (274ms)
+[wrangler:info] GET /status 200 OK (108ms)
+
+ ⛅️ wrangler 4.151.1 (update available 4.152.0)
+───────────────────────────────────────────────
+Your Worker has access to the following bindings:
+Binding                             Resource                  Mode
+env.PROBE (ReplayProbe)             Durable Object            local
+env.PROBE_REPLAY ("(hidden)")       Environment Variable      local
+
+⎔ Starting local server...
+[wrangler:info] Ready on http://localhost:18965
+[wrangler:info] GET /status 200 OK (2082ms)
+[wrangler:info] GET /result 200 OK (82ms)
+[wrangler:info] GET /status 200 OK (70ms)

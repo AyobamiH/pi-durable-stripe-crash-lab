@@ -1,0 +1,119 @@
+{
+  "result": {
+    "id": "c8b0f468-56a3-40eb-874e-b59441403875",
+    "number": 4,
+    "startup_time_ms": 13,
+    "compatibility_date": "2026-10-22",
+    "compatibility_flags": [
+      "nodejs_compat"
+    ],
+    "main_module": "worker.js",
+    "annotations": {
+      "workers/triggered_by": "version_upload"
+    },
+    "usage_model": "standard",
+    "migration_tag": "v1",
+    "urls": [],
+    "source": "wrangler",
+    "created_on": "2026-10-22T19:40:36.193328Z",
+    "bindings": [
+      {
+        "name": "LAB_CONTROL_TOKEN",
+        "type": "secret_text"
+      },
+      {
+        "name": "LAB_HOSTED",
+        "text": "true",
+        "type": "plain_text"
+      },
+      {
+        "name": "LAB_OPERATION_ID",
+        "text": "lab-work-20261022-hosted-v2",
+        "type": "plain_text"
+      },
+      {
+        "class_name": "PaymentAgent",
+        "name": "PAYMENT_AGENT",
+        "namespace_id": "2e8fa2bddf6145b4bde1532293a4372f",
+        "type": "durable_object_namespace"
+      },
+      {
+        "environment": "production",
+        "name": "STRIPE_GATEWAY",
+        "service": "pi-stripe-lab-gateway",
+        "type": "service"
+      },
+      {
+        "name": "STRIPE_TEST_GATEWAY_URL",
+        "text": "https://gateway.internal",
+        "type": "plain_text"
+      }
+    ],
+    "env": {
+      "LAB_CONTROL_TOKEN": {
+        "type": "secret_text"
+      },
+      "LAB_HOSTED": {
+        "text": "true",
+        "type": "plain_text"
+      },
+      "LAB_OPERATION_ID": {
+        "text": "lab-work-20261022-hosted-v2",
+        "type": "plain_text"
+      },
+      "PAYMENT_AGENT": {
+        "class_name": "PaymentAgent",
+        "namespace_id": "2e8fa2bddf6145b4bde1532293a4372f",
+        "type": "durable_object_namespace"
+      },
+      "STRIPE_GATEWAY": {
+        "environment": "production",
+        "service": "pi-stripe-lab-gateway",
+        "type": "service"
+      },
+      "STRIPE_TEST_GATEWAY_URL": {
+        "text": "https://gateway.internal",
+        "type": "plain_text"
+      }
+    }
+  },
+  "success": true,
+  "errors": [],
+  "messages": [],
+  "moduleManifest": [
+    {
+      "name": "worker.js",
+      "contentType": "application/javascript+module",
+      "bytes": 1145972,
+      "sha256": "d712093ef362eebdcf204fa5fa2dd31a0352822aabd3bbac3a9a97774379efa2"
+    },
+    {
+      "name": "worker.js.map",
+      "contentType": "application/source-map",
+      "bytes": 2549051,
+      "sha256": "202003bee09a67bcfe3d3736837d26dcf080e24a8239af0a3acb58b658610f40",
+      "sourceCount": 618,
+      "sourcesContentCount": 618,
+      "absoluteSourcePaths": 0
+    }
+  ],
+  "applicationSources": [
+    {
+      "path": "src/worker.ts",
+      "bytes": 10211,
+      "sha256": "282ea86ea7acc7b5b83e96498d8c22b0bfbb977e707b3bbf32231990581baae4",
+      "sourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+      "archiveSHA256": "282ea86ea7acc7b5b83e96498d8c22b0bfbb977e707b3bbf32231990581baae4",
+      "byteIdenticalToArchive": true,
+      "containsRedirectError": false,
+      "containsRedirectManual": false
+    }
+  ],
+  "_recovery": {
+    "script": "pi-stripe-lab-agent",
+    "rawResponseSHA256": "affbe72cb0c048bc7f164f6405273fce7bfa3c79ac36d9f7a989c292ef833b89",
+    "rawResponseBytes": 4929140,
+    "receipt": "../receipts/pi-stripe-lab-agent-version.json",
+    "projection": "Removed author identity fields and base64 module payloads; exact decoded module bytes are in modules/pi-stripe-lab-agent/."
+  }
+}

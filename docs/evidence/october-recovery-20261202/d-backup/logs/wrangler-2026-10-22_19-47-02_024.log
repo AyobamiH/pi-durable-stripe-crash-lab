@@ -1,0 +1,442 @@
+
+--- 2026-10-22T19:47:02.798Z debug
+🪵  Writing logs to "<user-home>/.config/.wrangler/logs/wrangler-2026-10-22_19-47-02_024.log"
+---
+
+--- 2026-10-22T19:47:02.797Z debug
+.env file not found at "<user-home>/pi-durable-stripe-lab/experiment/.env". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:47:02.800Z debug
+.env file not found at "<user-home>/pi-durable-stripe-lab/experiment/.env.local". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-22T19:47:02.855Z log
+
+ ⛅️ wrangler 4.151.1 (update available 4.152.0)
+───────────────────────────────────────────────
+---
+
+--- 2026-10-22T19:47:02.938Z debug
+Metrics dispatcher: Posting data {"deviceId":"[REDACTED_TELEMETRY_DEVICE]","event":"wrangler command started","timestamp":1792698422938,"properties":{"amplitude_session_id":"[REDACTED_TELEMETRY_ID]","amplitude_event_id":"[REDACTED_TELEMETRY_ID]","wranglerVersion":"4.151.1","wranglerMajorVersion":4,"wranglerMinorVersion":151,"wranglerPatchVersion":1,"osPlatform":"Linux","osVersion":"#1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"jsonc","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":null,"argsUsed":["config"],"argsCombination":"config","sanitizedCommand":"deploy","sanitizedArgs":{"path":null},"currentAgentSkillsInstalled":null}}
+---
+
+--- 2026-10-22T19:47:03.234Z debug
+Starting verifyWorkerMatchesCITag() with tag: undefined, name: pi-stripe-lab-webhook
+---
+
+--- 2026-10-22T19:47:03.235Z debug
+No WRANGLER_CI_MATCH_TAG variable provided, aborting verifyWorkerMatchesCITag()
+---
+
+--- 2026-10-22T19:47:03.239Z debug
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/services/pi-stripe-lab-webhook
+---
+
+--- 2026-10-22T19:47:03.240Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:03.241Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:03.241Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:03.241Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-10-22T19:47:04.573Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-10-22T19:47:04.574Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:04.574Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:04.574Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-10-22T19:47:04.578Z debug
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/scripts/pi-stripe-lab-webhook/secrets
+---
+
+--- 2026-10-22T19:47:04.578Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:04.579Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:04.579Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:04.579Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-10-22T19:47:05.879Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-10-22T19:47:05.879Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:05.879Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:05.879Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-10-22T19:47:05.882Z debug
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/scripts/pi-stripe-lab-webhook/deployments
+---
+
+--- 2026-10-22T19:47:05.883Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:05.883Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:05.883Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:05.883Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-10-22T19:47:06.984Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-10-22T19:47:06.986Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:06.986Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:06.987Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-10-22T19:47:06.992Z debug
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/services/pi-stripe-lab-webhook
+---
+
+--- 2026-10-22T19:47:06.992Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:06.996Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:06.996Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:06.996Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-10-22T19:47:08.049Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-10-22T19:47:08.050Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:08.050Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:08.050Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-10-22T19:47:08.088Z log
+Total Upload: 3.50 KiB / gzip: 1.48 KiB
+---
+
+--- 2026-10-22T19:47:08.093Z debug
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/scripts/pi-stripe-lab-webhook/settings
+---
+
+--- 2026-10-22T19:47:08.094Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:08.094Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:08.094Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:08.094Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-10-22T19:47:09.155Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-10-22T19:47:09.155Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:09.155Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:09.155Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-10-22T19:47:09.161Z debug
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/scripts/pi-stripe-lab-webhook/versions
+---
+
+--- 2026-10-22T19:47:09.161Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:09.161Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:09.161Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:09.165Z debug
+BODY: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:09.165Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-10-22T19:47:10.934Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-10-22T19:47:10.934Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:10.934Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:10.934Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-10-22T19:47:10.939Z debug
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/scripts/pi-stripe-lab-webhook/deployments
+---
+
+--- 2026-10-22T19:47:10.939Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:10.939Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:10.939Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:10.939Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-10-22T19:47:12.447Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-10-22T19:47:12.447Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:12.447Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:12.447Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-10-22T19:47:12.450Z debug
+-- START CF API REQUEST: PATCH https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/scripts/pi-stripe-lab-webhook/script-settings
+---
+
+--- 2026-10-22T19:47:12.450Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:12.450Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:12.450Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:12.450Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-10-22T19:47:13.932Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-10-22T19:47:13.933Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:13.933Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:13.933Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-10-22T19:47:13.934Z log
+Worker Startup Time: 2 ms
+---
+
+--- 2026-10-22T19:47:13.942Z log
+Your Worker has access to the following bindings:
+---
+
+--- 2026-10-22T19:47:13.943Z log
+Binding                                                   Resource                  
+---
+
+--- 2026-10-22T19:47:13.944Z log
+env.WEBHOOK_LEDGER (WebhookLedger)                        Durable Object            
+---
+
+--- 2026-10-22T19:47:13.944Z log
+env.LAB_OPERATION_ID ("lab-work-20261022-hosted-v2")      Environment Variable      
+---
+
+--- 2026-10-22T19:47:13.944Z log
+
+---
+
+--- 2026-10-22T19:47:13.945Z log
+Uploaded pi-stripe-lab-webhook (8.06 sec)
+---
+
+--- 2026-10-22T19:47:13.949Z debug
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/workers/pi-stripe-lab-webhook
+---
+
+--- 2026-10-22T19:47:13.949Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:13.950Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:13.950Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:13.950Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-10-22T19:47:14.975Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-10-22T19:47:14.977Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:14.977Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:14.977Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-10-22T19:47:14.982Z debug
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/accounts/6ddcbcb8474f1a7e460b2f0aabec0e2f/workers/scripts/pi-stripe-lab-webhook/subdomain
+---
+
+--- 2026-10-22T19:47:14.982Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:14.982Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:14.982Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:14.982Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-10-22T19:47:16.009Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-10-22T19:47:16.012Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:16.012Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-10-22T19:47:16.012Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-10-22T19:47:16.013Z log
+No targets deployed for pi-stripe-lab-webhook (2.07 sec)
+---
+
+--- 2026-10-22T19:47:16.014Z log
+Current Version ID: ed182895-04b1-4674-b797-bad1da37364e
+---
+
+--- 2026-10-22T19:47:16.019Z debug
+Metrics dispatcher: Posting data {"deviceId":"[REDACTED_TELEMETRY_DEVICE]","event":"deploy worker script","timestamp":1792698436019,"properties":{"amplitude_session_id":"[REDACTED_TELEMETRY_ID]","amplitude_event_id":"[REDACTED_TELEMETRY_ID]","wranglerVersion":"4.151.1","wranglerMajorVersion":4,"wranglerMinorVersion":151,"wranglerPatchVersion":1,"osPlatform":"Linux","osVersion":"#1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"none","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":null,"category":"Workers","os":"linux:x64","usesTypeScript":true,"durationMs":12901,"sourceMapSize":6069,"currentAgentSkillsInstalled":null}}
+---
+
+--- 2026-10-22T19:47:16.031Z debug
+Metrics dispatcher: Posting data {"deviceId":"[REDACTED_TELEMETRY_DEVICE]","event":"wrangler command completed","timestamp":1792698436031,"properties":{"amplitude_session_id":"[REDACTED_TELEMETRY_ID]","amplitude_event_id":"[REDACTED_TELEMETRY_ID]","wranglerVersion":"4.151.1","wranglerMajorVersion":4,"wranglerMinorVersion":151,"wranglerPatchVersion":1,"osPlatform":"Linux","osVersion":"#1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"jsonc","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":null,"argsUsed":["config"],"argsCombination":"config","sanitizedCommand":"deploy","sanitizedArgs":{"path":null},"durationMs":13221,"currentAgentSkillsInstalled":null}}
+---

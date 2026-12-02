@@ -1,0 +1,966 @@
+{
+  "schema": "pi-durable-stripe-october-d-backup-recovery/v1",
+  "recovered_on": "2026-12-02",
+  "source": {
+    "storage": "Owner D: drive, retained Ubuntu filesystem backup",
+    "backup_label": "ext4.vhdx from November 17 cold-copy recovery",
+    "file_bytes": 333640105984,
+    "last_write_utc": "2026-11-17T21:22:54.3291805Z",
+    "copy_started_utc": "2026-11-17T21:22:55Z",
+    "copy_finished_utc": "2026-11-18T00:09:52Z",
+    "whole_backup_verified": false,
+    "full_image_hash_computed": false,
+    "qualification": "The historical recovery receipt marked the full backup unverified. The targeted VHDX/ext4 paths were readable. Unchanged image length and modification time before/after read-only access do not prove integrity of the complete image."
+  },
+  "method": {
+    "reader": "dissect.hypervisor 3.21; dissect.extfs 3.15",
+    "bridge": "Fixed-image PowerShell FileStream opened with FileAccess.Read; seek/read requests over local process pipes. No mount, replay, disk repair, unallocated-block scan or whole-image copy.",
+    "per_invocation_max_bytes": 134217728,
+    "per_invocation_time_limit_seconds": 240,
+    "total_image_bytes_read": 161546240,
+    "observations": [
+      {
+        "command": "inventory",
+        "bytes_read": 134217728,
+        "range_reads": 2048,
+        "image_size_and_mtime_unchanged": true,
+        "scope": [
+          "Pi lab project directory or file",
+          "Pi lab project directory or file",
+          "Wrangler log directory"
+        ],
+        "errors": [
+          {
+            "scope": "Wrangler log metadata enumeration",
+            "error": "RuntimeError"
+          }
+        ]
+      },
+      {
+        "command": "names",
+        "bytes_read": 12910592,
+        "range_reads": 197,
+        "image_size_and_mtime_unchanged": true,
+        "scope": [
+          "Wrangler log directory",
+          "Pi lab project directory or file",
+          "Pi lab project directory or file",
+          "Pi lab project directory or file",
+          "October 22 Codex session directory",
+          "Temporary directory names only"
+        ],
+        "errors": [
+          {
+            "scope": "October 22 Codex session directory",
+            "error": "FileNotFoundError"
+          }
+        ]
+      },
+      {
+        "command": "extract",
+        "bytes_read": 8847360,
+        "range_reads": 135,
+        "image_size_and_mtime_unchanged": true,
+        "scope": [
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Wrangler log directory",
+          "Pi lab project directory or file",
+          "Pi lab project directory or file"
+        ],
+        "errors": []
+      },
+      {
+        "command": "inventory",
+        "bytes_read": 2949120,
+        "range_reads": 45,
+        "image_size_and_mtime_unchanged": true,
+        "scope": [
+          "Pi lab project directory or file",
+          "Pi lab project directory or file",
+          "Pi lab project directory or file",
+          "Pi lab project directory or file",
+          "Pi lab project directory or file"
+        ],
+        "errors": []
+      },
+      {
+        "command": "extract",
+        "bytes_read": 2621440,
+        "range_reads": 40,
+        "image_size_and_mtime_unchanged": true,
+        "scope": [
+          "Pi lab project directory or file",
+          "Pi lab project directory or file",
+          "Pi lab project directory or file",
+          "Pi lab project directory or file"
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "scope": {
+    "log_selection": "All retained Wrangler log filenames starting wrangler-2026-10-22_19-, each verified to contain the Pi lab repository path.",
+    "log_count": 37,
+    "october_22_log_names_in_backup": 74,
+    "missing_hosted_samples": "The hosted-v2 directory contains only preflight.json, result.json, recovery-readback.json and webhook-result.json; no individual intermediate state-response files were located.",
+    "temporary_directory_lookup": "No Pi/Stripe-specific temporary file names were found. Project .wrangler/tmp entries were dated November 12; the cloudflare-bundle directory is dated October 18. No unallocated data or ext4 journal reconstruction was attempted."
+  },
+  "redaction_policy": {
+    "originals": "Preserved privately with original-byte SHA-256 values. Published logs are explicit redacted derivatives.",
+    "fields": [
+      "Local proxy shared secrets, including exact repetitions of captured values",
+      "Telemetry device and amplitude identifiers",
+      "E-mail addresses",
+      "Private user-home path prefixes",
+      "Recognisable Stripe/Bearer credential patterns and authenticated header lines"
+    ],
+    "notes": "Runtime names, deployment IDs, timestamps, operation labels and normal CLI messages retained."
+  },
+  "logs": [
+    {
+      "source_basename": "wrangler-2026-10-22_19-27-31_581.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-27-31_581.log",
+      "original_mtime_utc": "2026-10-22 19:27:40.384635+00:00",
+      "original_ctime_utc": "2026-10-22 19:27:40.384635+00:00",
+      "original_bytes": 5002,
+      "original_sha256": "43a2e776338e22564e2baecb43174e0eaaa44f9ff33d7723814e4ba1b866d223",
+      "published_path": "logs/wrangler-2026-10-22_19-27-31_581.log",
+      "published_bytes": 5022,
+      "published_sha256": "deff47ad106dc5734b8427b71c81e8d4638fe5c7c8820bbe2439d02aba761fd8",
+      "redactions": {
+        "local_proxy_secret_values": 1,
+        "telemetry_device_values": 1,
+        "telemetry_ids": 2,
+        "email_values": 0,
+        "private_user_paths": 5,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-27-44_430.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-27-44_430.log",
+      "original_mtime_utc": "2026-10-22 19:27:51.628386+00:00",
+      "original_ctime_utc": "2026-10-22 19:27:51.628386+00:00",
+      "original_bytes": 5613,
+      "original_sha256": "07618d9ac64c94cd0d8d9f72e098c1484bd63007fd5bc781e9502e9ef7c3d698",
+      "published_path": "logs/wrangler-2026-10-22_19-27-44_430.log",
+      "published_bytes": 5633,
+      "published_sha256": "aef96840b0c41a4ce0e1783ef842fba7fdf1385e80194ffe9590ca79ddaea89f",
+      "redactions": {
+        "local_proxy_secret_values": 1,
+        "telemetry_device_values": 1,
+        "telemetry_ids": 2,
+        "email_values": 0,
+        "private_user_paths": 10,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-27-53_109.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-27-53_109.log",
+      "original_mtime_utc": "2026-10-22 19:27:58.580242+00:00",
+      "original_ctime_utc": "2026-10-22 19:27:58.580242+00:00",
+      "original_bytes": 9361,
+      "original_sha256": "0049639f76cffb77fd29deca4c3cb24e05a8fe977e337a49a0c3cf900f0453e6",
+      "published_path": "logs/wrangler-2026-10-22_19-27-53_109.log",
+      "published_bytes": 9434,
+      "published_sha256": "c7373b18f43ee3a5ed4e3dce41c81fe44bd5b13cf32e858f3eabe05daea088d1",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 2,
+        "private_user_paths": 4,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-30-02_887.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-30-02_887.log",
+      "original_mtime_utc": "2026-10-22 19:30:03.693438+00:00",
+      "original_ctime_utc": "2026-10-22 19:30:03.693438+00:00",
+      "original_bytes": 3878,
+      "original_sha256": "422bf1e7637b7ab39872db6d4ee3ebf344e48f246a7fb8959dd4d9dca1429021",
+      "published_path": "logs/wrangler-2026-10-22_19-30-02_887.log",
+      "published_bytes": 3959,
+      "published_sha256": "49f29ccd2ec51688874d7fdd0a45cb2868e11735ca0596ac7c545d00e2e54644",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-30-06_033.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-30-06_033.log",
+      "original_mtime_utc": "2026-10-22 19:30:07.925359+00:00",
+      "original_ctime_utc": "2026-10-22 19:30:07.925359+00:00",
+      "original_bytes": 4288,
+      "original_sha256": "6ffd39ceb5968a4ac31bcc3c2c783f869544caf67ab8e04ee53635a8eb135278",
+      "published_path": "logs/wrangler-2026-10-22_19-30-06_033.log",
+      "published_bytes": 4369,
+      "published_sha256": "1a7e206bb2d9285bd88385f9bd4614e87cf0f605968281e0e7320887fd6d561e",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-31-16_165.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-31-16_165.log",
+      "original_mtime_utc": "2026-10-22 19:31:18.400650+00:00",
+      "original_ctime_utc": "2026-10-22 19:31:18.400650+00:00",
+      "original_bytes": 4583,
+      "original_sha256": "7cca335bc5936fa8266a7eb2207ca1b955feafded239c1dcebfbd2ad8aa11069",
+      "published_path": "logs/wrangler-2026-10-22_19-31-16_165.log",
+      "published_bytes": 4664,
+      "published_sha256": "b8beaff3885d529046c393b4222bec63c7bc6635a03565e6d44c94dc36e76161",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-31-38_413.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-31-38_413.log",
+      "original_mtime_utc": "2026-10-22 19:31:40.516354+00:00",
+      "original_ctime_utc": "2026-10-22 19:31:40.516354+00:00",
+      "original_bytes": 4579,
+      "original_sha256": "809bedcfe2ac0d4035a2b2be5ff32ed0f89e05f48fbc0ac66b9fc547972af3d1",
+      "published_path": "logs/wrangler-2026-10-22_19-31-38_413.log",
+      "published_bytes": 4660,
+      "published_sha256": "7126460178afd52df1e1a8bd9241c54b3f58988aca5f5747ac96a09ee93a524d",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-31-56_619.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-31-56_619.log",
+      "original_mtime_utc": "2026-10-22 19:32:09.711521+00:00",
+      "original_ctime_utc": "2026-10-22 19:32:09.711521+00:00",
+      "original_bytes": 12343,
+      "original_sha256": "e6fabf8263183ae4b42baa3e219094743188165c9dbd40d8982b11287d011188",
+      "published_path": "logs/wrangler-2026-10-22_19-31-56_619.log",
+      "published_bytes": 12424,
+      "published_sha256": "9220d83fc10b88d45a62ce0d7b85c886d8e2a51a07205be97f11898af1f54709",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-32-13_710.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-32-13_710.log",
+      "original_mtime_utc": "2026-10-22 19:32:42.842507+00:00",
+      "original_ctime_utc": "2026-10-22 19:32:42.842507+00:00",
+      "original_bytes": 13764,
+      "original_sha256": "1620bdbcf660f8846a0e222916d1d218acc68a80eaa014387988340b705e860a",
+      "published_path": "logs/wrangler-2026-10-22_19-32-13_710.log",
+      "published_bytes": 13845,
+      "published_sha256": "3b26b3a3bb4888ffe2877c0944c2ced55b08712eb674a70c9f7a4d7af64ebfbf",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-32-45_699.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-32-45_699.log",
+      "original_mtime_utc": "2026-10-22 19:32:47.762663+00:00",
+      "original_ctime_utc": "2026-10-22 19:32:47.762663+00:00",
+      "original_bytes": 4611,
+      "original_sha256": "e334677c17e64e5e62a922942091e17fd08224090d37c14eca74b55a1d0c7321",
+      "published_path": "logs/wrangler-2026-10-22_19-32-45_699.log",
+      "published_bytes": 4692,
+      "published_sha256": "92fbb6ed77bf71d502a2a230a6196a8f8acbeb4657502969cd6ad37de15c508d",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-32-49_696.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-32-49_696.log",
+      "original_mtime_utc": "2026-10-22 19:32:51.730749+00:00",
+      "original_ctime_utc": "2026-10-22 19:32:51.730749+00:00",
+      "original_bytes": 4602,
+      "original_sha256": "a9264062035047031dab702e41d2aaacc91e7618258ec6f67caede7e361c7596",
+      "published_path": "logs/wrangler-2026-10-22_19-32-49_696.log",
+      "published_bytes": 4683,
+      "published_sha256": "46b90511fa8c1fb6a1497e6cbcc5622fb99fda5a099677c79c34c5d1365f593d",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-34-20_462.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-34-20_462.log",
+      "original_mtime_utc": "2026-10-22 19:34:22.667897+00:00",
+      "original_ctime_utc": "2026-10-22 19:34:22.667897+00:00",
+      "original_bytes": 4583,
+      "original_sha256": "46de6c0708d8a4e0ff30b005ccfd5adc7883b5ab9e06b65172dd5e4e6f75e0c5",
+      "published_path": "logs/wrangler-2026-10-22_19-34-20_462.log",
+      "published_bytes": 4664,
+      "published_sha256": "d64ef7cc59f3e3fe72ac53d1cb7f5bc61fb3466c65531fa6db48652d567c1265",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-34-50_937.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-34-50_937.log",
+      "original_mtime_utc": "2026-10-22 19:35:02.731359+00:00",
+      "original_ctime_utc": "2026-10-22 19:35:02.731359+00:00",
+      "original_bytes": 13377,
+      "original_sha256": "26b70421a07733c8426d01c53c690619a55f2233879d41adacedc4be021d6921",
+      "published_path": "logs/wrangler-2026-10-22_19-34-50_937.log",
+      "published_bytes": 13458,
+      "published_sha256": "b296f8daa86649c5d6f686b0740bdcb0a2c429494b45aba830567eb9924ceb4d",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-35-06_813.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-35-06_813.log",
+      "original_mtime_utc": "2026-10-22 19:35:08.950608+00:00",
+      "original_ctime_utc": "2026-10-22 19:35:08.950608+00:00",
+      "original_bytes": 4707,
+      "original_sha256": "1e9587afd5672ef96e98a7e2dd4a08bd40a65b60aeaca14fb9a11a0558d0685d",
+      "published_path": "logs/wrangler-2026-10-22_19-35-06_813.log",
+      "published_bytes": 4788,
+      "published_sha256": "6c0f511de03cfba20b4f2e6d86778b2cdf485f13cfaef85f362c43ce93e1e107",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-36-50_658.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-36-50_658.log",
+      "original_mtime_utc": "2026-10-22 19:36:52.420741+00:00",
+      "original_ctime_utc": "2026-10-22 19:36:52.420741+00:00",
+      "original_bytes": 4000,
+      "original_sha256": "f7b8c7b3ef8bc404db3d428b439ff6adc131f21b21ee0ea9b596122316d8b657",
+      "published_path": "logs/wrangler-2026-10-22_19-36-50_658.log",
+      "published_bytes": 4081,
+      "published_sha256": "2889a1d5fd1f163c2612445ea1b16beca76a60769ca838bee6fcb3ea4b6b06c8",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-36-54_369.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-36-54_369.log",
+      "original_mtime_utc": "2026-10-22 19:37:07.708379+00:00",
+      "original_ctime_utc": "2026-10-22 19:37:07.708379+00:00",
+      "original_bytes": 14225,
+      "original_sha256": "a554ca4835ea3e2b0142683dd40be091d24086c39650cb99b520364367dc4931",
+      "published_path": "logs/wrangler-2026-10-22_19-36-54_369.log",
+      "published_bytes": 14306,
+      "published_sha256": "a2a34cc01775144bfab01c56d0ea096335a2437b480584fdaba143ba3baa03f1",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-38-15_671.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-38-15_671.log",
+      "original_mtime_utc": "2026-10-22 19:38:28.414604+00:00",
+      "original_ctime_utc": "2026-10-22 19:38:28.414604+00:00",
+      "original_bytes": 14226,
+      "original_sha256": "cbeb9de5ab3970e54b0b282054bb6a22f79172a0d0cd83ae888e3509631536de",
+      "published_path": "logs/wrangler-2026-10-22_19-38-15_671.log",
+      "published_bytes": 14307,
+      "published_sha256": "ca14c137c99fc289ca98a52b637fc945692f11ed85acde8f4d767ccbd50b311d",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-38-30_320.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-38-30_320.log",
+      "original_mtime_utc": "2026-10-22 19:38:51.518110+00:00",
+      "original_ctime_utc": "2026-10-22 19:38:51.518110+00:00",
+      "original_bytes": 14696,
+      "original_sha256": "c420d0c00a863545ec072f2416476917a91103811d708f82c8757d2073c92b0d",
+      "published_path": "logs/wrangler-2026-10-22_19-38-30_320.log",
+      "published_bytes": 14777,
+      "published_sha256": "ecb68b4aa768d30986860bed61bbb67c271ebb680efd15f5f433bd2621f1b6a1",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-38-48_455.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-38-48_455.log",
+      "original_mtime_utc": "2026-10-22 19:38:56.302024+00:00",
+      "original_ctime_utc": "2026-10-22 19:38:56.302024+00:00",
+      "original_bytes": 5046,
+      "original_sha256": "917da2be5c58594bb43c6e5ab2d37952bed4a10e1d0eba283169d15ac908756d",
+      "published_path": "logs/wrangler-2026-10-22_19-38-48_455.log",
+      "published_bytes": 5066,
+      "published_sha256": "e6eb756f6016efff48f5d8e40038bc052fab276d88a02bf712d6a51f652299ac",
+      "redactions": {
+        "local_proxy_secret_values": 1,
+        "telemetry_device_values": 1,
+        "telemetry_ids": 2,
+        "email_values": 0,
+        "private_user_paths": 5,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-38-59_599.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-38-59_599.log",
+      "original_mtime_utc": "2026-10-22 19:39:02.769515+00:00",
+      "original_ctime_utc": "2026-10-22 19:39:02.769515+00:00",
+      "original_bytes": 5046,
+      "original_sha256": "389a5e5e671478e86914fa6bb1562b6bac4a5abbea482c61b36f695b9ee72d0d",
+      "published_path": "logs/wrangler-2026-10-22_19-38-59_599.log",
+      "published_bytes": 5066,
+      "published_sha256": "d62744825ebd456a10febb876ef723a231a3bb9838debab0f1d085b239186e41",
+      "redactions": {
+        "local_proxy_secret_values": 1,
+        "telemetry_device_values": 1,
+        "telemetry_ids": 2,
+        "email_values": 0,
+        "private_user_paths": 5,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-39-38_536.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-39-38_536.log",
+      "original_mtime_utc": "2026-10-22 19:39:51.436830+00:00",
+      "original_ctime_utc": "2026-10-22 19:39:51.436830+00:00",
+      "original_bytes": 14235,
+      "original_sha256": "fe6027d1598ba634414caddf544697a57a50655d861ad5c924c7f4195ff421e7",
+      "published_path": "logs/wrangler-2026-10-22_19-39-38_536.log",
+      "published_bytes": 14316,
+      "published_sha256": "32f847e3a503f168346d85722593940f7866e98c84ab10e0666116993102439c",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-39-53_690.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-39-53_690.log",
+      "original_mtime_utc": "2026-10-22 19:40:07.892467+00:00",
+      "original_ctime_utc": "2026-10-22 19:40:07.892467+00:00",
+      "original_bytes": 14321,
+      "original_sha256": "a808879443a98a23a1584a73f953f199b2bd6c1b521db4658fdbd540c0bdf7a4",
+      "published_path": "logs/wrangler-2026-10-22_19-39-53_690.log",
+      "published_bytes": 14402,
+      "published_sha256": "fdff1181cefe67a8d91c030e73ec90b6966b13115857cfd0893fa7fe4d3f20e0",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-40-11_390.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-40-11_390.log",
+      "original_mtime_utc": "2026-10-22 19:40:42.211713+00:00",
+      "original_ctime_utc": "2026-10-22 19:40:42.211713+00:00",
+      "original_bytes": 14714,
+      "original_sha256": "ac2bdfe23b5fbc64c543d0d8f13d965a0aa6e9190d82b8c51c838b767a7c6459",
+      "published_path": "logs/wrangler-2026-10-22_19-40-11_390.log",
+      "published_bytes": 14795,
+      "published_sha256": "45b8cf5821f6750ad21427288f50e97e76c6e820c171a26650ef37e9baa6ec70",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-40-31_667.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-40-31_667.log",
+      "original_mtime_utc": "2026-10-22 19:40:38.019801+00:00",
+      "original_ctime_utc": "2026-10-22 19:40:38.019801+00:00",
+      "original_bytes": 9504,
+      "original_sha256": "75220f96030a4bb8cc9b08225cf77898a845cd4e0e947a4e821d57a25fb4f34c",
+      "published_path": "logs/wrangler-2026-10-22_19-40-31_667.log",
+      "published_bytes": 9558,
+      "published_sha256": "179e2138bd10b7dfab06a884db7d4726b49de269c2a1801561b945bd5326486c",
+      "redactions": {
+        "telemetry_device_values": 2,
+        "telemetry_ids": 4,
+        "email_values": 0,
+        "private_user_paths": 23,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-41-33_869.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-41-33_869.log",
+      "original_mtime_utc": "2026-10-22 19:41:50.110246+00:00",
+      "original_ctime_utc": "2026-10-22 19:41:50.110246+00:00",
+      "original_bytes": 9505,
+      "original_sha256": "fbfffe0579d8bba404453cc3e43c3f90da8b7315d880094d2a8bafa6d27e0e7e",
+      "published_path": "logs/wrangler-2026-10-22_19-41-33_869.log",
+      "published_bytes": 9559,
+      "published_sha256": "572d61e91abe0114c7c20fbe6aeaecbbedbfa08f395041949880850e5c27da57",
+      "redactions": {
+        "telemetry_device_values": 2,
+        "telemetry_ids": 4,
+        "email_values": 0,
+        "private_user_paths": 23,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-43-44_957.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-43-44_957.log",
+      "original_mtime_utc": "2026-10-22 19:43:47.903881+00:00",
+      "original_ctime_utc": "2026-10-22 19:43:47.903881+00:00",
+      "original_bytes": 9504,
+      "original_sha256": "c94e7141d5d26ceea6d1529637cc22ad004b8dd77d39e74991cb4bc48967d7fb",
+      "published_path": "logs/wrangler-2026-10-22_19-43-44_957.log",
+      "published_bytes": 9558,
+      "published_sha256": "c293f6d61d62ce8d6ad1b804ee085716a79c51420c8742051fb69e5a071d8865",
+      "redactions": {
+        "telemetry_device_values": 2,
+        "telemetry_ids": 4,
+        "email_values": 0,
+        "private_user_paths": 23,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-44-40_173.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-44-40_173.log",
+      "original_mtime_utc": "2026-10-22 19:44:44.788039+00:00",
+      "original_ctime_utc": "2026-10-22 19:44:44.788039+00:00",
+      "original_bytes": 4833,
+      "original_sha256": "f7eadd518d61f6926e6f6998ac07a7c5bb3e0d8de4e87b93d698e9fd577e48bc",
+      "published_path": "logs/wrangler-2026-10-22_19-44-40_173.log",
+      "published_bytes": 4853,
+      "published_sha256": "3388771209c893b54a9efe322c686c52551c53984b1865880758eadf776e45bc",
+      "redactions": {
+        "local_proxy_secret_values": 1,
+        "telemetry_device_values": 1,
+        "telemetry_ids": 2,
+        "email_values": 0,
+        "private_user_paths": 5,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-44-47_083.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-44-47_083.log",
+      "original_mtime_utc": "2026-10-22 19:44:50.722554+00:00",
+      "original_ctime_utc": "2026-10-22 19:44:50.722554+00:00",
+      "original_bytes": 4833,
+      "original_sha256": "3fcae473d381f7a926be4e79f5b6ffed1b6485ee0bdfe3c2dca77ea37480be5e",
+      "published_path": "logs/wrangler-2026-10-22_19-44-47_083.log",
+      "published_bytes": 4853,
+      "published_sha256": "e455f2711811152d9df21202f7fb8fe280884edd3dea4cd6e86eb5e04f6be052",
+      "redactions": {
+        "local_proxy_secret_values": 1,
+        "telemetry_device_values": 1,
+        "telemetry_ids": 2,
+        "email_values": 0,
+        "private_user_paths": 5,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-44-52_821.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-44-52_821.log",
+      "original_mtime_utc": "2026-10-22 19:44:55.540098+00:00",
+      "original_ctime_utc": "2026-10-22 19:44:55.540098+00:00",
+      "original_bytes": 4833,
+      "original_sha256": "d7f59acb452568c969400e94282ff0ca182cac427a4a42f292d5ab282a444b44",
+      "published_path": "logs/wrangler-2026-10-22_19-44-52_821.log",
+      "published_bytes": 4853,
+      "published_sha256": "8a00d788845b5ce3aaa585810c0baae4a44e81c6682686d8a9d8082fefe1ea20",
+      "redactions": {
+        "local_proxy_secret_values": 1,
+        "telemetry_device_values": 1,
+        "telemetry_ids": 2,
+        "email_values": 0,
+        "private_user_paths": 5,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-44-58_376.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-44-58_376.log",
+      "original_mtime_utc": "2026-10-22 19:45:01.787820+00:00",
+      "original_ctime_utc": "2026-10-22 19:45:01.787820+00:00",
+      "original_bytes": 4833,
+      "original_sha256": "0358b11036578ac832d73081d76c5b294a81ea5cea1bfd6c2da70d29f2d0b6e1",
+      "published_path": "logs/wrangler-2026-10-22_19-44-58_376.log",
+      "published_bytes": 4853,
+      "published_sha256": "60da1a6bf6bf5f8e1f5946cd24ee92567b859a8a4392ee6f0868792b0a4f1fde",
+      "redactions": {
+        "local_proxy_secret_values": 1,
+        "telemetry_device_values": 1,
+        "telemetry_ids": 2,
+        "email_values": 0,
+        "private_user_paths": 5,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-46-06_378.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-46-06_378.log",
+      "original_mtime_utc": "2026-10-22 19:46:09.066835+00:00",
+      "original_ctime_utc": "2026-10-22 19:46:09.066835+00:00",
+      "original_bytes": 4612,
+      "original_sha256": "c9ac6fbff9b44a678153cc17f0b2d8d8e87c4ddc87baef112c5f003c97bc3f64",
+      "published_path": "logs/wrangler-2026-10-22_19-46-06_378.log",
+      "published_bytes": 4693,
+      "published_sha256": "d93004dbf325b2fcf039aee1246f854b74cbb54f79d280454baeabd210c5da8b",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-46-10_952.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-46-10_952.log",
+      "original_mtime_utc": "2026-10-22 19:46:13.782076+00:00",
+      "original_ctime_utc": "2026-10-22 19:46:13.782076+00:00",
+      "original_bytes": 4608,
+      "original_sha256": "f39934d22db4e5ef30df1d8c25b792dca6ab900f957fc3764bc9b7e73b682ea0",
+      "published_path": "logs/wrangler-2026-10-22_19-46-10_952.log",
+      "published_bytes": 4689,
+      "published_sha256": "a9e86247038d97e58b71452464818e4a8b2e627db63edda96b18845913b18a52",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-46-15_858.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-46-15_858.log",
+      "original_mtime_utc": "2026-10-22 19:46:58.424113+00:00",
+      "original_ctime_utc": "2026-10-22 19:46:58.424113+00:00",
+      "original_bytes": 14629,
+      "original_sha256": "68789e8a86b6d749fce88cb3f62ed08c5feb7b1961d3aef35b5630e62b2701f0",
+      "published_path": "logs/wrangler-2026-10-22_19-46-15_858.log",
+      "published_bytes": 14710,
+      "published_sha256": "25dd51bba8f8815522f52f0ef638547cab6bbc327ef9d2735a714fd6f1200281",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-47-02_024.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-47-02_024.log",
+      "original_mtime_utc": "2026-10-22 19:47:16.059425+00:00",
+      "original_ctime_utc": "2026-10-22 19:47:16.059425+00:00",
+      "original_bytes": 14234,
+      "original_sha256": "a4af30fd0db95fb6935c5a63a2e6c51891b90c7e92bfc7938759f32c38c89877",
+      "published_path": "logs/wrangler-2026-10-22_19-47-02_024.log",
+      "published_bytes": 14315,
+      "published_sha256": "322f529643ab6c3accdd63450d9cd20d1a5d4c6509974e5108808505d1467112",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-47-05_954.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-47-05_954.log",
+      "original_mtime_utc": "2026-10-22 19:47:10.311556+00:00",
+      "original_ctime_utc": "2026-10-22 19:47:10.311556+00:00",
+      "original_bytes": 4905,
+      "original_sha256": "9de4f959660cd8d09c1e45e07d1b76955ae1a0f1b359fc83d325804b6256bcef",
+      "published_path": "logs/wrangler-2026-10-22_19-47-05_954.log",
+      "published_bytes": 4925,
+      "published_sha256": "8a8ed5dd2a0c76272bbf4aaf5fc025bc14b6d0ed1032bbcaf709e03ca907bc7c",
+      "redactions": {
+        "local_proxy_secret_values": 1,
+        "telemetry_device_values": 1,
+        "telemetry_ids": 2,
+        "email_values": 0,
+        "private_user_paths": 5,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-47-13_652.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-47-13_652.log",
+      "original_mtime_utc": "2026-10-22 19:47:17.532201+00:00",
+      "original_ctime_utc": "2026-10-22 19:47:17.532201+00:00",
+      "original_bytes": 4905,
+      "original_sha256": "0ad5a96f8c0916cc671df96654a8fc64e962309b01ca6761c745aec21e14e192",
+      "published_path": "logs/wrangler-2026-10-22_19-47-13_652.log",
+      "published_bytes": 4925,
+      "published_sha256": "e17e2aaf16f055c5b45b03fa7ca628a87ca710496204d7577e2b4727c1b50468",
+      "redactions": {
+        "local_proxy_secret_values": 1,
+        "telemetry_device_values": 1,
+        "telemetry_ids": 2,
+        "email_values": 0,
+        "private_user_paths": 5,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    },
+    {
+      "source_basename": "wrangler-2026-10-22_19-49-54_791.log",
+      "image_file_path": "~/.config/.wrangler/logs/wrangler-2026-10-22_19-49-54_791.log",
+      "original_mtime_utc": "2026-10-22 19:49:56.889230+00:00",
+      "original_ctime_utc": "2026-10-22 19:49:56.889230+00:00",
+      "original_bytes": 3927,
+      "original_sha256": "372a585e41b949dfd99394e3eb6116e79c4f884b2fcb7969e10df8e155fd83cb",
+      "published_path": "logs/wrangler-2026-10-22_19-49-54_791.log",
+      "published_bytes": 4008,
+      "published_sha256": "3030557f5248e7604eb6c1f0667cb2081cacdfea85e1b6ce6b0237c818980f2a",
+      "redactions": {
+        "telemetry_device_values": 3,
+        "telemetry_ids": 6,
+        "email_values": 0,
+        "private_user_paths": 3,
+        "credential_patterns": 0,
+        "authenticated_header_lines": 0
+      },
+      "scope_basis": "Original log contains the pi-durable-stripe-lab repository path."
+    }
+  ],
+  "runner_source_comparisons": [
+    {
+      "path": "scripts/hosted-e2e.mjs",
+      "snapshot_mtime_utc": "2026-10-22 19:44:37.515942+00:00",
+      "bytes": 4082,
+      "sha256": "42e3c1c024982f892e919be2cba0d600a0cdad864023833c80e7a8ccaf9d633f",
+      "compared_commit": "ef235c267da51867b042a43e0cc8323781c19991",
+      "byte_identical": true
+    },
+    {
+      "path": "scripts/hosted-recovery-readback.mjs",
+      "snapshot_mtime_utc": "2026-10-22 19:43:46.494815+00:00",
+      "bytes": 2470,
+      "sha256": "1e65d612fdc67b75cb803cdb234fb4b774ae558e2d0bc6966d5e2f384c5d60aa",
+      "compared_commit": "ef235c267da51867b042a43e0cc8323781c19991",
+      "byte_identical": true
+    }
+  ],
+  "selected_hosted_evidence_comparisons": [
+    {
+      "name": "preflight.json",
+      "original_mtime_utc": "2026-10-22 19:40:47.655598+00:00",
+      "bytes": 369,
+      "sha256": "17eca62836eb788d5cba340050fae617d5a9350ff3745a04c7fab2e53e234da9",
+      "published_byte_identical_matches": [
+        "docs/evidence-20261022/hosted-preflight-passed.json"
+      ],
+      "same_as_current_private_evidence": true
+    },
+    {
+      "name": "result.json",
+      "original_mtime_utc": "2026-10-22 19:42:22.573554+00:00",
+      "bytes": 1846,
+      "sha256": "5543e7ba37bedfa8ee6f07e37417c0101aa3f1dba0b0d1d343b3946f3fea73eb",
+      "published_byte_identical_matches": [
+        "docs/evidence-20261022/hosted-initial-assertion-failed.json"
+      ],
+      "same_as_current_private_evidence": true
+    },
+    {
+      "name": "recovery-readback.json",
+      "original_mtime_utc": "2026-10-22 19:43:51.630112+00:00",
+      "bytes": 2004,
+      "sha256": "cc998511ab2dfb739609d1dbba357ff45033a15c5a485e17dd458181c8f5941e",
+      "published_byte_identical_matches": [
+        "docs/evidence-20261022/hosted-recovery-readback.json"
+      ],
+      "same_as_current_private_evidence": true
+    },
+    {
+      "name": "webhook-result.json",
+      "original_mtime_utc": "2026-10-22 19:44:44.387972+00:00",
+      "bytes": 793,
+      "sha256": "a9454b6170c82a17a4f600da46e63c809feb4c912ab053ab4d9f075f9a6b3516",
+      "published_byte_identical_matches": [
+        "docs/evidence-20261022/webhook.json"
+      ],
+      "same_as_current_private_evidence": true
+    }
+  ]
+}

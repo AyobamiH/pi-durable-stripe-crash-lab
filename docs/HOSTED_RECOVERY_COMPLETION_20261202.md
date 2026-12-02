@@ -1,5 +1,7 @@
 # Hosted recovery completion: 2 December 2026
 
+**Later archival recovery on 2 December:** the [October recovery supplement](OCTOBER_ARCHIVE_RECOVERY_20261202.md) records recovered original Worker source/deployment history, backup logs and local traces. It narrows the historical source-mapping gap; the earlier Node controller and individual hosted response snapshots remain unlocated. This does not alter the new December experiment records below.
+
 **Result:** both fresh Cloudflare-hosted scenarios passed against the actual Stripe test API. One recovered after the application had stored the successful payment receipt. The other withheld the successful provider response, preserved an unknown outcome across two Durable Object resets, and resolved it through a read-only Pi reconciliation tool. Each operation produced exactly one matching GBP 1.00 test PaymentIntent in the complete recorded provider windows. [Receipt result][receipt] · [Response-loss result][loss]
 
 This execution completes the corrected hosted run, provider response-loss reconciliation and truthful recovered-output checks requested in the 2 December review. It adds two new test payments to the two October cases. The October assertion failure, subsequent same-operation readback and historical provenance qualifications remain unchanged. [October execution](execution-20261022.md) · [Case study](case-study.md)
