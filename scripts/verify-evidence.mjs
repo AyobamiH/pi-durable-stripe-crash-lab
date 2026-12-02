@@ -7,10 +7,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const sourceArchive = "archive/2026-10-22";
+const historicalPath = name => path.join(root, name.startsWith("docs/") ? "" : sourceArchive, name);
 let checks = 0;
 const eq = (actual, expected, label) => { assert.deepEqual(actual, expected, label); checks++; };
 const ok = (value, label) => { assert.ok(value, label); checks++; };
-const read = name => JSON.parse(readFileSync(path.join(root, name), "utf8"));
+const read = name => JSON.parse(readFileSync(historicalPath(name), "utf8"));
 const evidence = name => read("docs/evidence-20261022/" + name + ".json");
 
 try {
@@ -23,7 +25,7 @@ try {
     ok(typeof item.path === "string" && !path.isAbsolute(item.path) &&
       !item.path.split(/[\\/]/).includes(".."), "relative archive path");
     ok(!paths.has(item.path), "unique manifest path"); paths.add(item.path);
-    const bytes = readFileSync(path.join(root, item.path));
+    const bytes = readFileSync(historicalPath(item.path));
     eq(bytes.length, item.bytes, item.path + ": byte count");
     eq(createHash("sha256").update(bytes).digest("hex"), item.sha256, item.path + ": SHA-256");
   }
@@ -116,6 +118,7 @@ try {
   console.log(JSON.stringify({
     passed: true, validation: "offline archive integrity and cross-file consistency",
     evidenceSourceCommit: manifest.evidenceSourceCommit, filesChecked: paths.size, checks,
+    sourceArchive, currentRuntimeVerified: false,
     providerRequestsMade: 0, independentThirdPartyAudit: false,
     qualifications: [
       "Hosted original assertion failure retained; same-operation readback passed.",

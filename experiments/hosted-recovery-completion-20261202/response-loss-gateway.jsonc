@@ -1,0 +1,47 @@
+{
+  "account_id": "6ddcbcb8474f1a7e460b2f0aabec0e2f",
+  "compatibility_date": "2026-10-22",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "version_metadata": {
+    "binding": "CF_VERSION_METADATA"
+  },
+  "name": "pi-recovery-261202-l-81e9ce86-gateway",
+  "main": "../../src/hosted-gateway.ts",
+  "workers_dev": false,
+  "vars": {
+    "LAB_OPERATION_ID": "lab-20261202-response-loss-81e9ce86",
+    "LAB_RECOVERY_COMPLETION": "true",
+    "LAB_SCENARIO": "response-loss",
+    "LAB_EFFECT_EXPIRES_AT": "2026-12-02T13:56:50+00:00",
+    "LAB_RECONCILE_FROM": "1796208950",
+    "STRIPE_API_VERSION": "2026-11-18.endive"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PAYMENT_LEDGER",
+        "class_name": "PaymentLedger"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "PaymentLedger"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "binding": "STRIPE_FAULT_RELAY",
+      "service": "pi-recovery-261202-l-81e9ce86-relay"
+    }
+  ]
+}
