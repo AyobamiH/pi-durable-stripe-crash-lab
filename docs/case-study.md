@@ -2,7 +2,7 @@
 
 **A fault-injection case study with Cloudflare PiHarness and Stripe test mode**
 
-By [ayobamih](https://github.com/AyobamiH) · 22 October 2026 · Methods clarified 26 November 2026
+By [ayobamih](https://github.com/AyobamiH) · 22 October 2026 · Methods clarified 26 November and 2 December 2026
 
 Baseline: `agents@0.28.1`, `@earendil-works/pi-durable@1.3.0` · [Evidence commit](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/commit/ef235c267da51867b042a43e0cc8323781c19991)
 
@@ -127,6 +127,12 @@ This favours avoiding a second effect over automatic progress. If the provider o
 A stable business operation ID ties the application request, ledger, Stripe idempotency key and metadata together. Stripe idempotency supplies an additional boundary. For API v1, Stripe documents that keys can be removed once at least 24 hours old; reusing a pruned key can create a new request. Its [idempotency documentation](https://docs.stripe.com/api/idempotent_requests) is a reason to retain business-level state rather than treating provider key retention as a permanent ledger.
 
 An unsafe tool policy also does not stop a real model from asking for a *different* operation later. Authorisation and business identity need to remain application responsibilities.
+
+## Recovery wording and uncertain outcomes
+
+The recorded faux-model response begins `interrupted or failed:`. The model copies Pi's tool error into that response, and the runner checks the prefix. The assertion establishes the tool-interruption result. An acceptance check still needed is whether the final answer correctly explains the independently verified payment outcome and preserves uncertainty while reconciliation is pending. [Model and response logic](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/blob/ef235c267da51867b042a43e0cc8323781c19991/src/worker.ts#L39-L44) · [Recovery assertion][readback-runner]
+
+The local and hosted gateways already derive their idempotency keys from the operation ID. The hosted gateway also holds an uncertain committed attempt across reconstruction, as exercised in its mocked response-loss test. A future provider-backed run can extend acceptance by enumerating PaymentIntents for the operation, preserving the query and pagination evidence, and exercising a lost response with an explicit unknown outcome followed by reconciliation. These are follow-up criteria raised in the 2 December review. [Local key](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/blob/ef235c267da51867b042a43e0cc8323781c19991/scripts/gateway.mjs#L68-L83) · [Hosted gateway][gateway] · [Response-loss test](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/blob/ef235c267da51867b042a43e0cc8323781c19991/scripts/hosted-gateway.test.mjs#L39-L50) · [Review comment](https://github.com/cloudflare/agents/discussions/2875#discussioncomment-20076293)
 
 ## How to inspect or reproduce it
 
