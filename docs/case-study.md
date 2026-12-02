@@ -2,13 +2,13 @@
 
 **A fault-injection case study with Cloudflare PiHarness and Stripe test mode**
 
-By [ayobamih](https://github.com/AyobamiH) · 22 October 2026
+By [ayobamih](https://github.com/AyobamiH) · 22 October 2026 · Methods clarified 26 November and 2 December 2026
 
 Baseline: `agents@0.28.1`, `@earendil-works/pi-durable@1.3.0` · [Evidence commit](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/commit/ef235c267da51867b042a43e0cc8323781c19991)
 
 ## The result
 
-Two separate GBP 1.00 Stripe **test-mode** PaymentIntents succeeded: one during a local Wrangler crash/restart experiment and one in a hosted Cloudflare Durable Object experiment. In each observed recovery, the unsafe Pi tool was reported as interrupted, its recorded execution count remained one, and the application rejected a duplicate submission of the same operation. Stripe readback found the two expected payment objects. No real money moved.
+Two separate GBP 1.00 Stripe **test-mode** PaymentIntents succeeded: one during a local Wrangler crash/restart experiment and one in a hosted Cloudflare Durable Object experiment. In each observed recovery, the unsafe Pi tool was reported as interrupted, its recorded execution count remained one, and PiHarness rejected a duplicate submission of the original operation ID. Stripe readback found the two expected payment objects. No real money moved.
 
 The hosted test required a correction to the test runner's acceptance assertion. Its initial failed result is preserved alongside successful readback of the **same payment**. This matters to how the result should be interpreted.
 
@@ -34,7 +34,7 @@ Cloudflare already documents the distinction: a replay-safe tool may run again a
 
 The value here is making one integration boundary inspectable: pinned source, explicit crash points, separate ledgers, provider object IDs, failed attempts and readback checks. A review of public documentation cannot establish what Cloudflare has tested internally, and this study makes no such claim.
 
-On 22 October, Cloudflare [announced Agents 0.30.0 with Pi 1.4](https://developers.cloudflare.com/changelog/post/2026-10-22-pi-harness-pi-1-4/). Those versions are **not covered** by this baseline. A comparison must use fresh session storage: Cloudflare documents a Pi 1.4 storage migration that Pi 1.3 cannot reopen.
+On 22 October, Cloudflare [announced Agents 0.30.0 with Pi 1.4](https://developers.cloudflare.com/changelog/post/2026-10-22-pi-harness-pi-1-4/). Those versions are **not covered** by this baseline. Pi 1.4 migrates existing session storage to a schema that Pi 1.3 cannot reopen. Separate stores or an intact pre-upgrade copy preserve the Pi 1.3 baseline for comparison.
 
 ## The experiment
 
@@ -82,7 +82,7 @@ The local experiment kills its own Wrangler process group with SIGKILL and resta
 
 | Experiment | Recorded result | Evidence |
 | --- | --- | --- |
-| Local, real Stripe test API | One tool execution, one gateway request, one Stripe creation request; unsafe tool interrupted after restart | [Local JSON][local] |
+| Local, real Stripe test API | One tool execution, one request to the gateway and one Stripe creation attempt counted by the gateway. Pi reported the unsafe tool as interrupted after restart. | [Local JSON][local] |
 | Hosted, real Stripe test API | Instance changed; terminal interrupted-tool result; matching receipts; duplicate operation rejected; counts stayed at one | [Recovery JSON][hosted] |
 | Before-request crash, fixture | One interrupted tool; zero gateway and Stripe creation requests | [Before-request JSON][before] |
 | Read-only replay control | Unsafe: one call and interruption. Safe: two calls and completion | [Replay JSON][replay] |
@@ -98,15 +98,15 @@ The payment identifiers are:
 
 The exported provider-window list contains those two objects with `has_more: false`. This is a bounded observation made at 19:45:57 UTC on 22 October, not a claim that no future payment could ever be created.
 
-The hosted readback runner also makes three further receipt/counter assertions after duplicate submission. Its [source][readback-runner] exposes those checks; the exported JSON retains the final state rather than all three intermediate samples.
+After the duplicate submission, the [hosted runner][readback-runner] sampled the agent and gateway three times. At each sample it checked that their receipts agreed for the operation and that all three counters equalled one. The archive retains the initial and final PaymentIntent IDs, which match. It contains no individual snapshots for the three intermediate checks.
 
 ## The failed assertion is part of the result
 
-The first hosted attempt failed before any payment request because the runtime rejected the gateway's `redirect: "error"` setting. The diagnostic records zero Stripe creation requests. The gateway was corrected to use manual redirect handling and response validation. This was a lab implementation correction.
+On the first hosted attempt, the gateway received one payment request and recorded an attempt. The runtime rejected the gateway’s redirect setting during its account checks, before it sent a Stripe creation request. The gateway was updated to handle redirects manually and check the response status. [Preflight diagnostic](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/blob/ef235c267da51867b042a43e0cc8323781c19991/docs/evidence-20261022/hosted-preflight-diagnostic.json)
 
 In the subsequent payment run, Stripe succeeded and the deliberate abort returned its expected error. A replacement object had a different instance ID. However, the runner waited for a marker written just before abort; that marker was absent, and the runner reported failure.
 
-The original [failed result][failed] remains unchanged. A separate recovery readback of the same operation then checked the recorded abort response, changed instance, terminal transcript, receipts and counters. It did not create a replacement payment. The runner's assertion was corrected, but **the corrected full hosted runner was not then rerun with a third payment**.
+The original [failed result][failed] records the intentional reset. The follow-up checked the replacement instance, terminal transcript and receipts, then sent `POST /start` with the original operation ID. PiHarness returned `accepted: false`. The gateway’s request and Stripe creation-attempt counters stayed at one. The duplicate never reached Stripe, so this run did not exercise Stripe’s response to a second creation request using the same idempotency key. The corrected full hosted runner was not rerun with a new payment. [Follow-up runner][readback-runner]
 
 That is narrower, more useful evidence than silently presenting the original run as green. An observation written at the crash boundary should not be the only oracle used to establish recovery.
 
@@ -128,6 +128,12 @@ A stable business operation ID ties the application request, ledger, Stripe idem
 
 An unsafe tool policy also does not stop a real model from asking for a *different* operation later. Authorisation and business identity need to remain application responsibilities.
 
+## Recovery wording and uncertain outcomes
+
+The recorded faux-model response begins `interrupted or failed:`. The model copies Pi's tool error into that response, and the runner checks the prefix. The assertion checks the expected tool-error prefix. An acceptance check still needed is whether the final answer correctly explains the independently verified payment outcome and preserves uncertainty while reconciliation is pending. [Model and response logic](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/blob/ef235c267da51867b042a43e0cc8323781c19991/src/worker.ts#L39-L44) · [Recovery assertion][readback-runner]
+
+The local and hosted gateways already derive their idempotency keys from the operation ID. The hosted gateway also holds an uncertain committed attempt across reconstruction, as exercised in its mocked response-loss test. A future provider-backed run can extend acceptance by enumerating PaymentIntents for the operation, preserving the query and pagination evidence, and exercising a lost response with an explicit unknown outcome followed by reconciliation. These are follow-up criteria raised in the 2 December review. [Local key](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/blob/ef235c267da51867b042a43e0cc8323781c19991/scripts/gateway.mjs#L68-L83) · [Hosted gateway][gateway] · [Response-loss test](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/blob/ef235c267da51867b042a43e0cc8323781c19991/scripts/hosted-gateway.test.mjs#L39-L50) · [Review comment](https://github.com/cloudflare/agents/discussions/2875#discussioncomment-20076293)
+
 ## How to inspect or reproduce it
 
 Public readers can inspect the immutable evidence links and run the offline checker from the published checkout:
@@ -138,7 +144,7 @@ node scripts/verify-evidence.mjs
 
 That checks SHA-256 hashes and cross-file relationships. It makes no network calls and needs no credentials. It verifies the archive's integrity and internal consistency, not the historical truth of a Stripe response.
 
-The [README][baseline-readme] contains offline reproduction commands and the owner-scoped Stripe setup. The hosted resources have been retired: the temporary webhook was deleted, hosted payment/signing secrets removed and public lab endpoints disabled. Reproduction needs a new isolated account/operation configuration and fresh deployment; archived operation IDs are not a ready-to-run public demo.
+The [README][baseline-readme] contains offline reproduction commands and the owner-scoped Stripe setup. After the October experiments, the operator deleted the temporary Stripe webhook, removed the hosted payment and signing secrets, and disabled the public lab endpoints. The durable ledgers were retained. A fresh hosted run needs a new operation ID, isolated deployment configuration and test-mode credentials for the configured sandbox. [Execution and cleanup record][execution]
 
 The experiment's “independent readback” means a separate Stripe access path, outside the test runner. It was performed under the same owner's account, with AI assistance. It is not an independent third-party audit or a Stripe-signed public attestation. Account holders can re-query the objects; unauthenticated readers cannot. [Verification boundaries](evidence-guide.md) make that distinction explicit.
 
@@ -148,7 +154,13 @@ For Post-Once, the relevant lesson is to preserve the identity and evidence of a
 
 PiHarness is relevant when the application needs a durable model-and-tool loop. A deterministic recovery workflow can continue using Durable Objects and an application ledger without introducing a new model loop.
 
-The strongest follow-up experiments are a fresh-version comparison, a real lost-response boundary, and a webhook handler that performs a measurable downstream action with its own durable deduplication. Those would extend this baseline; they have not been completed.
+On 22 October, the proposed follow-ups covered later Pi versions, loss of Stripe’s response, and a crash between a downstream webhook action and its acknowledgement.
+
+## Follow-up evidence through 26 November 2026
+
+On 12 November, a GET-only check in the original Stripe sandbox retrieved both October PaymentIntents as successful. A separate attempt to run the corrected hosted experiment under a new operation ID stopped during preflight. The corresponding provider lookup found zero matching PaymentIntents. [Recovery pilot](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/blob/c0415a00ce789a3b840967046dd973b6070ccd0e/docs/RECOVERY_CONTRACT_PILOT_20261112.md)
+
+The November webhook pilot exercised 15 local cases against a cooperating receiver that enforced a unique event ID. Each case ended with one effect in that receiver’s database. On 13 November, a hosted Pi 1.4 replay-safe tool parked after two deliberate interruptions and completed after explicit release and retry. That tool had no Stripe binding. A real Stripe response-loss test, a completed fresh hosted payment run with the corrected runner, and confirmation of terminal abort in the separate Pi 1.4 test remain open in these records. [Webhook pilot](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/blob/c0415a00ce789a3b840967046dd973b6070ccd0e/docs/RECOVERY_CONTRACT_PILOT_20261112.md#actual-process-kill-webhook-recovery) · [Hosted Pi 1.4 observation](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/blob/c0415a00ce789a3b840967046dd973b6070ccd0e/docs/PI14_HOSTED_LIFECYCLE_OBSERVATION_20261113.md)
 
 **Authorship and assistance:** published by ayobamih. Implementation, execution orchestration and drafting used ChatGPT/Codex assistance. The linked records describe actual test executions, with limitations and failed attempts retained. No Cloudflare or Stripe endorsement is implied.
 
