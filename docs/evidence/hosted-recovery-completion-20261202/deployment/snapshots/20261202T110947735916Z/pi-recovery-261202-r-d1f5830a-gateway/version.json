@@ -1,0 +1,105 @@
+{
+  "at": "2026-12-02T11:09:50.008381+00:00",
+  "body": {
+    "errors": [],
+    "messages": [],
+    "result": {
+      "annotations": {
+        "workers/message": "Pi recovery completion 9a188894aa5d862a049ad8577b4fa7f342d37083",
+        "workers/tag": "9a188894aa5d",
+        "workers/triggered_by": "upload"
+      },
+      "id": "dc396159-41da-4501-a61d-93dcdaed6287",
+      "metadata": {
+        "author_email": "woeinvests@gmail.com",
+        "author_id": "fa390983093cc2327f6d375158e5d8cd",
+        "created_on": "2026-12-02T11:08:57.119319Z",
+        "has_preview": false,
+        "source": "wrangler"
+      },
+      "number": 1,
+      "resources": {
+        "bindings": [
+          {
+            "name": "CF_VERSION_METADATA",
+            "type": "version_metadata"
+          },
+          {
+            "name": "LAB_EFFECT_EXPIRES_AT",
+            "text": "2026-12-02T13:56:50+00:00",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_OPERATION_ID",
+            "text": "lab-20261202-receipt-d1f5830a",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_RECONCILE_FROM",
+            "text": "1796208950",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_RECOVERY_COMPLETION",
+            "text": "true",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_SCENARIO",
+            "text": "receipt",
+            "type": "plain_text"
+          },
+          {
+            "class_name": "PaymentLedger",
+            "name": "PAYMENT_LEDGER",
+            "namespace_id": "65b7302559b9484a83f3164d39a81b31",
+            "type": "durable_object_namespace"
+          },
+          {
+            "name": "STRIPE_API_VERSION",
+            "text": "2026-11-18.endive",
+            "type": "plain_text"
+          },
+          {
+            "name": "STRIPE_TEST_SECRET_KEY",
+            "type": "secret_text"
+          }
+        ],
+        "script": {
+          "etag": "886f419d4e62030e46deeb42177fe2e8167e8500265a401cf46cb794cc340188",
+          "handlers": [
+            "fetch"
+          ],
+          "last_deployed_from": "wrangler",
+          "named_handlers": [
+            {
+              "handlers": [
+                "class"
+              ],
+              "name": "PaymentLedger"
+            }
+          ]
+        },
+        "script_runtime": {
+          "compatibility_date": "2026-10-22",
+          "compatibility_flags": [
+            "nodejs_compat"
+          ],
+          "migration_tag": "v1",
+          "usage_model": "standard"
+        }
+      }
+    },
+    "success": true
+  },
+  "bodySha256": "5324766f21ebf2044ea79a6906c8dacd661bd10f3f3fa2acacddfcb3dc8876a8",
+  "finishedAt": "2026-12-02T11:09:51.254917+00:00",
+  "headers": {
+    "cf-ray": "a639e1a6cc43ccb2-MAN",
+    "content-type": "application/json; charset=UTF-8",
+    "date": "Wed, 02 Dec 2026 11:09:48 GMT"
+  },
+  "httpStatus": 200,
+  "method": "GET",
+  "resource": "pi-recovery-261202-r-d1f5830a-gateway/versions/dc396159-41da-4501-a61d-93dcdaed6287"
+}

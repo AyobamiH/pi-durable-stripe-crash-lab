@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-02T11:13:36.830718+00:00",
+  "runtimeSourceCommit": "9a188894aa5d862a049ad8577b4fa7f342d37083",
+  "verificationCommit": "46f36ac795f867cc2bd1ed0f43eacaf5b46b1ee5",
+  "checks": [
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0,
+      "seconds": 2.582,
+      "log": "docs/evidence/hosted-recovery-completion-20261202/validation/node-tests.txt",
+      "logSha256": "7ae1eb5c9e046c88a03bccd0b454172f7d3d49e675a37e0f0bd201f4375b585e"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "seconds": 2.352,
+      "log": "docs/evidence/hosted-recovery-completion-20261202/validation/typescript.txt",
+      "logSha256": "34fe18e116cc366e751194bffeac30595f2aee58e031a6cd06df188902be556a"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/verify-evidence.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.046,
+      "log": "docs/evidence/hosted-recovery-completion-20261202/validation/historical-archive.txt",
+      "logSha256": "5a9090e876e9fc880c7b2ac922ff1f42c4fc06a090c50120431573287f757769"
+    }
+  ],
+  "passed": true
+}

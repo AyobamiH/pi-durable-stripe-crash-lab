@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-02T11:13:31.189299+00:00",
+  "bodySha256": "a26fe439ce8a6532c55d5f643fd65d56161e4bf3507ef5fb6fc7318d773ce5d7",
+  "finishedAt": "2026-12-02T11:13:33.141412+00:00",
+  "headers": {
+    "cf-entrypoint": "hosted-gateway.js",
+    "cf-ray": "a639e70c1f88b3a8-MAN",
+    "content-type": "multipart/form-data; boundary=c80d48999d434341d49864b1038817e1f5b6b45a1899933155372c7ab66f",
+    "date": "Wed, 02 Dec 2026 11:13:30 GMT",
+    "etag": "\"886f419d4e62030e46deeb42177fe2e8167e8500265a401cf46cb794cc340188\""
+  },
+  "httpStatus": 200,
+  "method": "GET",
+  "resource": "pi-recovery-261202-l-81e9ce86-gateway/content/v2"
+}

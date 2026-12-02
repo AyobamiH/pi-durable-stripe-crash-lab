@@ -1,0 +1,237 @@
+{
+  "beforeSnapshot": "docs/evidence/hosted-recovery-completion-20261202/deployment/snapshots/20261202T111307758013Z/snapshot.json",
+  "observedAt": "2026-12-02T11:17:08.451252+00:00",
+  "readbacks": [
+    {
+      "at": "2026-12-02T11:17:01.464149+00:00",
+      "body": {
+        "errors": [],
+        "messages": [],
+        "result": {
+          "deployments": [
+            {
+              "annotations": {
+                "workers/message": "Pi recovery completion 9a188894aa5d862a049ad857...",
+                "workers/triggered_by": "upload"
+              },
+              "author_email": "woeinvests@gmail.com",
+              "created_on": "2026-12-02T11:08:57.119319Z",
+              "id": "3e71642f-7153-4e0c-ac22-46732b37973b",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "versions": [
+                {
+                  "percentage": 100,
+                  "version_id": "dc396159-41da-4501-a61d-93dcdaed6287"
+                }
+              ]
+            }
+          ]
+        },
+        "result_info": {
+          "count": 1,
+          "page": 1,
+          "per_page": 10,
+          "total_count": 1,
+          "total_pages": 1
+        },
+        "success": true
+      },
+      "bodySha256": "f6c25cc9a19efee8a0c206a115f3665d6924f38005be8f68dc2b85b123fe38fd",
+      "finishedAt": "2026-12-02T11:17:02.609181+00:00",
+      "headers": {
+        "cf-ray": "a639ec3c1a090ce6-MAN",
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Wed, 02 Dec 2026 11:17:02 GMT"
+      },
+      "httpStatus": 200,
+      "method": "GET",
+      "resource": "pi-recovery-261202-r-d1f5830a-gateway/deployments"
+    },
+    {
+      "at": "2026-12-02T11:17:02.609602+00:00",
+      "body": {
+        "errors": [],
+        "messages": [],
+        "result": {
+          "deployments": [
+            {
+              "annotations": {
+                "workers/message": "Pi recovery completion 9a188894aa5d862a049ad857...",
+                "workers/triggered_by": "upload"
+              },
+              "author_email": "woeinvests@gmail.com",
+              "created_on": "2026-12-02T11:09:10.595527Z",
+              "id": "0208a9bf-05b2-4020-a901-477bf9d2c80d",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "versions": [
+                {
+                  "percentage": 100,
+                  "version_id": "ae649b72-3559-4518-a9bb-3aca3104f09b"
+                }
+              ]
+            }
+          ]
+        },
+        "result_info": {
+          "count": 1,
+          "page": 1,
+          "per_page": 10,
+          "total_count": 1,
+          "total_pages": 1
+        },
+        "success": true
+      },
+      "bodySha256": "80b41248fb7bb8eb786b71996e8903d94a9bf18f90b5ed9bba87c7c4802f942c",
+      "finishedAt": "2026-12-02T11:17:04.493238+00:00",
+      "headers": {
+        "cf-ray": "a639ec4289a32210-MAN",
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Wed, 02 Dec 2026 11:17:04 GMT"
+      },
+      "httpStatus": 200,
+      "method": "GET",
+      "resource": "pi-recovery-261202-r-d1f5830a-agent/deployments"
+    },
+    {
+      "at": "2026-12-02T11:17:04.493428+00:00",
+      "body": {
+        "errors": [],
+        "messages": [],
+        "result": {
+          "deployments": [
+            {
+              "annotations": {
+                "workers/message": "Pi recovery completion 9a188894aa5d862a049ad857...",
+                "workers/triggered_by": "upload"
+              },
+              "author_email": "woeinvests@gmail.com",
+              "created_on": "2026-12-02T11:09:20.083905Z",
+              "id": "49038ea1-0cf3-4b38-8de6-6bd850d88e89",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "versions": [
+                {
+                  "percentage": 100,
+                  "version_id": "c4f7f27f-16ce-4fd5-812b-06f8548e8bc5"
+                }
+              ]
+            }
+          ]
+        },
+        "result_info": {
+          "count": 1,
+          "page": 1,
+          "per_page": 10,
+          "total_count": 1,
+          "total_pages": 1
+        },
+        "success": true
+      },
+      "bodySha256": "485f04d10c48eac2c3e49e0c6a7cbbad6d604d737cc4953b5de96b56d7364602",
+      "finishedAt": "2026-12-02T11:17:05.679804+00:00",
+      "headers": {
+        "cf-ray": "a639ec4d3ea51118-MAN",
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Wed, 02 Dec 2026 11:17:05 GMT"
+      },
+      "httpStatus": 200,
+      "method": "GET",
+      "resource": "pi-recovery-261202-l-81e9ce86-relay/deployments"
+    },
+    {
+      "at": "2026-12-02T11:17:05.680135+00:00",
+      "body": {
+        "errors": [],
+        "messages": [],
+        "result": {
+          "deployments": [
+            {
+              "annotations": {
+                "workers/message": "Pi recovery completion 9a188894aa5d862a049ad857...",
+                "workers/triggered_by": "upload"
+              },
+              "author_email": "woeinvests@gmail.com",
+              "created_on": "2026-12-02T11:09:29.962475Z",
+              "id": "b2840a23-0c58-4353-bf9b-3bb07e28c565",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "versions": [
+                {
+                  "percentage": 100,
+                  "version_id": "0145bbaa-108f-498a-8b55-e9fc1f8d3e67"
+                }
+              ]
+            }
+          ]
+        },
+        "result_info": {
+          "count": 1,
+          "page": 1,
+          "per_page": 10,
+          "total_count": 1,
+          "total_pages": 1
+        },
+        "success": true
+      },
+      "bodySha256": "9e9106050a3c44c61091179c540106f5ca622ab9edb18687794622104fb237d1",
+      "finishedAt": "2026-12-02T11:17:07.311365+00:00",
+      "headers": {
+        "cf-ray": "a639ec53f984b3fe-MAN",
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Wed, 02 Dec 2026 11:17:06 GMT"
+      },
+      "httpStatus": 200,
+      "method": "GET",
+      "resource": "pi-recovery-261202-l-81e9ce86-gateway/deployments"
+    },
+    {
+      "at": "2026-12-02T11:17:07.311700+00:00",
+      "body": {
+        "errors": [],
+        "messages": [],
+        "result": {
+          "deployments": [
+            {
+              "annotations": {
+                "workers/message": "Pi recovery completion 9a188894aa5d862a049ad857...",
+                "workers/triggered_by": "upload"
+              },
+              "author_email": "woeinvests@gmail.com",
+              "created_on": "2026-12-02T11:09:42.953667Z",
+              "id": "06590b10-9ce1-44a5-96a6-e5f896ea4421",
+              "source": "wrangler",
+              "strategy": "percentage",
+              "versions": [
+                {
+                  "percentage": 100,
+                  "version_id": "b4a39609-73cc-467c-ad4b-15fc042a02e6"
+                }
+              ]
+            }
+          ]
+        },
+        "result_info": {
+          "count": 1,
+          "page": 1,
+          "per_page": 10,
+          "total_count": 1,
+          "total_pages": 1
+        },
+        "success": true
+      },
+      "bodySha256": "99236d6af72de981b731acf4177e4b9c4c2600728f2b880453df25c9be09afed",
+      "finishedAt": "2026-12-02T11:17:08.451117+00:00",
+      "headers": {
+        "cf-ray": "a639ec5d4808b3a8-MAN",
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Wed, 02 Dec 2026 11:17:07 GMT"
+      },
+      "httpStatus": 200,
+      "method": "GET",
+      "resource": "pi-recovery-261202-l-81e9ce86-agent/deployments"
+    }
+  ],
+  "unchanged": true
+}

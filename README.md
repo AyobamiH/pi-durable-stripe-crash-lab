@@ -8,6 +8,12 @@ Version-pinned evidence for Cloudflare PiHarness recovering around an external p
 
 A technical account of the experiment, including the failed hosted assertion and the limits of the webhook evidence. Start with the [evidence guide](docs/evidence-guide.md); run `node scripts/verify-evidence.mjs` to check archive hashes and cross-file consistency without credentials or network access.
 
+## Hosted recovery completed on 2 December 2026
+
+Two fresh GBP 1.00 Stripe test payments passed complete hosted recovery tests: one after a retained receipt, and one after deliberately losing the successful provider response. The second preserved an unknown outcome, then reconciled the original payment through a safe Pi tool. Both retained one unsafe tool execution and one Stripe creation attempt. [Dated results, raw traces and deployment provenance](docs/HOSTED_RECOVERY_COMPLETION_20261202.md).
+
+Run `node scripts/verify-recovery-completion.mjs --self-test` to check the December exports, raw transcripts, runtime hashes and cleanup records without credentials or network access. The October checker above continues to verify the original archive separately.
+
 ## Verified on 22 October 2026
 
 | Check | Outcome |

@@ -1,0 +1,4 @@
+
+> pi-durable-stripe-crash-lab@0.1.0 typecheck
+> tsc --noEmit
+

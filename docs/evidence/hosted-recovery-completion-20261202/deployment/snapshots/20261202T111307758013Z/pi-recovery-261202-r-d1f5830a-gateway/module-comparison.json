@@ -1,0 +1,54 @@
+{
+  "entryModule": "hosted-gateway.js",
+  "entrySha256": "6792fcd1a262ee9104548e65b934a725ff3f5147f8eedee81edfda4e9f725340",
+  "runtimeModuleSha256": {
+    "hosted-gateway.js": "6792fcd1a262ee9104548e65b934a725ff3f5147f8eedee81edfda4e9f725340"
+  },
+  "runtimeModulesByteIdentical": true,
+  "sourcemapNote": "Wrangler may remap debug sourcemaps during upload; their byte hashes are retained separately from exact runtime-code verification.",
+  "sourcemaps": [
+    {
+      "byteIdentical": false,
+      "changedFields": [
+        {
+          "field": "file",
+          "local": null,
+          "localValueSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "uploaded": "hosted-gateway.js",
+          "uploadedValueSha256": "ecd0af991d446dfe5d7f8cfeb9d3e7703786e4c985945195094ae4bd9c895f69"
+        },
+        {
+          "field": "sourceRoot",
+          "local": "/home/johnh/.local/share/agent-worktrees/pi-durable-stripe-lab/hosted-recovery-completion-20261202/.evidence/completion-builds/receipt-gateway",
+          "localValueSha256": "dbe89a4bd97676b94b7dc319e4ce8501118e0f4bd47100f6c1704102f9c46e0b",
+          "uploaded": "/home/johnh/.local/share/agent-worktrees/pi-durable-stripe-lab/hosted-recovery-completion-20261202/.evidence/completion-builds/response-loss-gateway",
+          "uploadedValueSha256": "3db5a6b33af8bc1e06ea1e5c154c149589ee2b83cb10300a6a04fec74f1f9cf6"
+        },
+        {
+          "field": "sources",
+          "local": [
+            "../../../src/hosted-gateway.ts"
+          ],
+          "localValueSha256": "f7798b1fad41144c3c1773a610fdc19fa3b7ef84c0d7b6daa0a069d73d753375",
+          "uploaded": [
+            "src/hosted-gateway.ts"
+          ],
+          "uploadedValueSha256": "fc58a68e842570c54a5f3c9a5d7514019fdba6535af40a7df0328f015f99f658"
+        }
+      ],
+      "localBytes": 26016,
+      "localSha256": "3a9495b825b57108b1bc58ddc8e864d54f141be8d66d5d468b5481e81141e0da",
+      "localSourcesContentSha256": [
+        "aa95be4e96637ad7207512492fcaeae17df539cb298f85911da6983f92a326f2"
+      ],
+      "module": "hosted-gateway.js.map",
+      "runtimeByteEquivalence": false,
+      "sourcesContentIdentityMatch": true,
+      "uploadedBytes": 26524,
+      "uploadedSha256": "2d4276d12d4263fda3d2602d5b5972986b56c111b8faa7ecf8b9cf199561f90a",
+      "uploadedSourcesContentSha256": [
+        "aa95be4e96637ad7207512492fcaeae17df539cb298f85911da6983f92a326f2"
+      ]
+    }
+  ]
+}

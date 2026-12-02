@@ -1,0 +1,34 @@
+{
+  "observedAt": "2026-12-02T11:17:01.418429+00:00",
+  "method": "GET only; known IDs, not an enumeration",
+  "records": [
+    {
+      "observedAt": "2026-12-02T11:16:13.851Z",
+      "source": "Stripe connector GET /v1/payment_intents/{id}",
+      "stripeContext": "acct_1QNKKrGbPfXt7ec5",
+      "connectorLivemode": false,
+      "id": "pi_3UiBUeGbPfXt7ec50bVcfIx1",
+      "status": "succeeded",
+      "amount": 100,
+      "amountReceived": 100,
+      "currency": "gbp",
+      "livemode": false,
+      "operationId": "lab-20261202-receipt-d1f5830a",
+      "created": 1796210076
+    },
+    {
+      "observedAt": "2026-12-02T11:16:13.851Z",
+      "source": "Stripe connector GET /v1/payment_intents/{id}",
+      "stripeContext": "acct_1QNKKrGbPfXt7ec5",
+      "connectorLivemode": false,
+      "id": "pi_3UiBUsGbPfXt7ec50Tzsm0KV",
+      "status": "succeeded",
+      "amount": 100,
+      "amountReceived": 100,
+      "currency": "gbp",
+      "livemode": false,
+      "operationId": "lab-20261202-response-loss-81e9ce86",
+      "created": 1796210090
+    }
+  ]
+}

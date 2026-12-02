@@ -1,0 +1,692 @@
+{
+  "finishedAt": "2026-12-02T11:19:05.720196+00:00",
+  "planSha256": "c3d2e577f490e461fdf82ea48dc7425a3c383b302916dc7fa7a3b7f5ce9c744d",
+  "schema": 1,
+  "startedAt": "2026-12-02T11:18:50.283001+00:00",
+  "verified": true,
+  "workers": [
+    {
+      "before": {
+        "at": "2026-12-02T11:18:50.283362+00:00",
+        "body": {
+          "errors": [],
+          "messages": [],
+          "result": {
+            "annotations": {
+              "workers/message": "Pi recovery completion 9a188894aa5d862a049ad8577b4fa7f342d37083",
+              "workers/tag": "9a188894aa5d",
+              "workers/triggered_by": "upload"
+            },
+            "bindings": [
+              {
+                "name": "CF_VERSION_METADATA",
+                "type": "version_metadata"
+              },
+              {
+                "name": "LAB_CONTROL_TOKEN",
+                "type": "secret_text"
+              },
+              {
+                "name": "LAB_EFFECT_EXPIRES_AT",
+                "text": "2026-12-02T13:56:50+00:00",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_HOSTED",
+                "text": "true",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_OPERATION_ID",
+                "text": "lab-20261202-receipt-d1f5830a",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_RECONCILE_FROM",
+                "text": "1796208950",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_RECOVERY_COMPLETION",
+                "text": "true",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_SCENARIO",
+                "text": "receipt",
+                "type": "plain_text"
+              },
+              {
+                "class_name": "PaymentAgent",
+                "name": "PAYMENT_AGENT",
+                "namespace_id": "27944a687c8d48a0abec82161de54dde",
+                "type": "durable_object_namespace"
+              },
+              {
+                "name": "STRIPE_API_VERSION",
+                "text": "2026-11-18.endive",
+                "type": "plain_text"
+              },
+              {
+                "environment": "production",
+                "name": "STRIPE_GATEWAY",
+                "service": "pi-recovery-261202-r-d1f5830a-gateway",
+                "type": "service"
+              },
+              {
+                "name": "STRIPE_TEST_GATEWAY_URL",
+                "text": "https://gateway.internal",
+                "type": "plain_text"
+              }
+            ],
+            "compatibility_date": "2026-10-22",
+            "compatibility_flags": [
+              "nodejs_compat"
+            ],
+            "logpush": false,
+            "placement": {},
+            "tags": [],
+            "tail_consumers": [],
+            "usage_model": "standard"
+          },
+          "success": true
+        },
+        "bodySha256": "0167f105db2f985e61b72b99de70e6e9fd0f36b73a3184270cc3c7cdcaf62c82",
+        "finishedAt": "2026-12-02T11:18:51.762756+00:00",
+        "headers": {
+          "cf-ray": "a639eed87eaf6ca7-MAN",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Wed, 02 Dec 2026 11:18:49 GMT"
+        },
+        "httpStatus": 200,
+        "method": "GET",
+        "resource": "pi-recovery-261202-r-d1f5830a-agent/settings"
+      },
+      "delete": {
+        "at": "2026-12-02T11:18:51.763318+00:00",
+        "body": {
+          "errors": [],
+          "messages": [],
+          "result": {
+            "id": "eb913f7d66a246bcb42a6de51c16a9ff"
+          },
+          "success": true
+        },
+        "bodySha256": "855fc2ff417e4642550ab5d69b9a44e36170d3d2a57c56c0b8602c89d77aee55",
+        "finishedAt": "2026-12-02T11:18:53.297084+00:00",
+        "headers": {
+          "cf-ray": "a639eee0b8163634-MAN",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Wed, 02 Dec 2026 11:18:50 GMT"
+        },
+        "httpStatus": 200,
+        "method": "DELETE",
+        "resource": "pi-recovery-261202-r-d1f5830a-agent"
+      },
+      "name": "pi-recovery-261202-r-d1f5830a-agent",
+      "readback": {
+        "at": "2026-12-02T11:18:53.297315+00:00",
+        "body": {
+          "errors": [
+            {
+              "code": 10007,
+              "message": "This Worker does not exist on your account."
+            }
+          ],
+          "messages": [],
+          "result": null,
+          "success": false
+        },
+        "bodySha256": "4e9520fc1d9d134ddf2949583d849c278a104fd47a6e3d5ddd14d5ade3b1e6c4",
+        "finishedAt": "2026-12-02T11:18:54.427330+00:00",
+        "headers": {
+          "cf-ray": "a639eee96900b376-MAN",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Wed, 02 Dec 2026 11:18:51 GMT"
+        },
+        "httpStatus": 404,
+        "method": "GET",
+        "resource": "pi-recovery-261202-r-d1f5830a-agent"
+      },
+      "verifiedAbsent": true
+    },
+    {
+      "before": {
+        "at": "2026-12-02T11:18:54.427479+00:00",
+        "body": {
+          "errors": [],
+          "messages": [],
+          "result": {
+            "annotations": {
+              "workers/message": "Pi recovery completion 9a188894aa5d862a049ad8577b4fa7f342d37083",
+              "workers/tag": "9a188894aa5d",
+              "workers/triggered_by": "upload"
+            },
+            "bindings": [
+              {
+                "name": "CF_VERSION_METADATA",
+                "type": "version_metadata"
+              },
+              {
+                "name": "LAB_CONTROL_TOKEN",
+                "type": "secret_text"
+              },
+              {
+                "name": "LAB_EFFECT_EXPIRES_AT",
+                "text": "2026-12-02T13:56:50+00:00",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_HOSTED",
+                "text": "true",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_OPERATION_ID",
+                "text": "lab-20261202-response-loss-81e9ce86",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_RECONCILE_FROM",
+                "text": "1796208950",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_RECOVERY_COMPLETION",
+                "text": "true",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_SCENARIO",
+                "text": "response-loss",
+                "type": "plain_text"
+              },
+              {
+                "class_name": "PaymentAgent",
+                "name": "PAYMENT_AGENT",
+                "namespace_id": "569df627fe3b44d4900e701717fb30a6",
+                "type": "durable_object_namespace"
+              },
+              {
+                "name": "STRIPE_API_VERSION",
+                "text": "2026-11-18.endive",
+                "type": "plain_text"
+              },
+              {
+                "environment": "production",
+                "name": "STRIPE_GATEWAY",
+                "service": "pi-recovery-261202-l-81e9ce86-gateway",
+                "type": "service"
+              },
+              {
+                "name": "STRIPE_TEST_GATEWAY_URL",
+                "text": "https://gateway.internal",
+                "type": "plain_text"
+              }
+            ],
+            "compatibility_date": "2026-10-22",
+            "compatibility_flags": [
+              "nodejs_compat"
+            ],
+            "logpush": false,
+            "placement": {},
+            "tags": [],
+            "tail_consumers": [],
+            "usage_model": "standard"
+          },
+          "success": true
+        },
+        "bodySha256": "e35d7d11e146c332c1f7a70ae864ebd74aba2b5065071ee06351539b08e50528",
+        "finishedAt": "2026-12-02T11:18:55.640826+00:00",
+        "headers": {
+          "cf-ray": "a639eeefcdf7b0fb-MAN",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Wed, 02 Dec 2026 11:18:53 GMT"
+        },
+        "httpStatus": 200,
+        "method": "GET",
+        "resource": "pi-recovery-261202-l-81e9ce86-agent/settings"
+      },
+      "delete": {
+        "at": "2026-12-02T11:18:55.641043+00:00",
+        "body": {
+          "errors": [],
+          "messages": [],
+          "result": {
+            "id": "14232da7d7d845cfa6a40c7fea4a862d"
+          },
+          "success": true
+        },
+        "bodySha256": "f37f2aa35dcdc8c7bed7b6717be1e723ead40b79daf503d3ad9bd7567ad3d766",
+        "finishedAt": "2026-12-02T11:18:56.944822+00:00",
+        "headers": {
+          "cf-ray": "a639eef6ac2dad54-MAN",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Wed, 02 Dec 2026 11:18:54 GMT"
+        },
+        "httpStatus": 200,
+        "method": "DELETE",
+        "resource": "pi-recovery-261202-l-81e9ce86-agent"
+      },
+      "name": "pi-recovery-261202-l-81e9ce86-agent",
+      "readback": {
+        "at": "2026-12-02T11:18:56.944944+00:00",
+        "body": {
+          "errors": [
+            {
+              "code": 10007,
+              "message": "This Worker does not exist on your account."
+            }
+          ],
+          "messages": [],
+          "result": null,
+          "success": false
+        },
+        "bodySha256": "4e9520fc1d9d134ddf2949583d849c278a104fd47a6e3d5ddd14d5ade3b1e6c4",
+        "finishedAt": "2026-12-02T11:18:58.042409+00:00",
+        "headers": {
+          "cf-ray": "a639eefe0d58ccb1-MAN",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Wed, 02 Dec 2026 11:18:55 GMT"
+        },
+        "httpStatus": 404,
+        "method": "GET",
+        "resource": "pi-recovery-261202-l-81e9ce86-agent"
+      },
+      "verifiedAbsent": true
+    },
+    {
+      "before": {
+        "at": "2026-12-02T11:18:58.042607+00:00",
+        "body": {
+          "errors": [],
+          "messages": [],
+          "result": {
+            "annotations": {
+              "workers/message": "Pi recovery completion 9a188894aa5d862a049ad8577b4fa7f342d37083",
+              "workers/tag": "9a188894aa5d",
+              "workers/triggered_by": "upload"
+            },
+            "bindings": [
+              {
+                "name": "CF_VERSION_METADATA",
+                "type": "version_metadata"
+              },
+              {
+                "name": "LAB_EFFECT_EXPIRES_AT",
+                "text": "2026-12-02T13:56:50+00:00",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_OPERATION_ID",
+                "text": "lab-20261202-receipt-d1f5830a",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_RECONCILE_FROM",
+                "text": "1796208950",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_RECOVERY_COMPLETION",
+                "text": "true",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_SCENARIO",
+                "text": "receipt",
+                "type": "plain_text"
+              },
+              {
+                "class_name": "PaymentLedger",
+                "name": "PAYMENT_LEDGER",
+                "namespace_id": "65b7302559b9484a83f3164d39a81b31",
+                "type": "durable_object_namespace"
+              },
+              {
+                "name": "STRIPE_API_VERSION",
+                "text": "2026-11-18.endive",
+                "type": "plain_text"
+              },
+              {
+                "name": "STRIPE_TEST_SECRET_KEY",
+                "type": "secret_text"
+              }
+            ],
+            "compatibility_date": "2026-10-22",
+            "compatibility_flags": [
+              "nodejs_compat"
+            ],
+            "logpush": false,
+            "placement": {},
+            "tags": [],
+            "tail_consumers": [],
+            "usage_model": "standard"
+          },
+          "success": true
+        },
+        "bodySha256": "b8238e0acccb37d7abd8e3454bd6a7055fdce89eb123bec6a28ad68ecb9621c9",
+        "finishedAt": "2026-12-02T11:18:59.144310+00:00",
+        "headers": {
+          "cf-ray": "a639ef045e75b31a-MAN",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Wed, 02 Dec 2026 11:18:56 GMT"
+        },
+        "httpStatus": 200,
+        "method": "GET",
+        "resource": "pi-recovery-261202-r-d1f5830a-gateway/settings"
+      },
+      "delete": {
+        "at": "2026-12-02T11:18:59.144544+00:00",
+        "body": {
+          "errors": [],
+          "messages": [],
+          "result": {
+            "id": "a17060237bec43e4b45bcd2542e92e19"
+          },
+          "success": true
+        },
+        "bodySha256": "e3f0f6b368eedfe8446fcde88efcf1b33f0b9d72f70c5a254ef9f2fc7685bf55",
+        "finishedAt": "2026-12-02T11:18:57.383092+00:00",
+        "headers": {
+          "cf-ray": "a639ef0a8dd46ab2-MAN",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Wed, 02 Dec 2026 11:18:57 GMT"
+        },
+        "httpStatus": 200,
+        "method": "DELETE",
+        "resource": "pi-recovery-261202-r-d1f5830a-gateway"
+      },
+      "name": "pi-recovery-261202-r-d1f5830a-gateway",
+      "readback": {
+        "at": "2026-12-02T11:18:57.383299+00:00",
+        "body": {
+          "errors": [
+            {
+              "code": 10007,
+              "message": "This Worker does not exist on your account."
+            }
+          ],
+          "messages": [],
+          "result": null,
+          "success": false
+        },
+        "bodySha256": "4e9520fc1d9d134ddf2949583d849c278a104fd47a6e3d5ddd14d5ade3b1e6c4",
+        "finishedAt": "2026-12-02T11:18:58.526455+00:00",
+        "headers": {
+          "cf-ray": "a639ef116bdea935-MAN",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Wed, 02 Dec 2026 11:18:58 GMT"
+        },
+        "httpStatus": 404,
+        "method": "GET",
+        "resource": "pi-recovery-261202-r-d1f5830a-gateway"
+      },
+      "verifiedAbsent": true
+    },
+    {
+      "before": {
+        "at": "2026-12-02T11:18:58.526600+00:00",
+        "body": {
+          "errors": [],
+          "messages": [],
+          "result": {
+            "annotations": {
+              "workers/message": "Pi recovery completion 9a188894aa5d862a049ad8577b4fa7f342d37083",
+              "workers/tag": "9a188894aa5d",
+              "workers/triggered_by": "upload"
+            },
+            "bindings": [
+              {
+                "name": "CF_VERSION_METADATA",
+                "type": "version_metadata"
+              },
+              {
+                "name": "LAB_EFFECT_EXPIRES_AT",
+                "text": "2026-12-02T13:56:50+00:00",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_OPERATION_ID",
+                "text": "lab-20261202-response-loss-81e9ce86",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_RECONCILE_FROM",
+                "text": "1796208950",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_RECOVERY_COMPLETION",
+                "text": "true",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_SCENARIO",
+                "text": "response-loss",
+                "type": "plain_text"
+              },
+              {
+                "class_name": "PaymentLedger",
+                "name": "PAYMENT_LEDGER",
+                "namespace_id": "6bc000359268479293a0fd6c7323c306",
+                "type": "durable_object_namespace"
+              },
+              {
+                "name": "STRIPE_API_VERSION",
+                "text": "2026-11-18.endive",
+                "type": "plain_text"
+              },
+              {
+                "environment": "production",
+                "name": "STRIPE_FAULT_RELAY",
+                "service": "pi-recovery-261202-l-81e9ce86-relay",
+                "type": "service"
+              },
+              {
+                "name": "STRIPE_TEST_SECRET_KEY",
+                "type": "secret_text"
+              }
+            ],
+            "compatibility_date": "2026-10-22",
+            "compatibility_flags": [
+              "nodejs_compat"
+            ],
+            "logpush": false,
+            "placement": {},
+            "tags": [],
+            "tail_consumers": [],
+            "usage_model": "standard"
+          },
+          "success": true
+        },
+        "bodySha256": "ee95d901b1b23388758e3c99b75bb212b7883aa5438e7b37c907862abd1f84e6",
+        "finishedAt": "2026-12-02T11:18:59.707110+00:00",
+        "headers": {
+          "cf-ray": "a639ef17ba6fa14b-MAN",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Wed, 02 Dec 2026 11:18:59 GMT"
+        },
+        "httpStatus": 200,
+        "method": "GET",
+        "resource": "pi-recovery-261202-l-81e9ce86-gateway/settings"
+      },
+      "delete": {
+        "at": "2026-12-02T11:18:59.707293+00:00",
+        "body": {
+          "errors": [],
+          "messages": [],
+          "result": {
+            "id": "2ae123980c44464da9e0ba055f9fc44d"
+          },
+          "success": true
+        },
+        "bodySha256": "1f0abca5d6942661f3b0b8d196ada5bef6901c4a0c644a72dedd30039617c22e",
+        "finishedAt": "2026-12-02T11:19:01.026861+00:00",
+        "headers": {
+          "cf-ray": "a639ef1e7f11db38-MAN",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Wed, 02 Dec 2026 11:19:00 GMT"
+        },
+        "httpStatus": 200,
+        "method": "DELETE",
+        "resource": "pi-recovery-261202-l-81e9ce86-gateway"
+      },
+      "name": "pi-recovery-261202-l-81e9ce86-gateway",
+      "readback": {
+        "at": "2026-12-02T11:19:01.027083+00:00",
+        "body": {
+          "errors": [
+            {
+              "code": 10007,
+              "message": "This Worker does not exist on your account."
+            }
+          ],
+          "messages": [],
+          "result": null,
+          "success": false
+        },
+        "bodySha256": "4e9520fc1d9d134ddf2949583d849c278a104fd47a6e3d5ddd14d5ade3b1e6c4",
+        "finishedAt": "2026-12-02T11:19:02.188164+00:00",
+        "headers": {
+          "cf-ray": "a639ef261b45b0fe-MAN",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Wed, 02 Dec 2026 11:19:01 GMT"
+        },
+        "httpStatus": 404,
+        "method": "GET",
+        "resource": "pi-recovery-261202-l-81e9ce86-gateway"
+      },
+      "verifiedAbsent": true
+    },
+    {
+      "before": {
+        "at": "2026-12-02T11:19:02.188310+00:00",
+        "body": {
+          "errors": [],
+          "messages": [],
+          "result": {
+            "annotations": {
+              "workers/message": "Pi recovery completion 9a188894aa5d862a049ad8577b4fa7f342d37083",
+              "workers/tag": "9a188894aa5d",
+              "workers/triggered_by": "upload"
+            },
+            "bindings": [
+              {
+                "name": "CF_VERSION_METADATA",
+                "type": "version_metadata"
+              },
+              {
+                "name": "LAB_EFFECT_EXPIRES_AT",
+                "text": "2026-12-02T13:56:50+00:00",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_OPERATION_ID",
+                "text": "lab-20261202-response-loss-81e9ce86",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_RECONCILE_FROM",
+                "text": "1796208950",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_RECOVERY_COMPLETION",
+                "text": "true",
+                "type": "plain_text"
+              },
+              {
+                "name": "LAB_SCENARIO",
+                "text": "response-loss",
+                "type": "plain_text"
+              },
+              {
+                "class_name": "ResponseLossWitness",
+                "name": "RESPONSE_LOSS_WITNESS",
+                "namespace_id": "ef3c2fff881d422786181eebfb8febb2",
+                "type": "durable_object_namespace"
+              },
+              {
+                "name": "STRIPE_API_VERSION",
+                "text": "2026-11-18.endive",
+                "type": "plain_text"
+              },
+              {
+                "name": "STRIPE_TEST_SECRET_KEY",
+                "type": "secret_text"
+              }
+            ],
+            "compatibility_date": "2026-10-22",
+            "compatibility_flags": [
+              "nodejs_compat"
+            ],
+            "logpush": false,
+            "placement": {},
+            "tags": [],
+            "tail_consumers": [],
+            "usage_model": "standard"
+          },
+          "success": true
+        },
+        "bodySha256": "9bdd913d6a1531f3a89c38a194df037a3ff10476dd511458ba6ba444547054fc",
+        "finishedAt": "2026-12-02T11:19:03.266242+00:00",
+        "headers": {
+          "cf-ray": "a639ef2c8efacc95-MAN",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Wed, 02 Dec 2026 11:19:02 GMT"
+        },
+        "httpStatus": 200,
+        "method": "GET",
+        "resource": "pi-recovery-261202-l-81e9ce86-relay/settings"
+      },
+      "delete": {
+        "at": "2026-12-02T11:19:03.266425+00:00",
+        "body": {
+          "errors": [],
+          "messages": [],
+          "result": {
+            "id": "e40b6e9e35554e38b18633dfe9378c0c"
+          },
+          "success": true
+        },
+        "bodySha256": "28de4590d9ddbd385fd9bc342fe0163e944d3f12ab8de5dcf08dd6d117fa7835",
+        "finishedAt": "2026-12-02T11:19:04.552265+00:00",
+        "headers": {
+          "cf-ray": "a639ef32ecc12fcd-MAN",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Wed, 02 Dec 2026 11:19:03 GMT"
+        },
+        "httpStatus": 200,
+        "method": "DELETE",
+        "resource": "pi-recovery-261202-l-81e9ce86-relay"
+      },
+      "name": "pi-recovery-261202-l-81e9ce86-relay",
+      "readback": {
+        "at": "2026-12-02T11:19:04.552783+00:00",
+        "body": {
+          "errors": [
+            {
+              "code": 10007,
+              "message": "This Worker does not exist on your account."
+            }
+          ],
+          "messages": [],
+          "result": null,
+          "success": false
+        },
+        "bodySha256": "4e9520fc1d9d134ddf2949583d849c278a104fd47a6e3d5ddd14d5ade3b1e6c4",
+        "finishedAt": "2026-12-02T11:19:05.720101+00:00",
+        "headers": {
+          "cf-ray": "a639ef3a3dd2b33a-MAN",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Wed, 02 Dec 2026 11:19:04 GMT"
+        },
+        "httpStatus": 404,
+        "method": "GET",
+        "resource": "pi-recovery-261202-l-81e9ce86-relay"
+      },
+      "verifiedAbsent": true
+    }
+  ]
+}

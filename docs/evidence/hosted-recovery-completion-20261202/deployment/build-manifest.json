@@ -1,0 +1,175 @@
+{
+  "builtAt": "2026-12-02T11:08:29.313495+00:00",
+  "lockSha256": "a7649367a4eca3413e76360ce937fe1faa13bed2d9a861e12060ccad60a92482",
+  "planSha256": "c3d2e577f490e461fdf82ea48dc7425a3c383b302916dc7fa7a3b7f5ce9c744d",
+  "schema": 1,
+  "sourceCommit": "9a188894aa5d862a049ad8577b4fa7f342d37083",
+  "workers": [
+    {
+      "configPath": "experiments/hosted-recovery-completion-20261202/receipt-gateway.jsonc",
+      "configSha256": "7961866afd11c260e8b27e14de1c1f781ba8fb5d14dc567c52e2571b16bcb826",
+      "entryModule": "hosted-gateway.js",
+      "entryPath": ".evidence/completion-builds/receipt-gateway/hosted-gateway.js",
+      "entrySha256": "6792fcd1a262ee9104548e65b934a725ff3f5147f8eedee81edfda4e9f725340",
+      "files": [
+        {
+          "archivePath": "docs/evidence/hosted-recovery-completion-20261202/deployment/artifacts/receipt-gateway/README.md",
+          "bytes": 138,
+          "module": "README.md",
+          "path": ".evidence/completion-builds/receipt-gateway/README.md",
+          "sha256": "a4ec658ccdb8647198ef4f9d02b61fbbacfd87ec3659627610e9131335133188"
+        },
+        {
+          "archivePath": "docs/evidence/hosted-recovery-completion-20261202/deployment/artifacts/receipt-gateway/hosted-gateway.js",
+          "bytes": 14808,
+          "module": "hosted-gateway.js",
+          "path": ".evidence/completion-builds/receipt-gateway/hosted-gateway.js",
+          "sha256": "6792fcd1a262ee9104548e65b934a725ff3f5147f8eedee81edfda4e9f725340"
+        },
+        {
+          "archivePath": "docs/evidence/hosted-recovery-completion-20261202/deployment/artifacts/receipt-gateway/hosted-gateway.js.map",
+          "bytes": 26016,
+          "module": "hosted-gateway.js.map",
+          "path": ".evidence/completion-builds/receipt-gateway/hosted-gateway.js.map",
+          "sha256": "3a9495b825b57108b1bc58ddc8e864d54f141be8d66d5d468b5481e81141e0da"
+        }
+      ],
+      "kind": "gateway",
+      "name": "pi-recovery-261202-r-d1f5830a-gateway",
+      "scenario": "receipt"
+    },
+    {
+      "configPath": "experiments/hosted-recovery-completion-20261202/receipt-agent.jsonc",
+      "configSha256": "3b5fd18cd441b627dfc8081912d3051d063b4b6f9b865012ce268014abf50477",
+      "entryModule": "worker.js",
+      "entryPath": ".evidence/completion-builds/receipt-agent/worker.js",
+      "entrySha256": "abc64d6c0dbf4ab4fa95520180f71f37f2fc7071f49f74a6f975427c1ea72523",
+      "files": [
+        {
+          "archivePath": "docs/evidence/hosted-recovery-completion-20261202/deployment/artifacts/receipt-agent/README.md",
+          "bytes": 136,
+          "module": "README.md",
+          "path": ".evidence/completion-builds/receipt-agent/README.md",
+          "sha256": "da576d4ea65380dbd9a43c3eca08d17324a47642ceb6001ea8a9a62139c97676"
+        },
+        {
+          "archivePath": "docs/evidence/hosted-recovery-completion-20261202/deployment/artifacts/receipt-agent/worker.js",
+          "bytes": 1186216,
+          "module": "worker.js",
+          "path": ".evidence/completion-builds/receipt-agent/worker.js",
+          "sha256": "abc64d6c0dbf4ab4fa95520180f71f37f2fc7071f49f74a6f975427c1ea72523"
+        },
+        {
+          "archivePath": "docs/evidence/hosted-recovery-completion-20261202/deployment/artifacts/receipt-agent/worker.js.map",
+          "bytes": 2554289,
+          "module": "worker.js.map",
+          "path": ".evidence/completion-builds/receipt-agent/worker.js.map",
+          "sha256": "47578bb4b341091ffe5b178cf9357ed38b22ca5f2741562c8b9bea2f8f1b0c0a"
+        }
+      ],
+      "kind": "agent",
+      "name": "pi-recovery-261202-r-d1f5830a-agent",
+      "scenario": "receipt"
+    },
+    {
+      "configPath": "experiments/hosted-recovery-completion-20261202/response-loss-relay.jsonc",
+      "configSha256": "399a7debadb59e8d4ad55317d232cc8598348f04ab20ae6450b2ba7db3a9db2e",
+      "entryModule": "stripe-response-loss-relay.js",
+      "entryPath": ".evidence/completion-builds/response-loss-relay/stripe-response-loss-relay.js",
+      "entrySha256": "c9e1cd7fedf8010fca89349059a971b270cdd7d316541f653abcc8370d34dc50",
+      "files": [
+        {
+          "archivePath": "docs/evidence/hosted-recovery-completion-20261202/deployment/artifacts/response-loss-relay/README.md",
+          "bytes": 136,
+          "module": "README.md",
+          "path": ".evidence/completion-builds/response-loss-relay/README.md",
+          "sha256": "991c9dcf56f5b2f145cba6af2132d35c39b056ae4b5368cf063d1edb0c39d728"
+        },
+        {
+          "archivePath": "docs/evidence/hosted-recovery-completion-20261202/deployment/artifacts/response-loss-relay/stripe-response-loss-relay.js",
+          "bytes": 8959,
+          "module": "stripe-response-loss-relay.js",
+          "path": ".evidence/completion-builds/response-loss-relay/stripe-response-loss-relay.js",
+          "sha256": "c9e1cd7fedf8010fca89349059a971b270cdd7d316541f653abcc8370d34dc50"
+        },
+        {
+          "archivePath": "docs/evidence/hosted-recovery-completion-20261202/deployment/artifacts/response-loss-relay/stripe-response-loss-relay.js.map",
+          "bytes": 16287,
+          "module": "stripe-response-loss-relay.js.map",
+          "path": ".evidence/completion-builds/response-loss-relay/stripe-response-loss-relay.js.map",
+          "sha256": "b399edbd5c2a9d835eaaf6a6f4079b6a7096c4329ac8884902895e924e861d32"
+        }
+      ],
+      "kind": "relay",
+      "name": "pi-recovery-261202-l-81e9ce86-relay",
+      "scenario": "response-loss"
+    },
+    {
+      "configPath": "experiments/hosted-recovery-completion-20261202/response-loss-gateway.jsonc",
+      "configSha256": "0c88a2b99912a30751ad91dbeac00019608ff3964ef75e46405ed8237b5f24e7",
+      "entryModule": "hosted-gateway.js",
+      "entryPath": ".evidence/completion-builds/response-loss-gateway/hosted-gateway.js",
+      "entrySha256": "6792fcd1a262ee9104548e65b934a725ff3f5147f8eedee81edfda4e9f725340",
+      "files": [
+        {
+          "archivePath": "docs/evidence/hosted-recovery-completion-20261202/deployment/artifacts/response-loss-gateway/README.md",
+          "bytes": 138,
+          "module": "README.md",
+          "path": ".evidence/completion-builds/response-loss-gateway/README.md",
+          "sha256": "2524ef401e4ebdbca1a2f9532f083bc977ebddb8a14ef3709421c3a819fe9d51"
+        },
+        {
+          "archivePath": "docs/evidence/hosted-recovery-completion-20261202/deployment/artifacts/response-loss-gateway/hosted-gateway.js",
+          "bytes": 14808,
+          "module": "hosted-gateway.js",
+          "path": ".evidence/completion-builds/response-loss-gateway/hosted-gateway.js",
+          "sha256": "6792fcd1a262ee9104548e65b934a725ff3f5147f8eedee81edfda4e9f725340"
+        },
+        {
+          "archivePath": "docs/evidence/hosted-recovery-completion-20261202/deployment/artifacts/response-loss-gateway/hosted-gateway.js.map",
+          "bytes": 26022,
+          "module": "hosted-gateway.js.map",
+          "path": ".evidence/completion-builds/response-loss-gateway/hosted-gateway.js.map",
+          "sha256": "4393ed14239f4bf6d62e454a1473790e10d91cd600f450c35ab2454b36dcc9be"
+        }
+      ],
+      "kind": "gateway",
+      "name": "pi-recovery-261202-l-81e9ce86-gateway",
+      "scenario": "response-loss"
+    },
+    {
+      "configPath": "experiments/hosted-recovery-completion-20261202/response-loss-agent.jsonc",
+      "configSha256": "85b9d0e1bcb5f502587138af3980f4bd629a9604635899d43be4d1df62706019",
+      "entryModule": "worker.js",
+      "entryPath": ".evidence/completion-builds/response-loss-agent/worker.js",
+      "entrySha256": "abc64d6c0dbf4ab4fa95520180f71f37f2fc7071f49f74a6f975427c1ea72523",
+      "files": [
+        {
+          "archivePath": "docs/evidence/hosted-recovery-completion-20261202/deployment/artifacts/response-loss-agent/README.md",
+          "bytes": 136,
+          "module": "README.md",
+          "path": ".evidence/completion-builds/response-loss-agent/README.md",
+          "sha256": "8bce9937e4bac90431885019d23ea4eddec5864bbeecdad461bb3dd8c55b4394"
+        },
+        {
+          "archivePath": "docs/evidence/hosted-recovery-completion-20261202/deployment/artifacts/response-loss-agent/worker.js",
+          "bytes": 1186216,
+          "module": "worker.js",
+          "path": ".evidence/completion-builds/response-loss-agent/worker.js",
+          "sha256": "abc64d6c0dbf4ab4fa95520180f71f37f2fc7071f49f74a6f975427c1ea72523"
+        },
+        {
+          "archivePath": "docs/evidence/hosted-recovery-completion-20261202/deployment/artifacts/response-loss-agent/worker.js.map",
+          "bytes": 2554295,
+          "module": "worker.js.map",
+          "path": ".evidence/completion-builds/response-loss-agent/worker.js.map",
+          "sha256": "096f9f4fd348c63d092c1c5c574647b31e27ecf9b80607a340384e2409f359f8"
+        }
+      ],
+      "kind": "agent",
+      "name": "pi-recovery-261202-l-81e9ce86-agent",
+      "scenario": "response-loss"
+    }
+  ],
+  "wranglerVersion": "4.151.1"
+}
