@@ -1,0 +1,32 @@
+SOURCE=fbb323a25ea02390fa37cf3e73094fc4c5bb97b2 BRANCH=agent/reconciliation-fault-race-20261207 SOURCE_MODE=local-signed-bundle START=2026-12-07T22:01:38Z
+Good "git" signature for heryourbarme@live.com with ED25519 key SHA256:h+NSfpBiTBgfCZbTf+lB237kCxYfhdLBE0f8cqXXLNU
+/home/johnh/.local/state/pi-durable-exact-source-ci/20261207T220138Z-fbb323a25ea02390fa37cf3e73094fc4c5bb97b2.source.bundle is okay
+The bundle contains this ref:
+fbb323a25ea02390fa37cf3e73094fc4c5bb97b2 refs/heads/agent/reconciliation-fault-race-20261207
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+CI_LOCAL_SOURCE_VERIFIED SHA=fbb323a25ea02390fa37cf3e73094fc4c5bb97b2 TREE=f049042c731b963f578d88ad29c6288c30901f06 BUNDLE_SHA256=e90e320b2c7844c9bad8491b7e9c14b89220a1a5f172a839af2d1113cd8dc01d SIGNER=SHA256:h+NSfpBiTBgfCZbTf+lB237kCxYfhdLBE0f8cqXXLNU
+/home/runner/source.bundle: OK
+/home/runner/source.bundle is okay
+The bundle contains this ref:
+fbb323a25ea02390fa37cf3e73094fc4c5bb97b2 refs/heads/agent/reconciliation-fault-race-20261207
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+CI_VERIFIED_SHA=fbb323a25ea02390fa37cf3e73094fc4c5bb97b2
+CI_VERIFIED_TREE=f049042c731b963f578d88ad29c6288c30901f06
+CI_PHASE install
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+npm error code ETIMEDOUT
+npm error syscall read
+npm error errno -110
+npm error network read ETIMEDOUT
+npm error network This is a problem related to network connectivity.
+npm error network In most cases you are behind a proxy or have bad network settings.
+npm error network
+npm error network If you are behind a proxy, please make sure that the 'proxy' config is set properly.  See: 'npm help config'
+npm notice
+npm notice New major version of npm available! 11.16.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-07T22_01_41_514Z-debug-0.log

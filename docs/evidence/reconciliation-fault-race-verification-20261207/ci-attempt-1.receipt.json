@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-07T22:01:58.466288+00:00",
+  "repository": "AyobamiH/pi-durable-stripe-crash-lab",
+  "sha": "fbb323a25ea02390fa37cf3e73094fc4c5bb97b2",
+  "branch": "agent/reconciliation-fault-race-20261207",
+  "mode": "owner-local-isolated-Docker-NOT-GitHub-Actions",
+  "sourceMode": "local-signed-bundle",
+  "sourceTree": "f049042c731b963f578d88ad29c6288c30901f06",
+  "expectedSourceTree": "f049042c731b963f578d88ad29c6288c30901f06",
+  "sourceBundleSha256": "e90e320b2c7844c9bad8491b7e9c14b89220a1a5f172a839af2d1113cd8dc01d",
+  "sourceBundlePath": "/home/johnh/.local/state/pi-durable-exact-source-ci/20261207T220138Z-fbb323a25ea02390fa37cf3e73094fc4c5bb97b2.source.bundle",
+  "commitSignature": {
+    "signer": "heryourbarme@live.com",
+    "fingerprint": "SHA256:h+NSfpBiTBgfCZbTf+lB237kCxYfhdLBE0f8cqXXLNU",
+    "allowedSignersSha256": "f5d5c3c85b6e01be74726483c3ee2638dad3bc64eb482d8aad8b37408b537deb"
+  },
+  "reconciliationFaultRaceArchive": "not-completed",
+  "noProviderWrites": true,
+  "exitCode": 146,
+  "passed": false,
+  "logSha256": "d5a714b4b23bca98ce615f03bccf902ee66701c52aaf0aa97fd14cc6bd8156b7"
+}
