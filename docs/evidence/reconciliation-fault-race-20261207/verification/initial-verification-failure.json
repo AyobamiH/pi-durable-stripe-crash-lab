@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-12-07T22:00:00.145752+00:00",
+  "command": "node scripts/verify-reconciliation-fault-race.mjs --seal --self-test",
+  "executedSourceCommit": "71f3ecc18e3c0b70335d6be31024c655b4e0f815",
+  "exitCode": 1,
+  "manifestCreated": false,
+  "failure": "Stored transcript summary differs from raw records",
+  "cause": "Recursive result-object redaction changed nullable Stripe fields persistent_token and shared_payment_granted_token to [REDACTED]; parsing the retained JSON tool-result string preserves those null values. The values carry no payment outcome information.",
+  "capture": "This record preserves the observed failure and exact differing field names from the returned stderr. The completed remote process session was no longer available for full stdout retrieval.",
+  "evidencePreserved": true,
+  "paymentsRepeated": false,
+  "requiredCorrection": "Compare derived summaries using the same redaction semantics, retain raw records unchanged, and record verifier revision separately from the deployed runtime revision."
+}

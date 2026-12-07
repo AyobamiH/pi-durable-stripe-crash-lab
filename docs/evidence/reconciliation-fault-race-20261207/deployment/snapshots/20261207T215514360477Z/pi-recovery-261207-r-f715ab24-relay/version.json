@@ -1,0 +1,110 @@
+{
+  "at": "2026-12-07T21:55:32.539561+00:00",
+  "body": {
+    "errors": [],
+    "messages": [],
+    "result": {
+      "annotations": {
+        "workers/message": "Pi recovery completion 71f3ecc18e3c0b70335d6be31024c655b4e0f815",
+        "workers/tag": "71f3ecc18e3c",
+        "workers/triggered_by": "upload"
+      },
+      "id": "dd87f605-0037-4673-b711-f54d321df08f",
+      "metadata": {
+        "author_email": "woeinvests@gmail.com",
+        "author_id": "fa390983093cc2327f6d375158e5d8cd",
+        "created_on": "2026-12-07T21:54:49.240203Z",
+        "has_preview": false,
+        "source": "wrangler"
+      },
+      "number": 1,
+      "resources": {
+        "bindings": [
+          {
+            "name": "CF_VERSION_METADATA",
+            "type": "version_metadata"
+          },
+          {
+            "name": "LAB_EFFECT_EXPIRES_AT",
+            "text": "2026-12-08T00:49:56.165868+00:00",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_OPERATION_ID",
+            "text": "lab-20261207-r-f715ab24",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_RECONCILE_FROM",
+            "text": "1796640594",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_RECONCILIATION_READ_FAULT",
+            "text": "hold",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_RECOVERY_COMPLETION",
+            "text": "true",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_SCENARIO",
+            "text": "response-loss",
+            "type": "plain_text"
+          },
+          {
+            "class_name": "ResponseLossWitness",
+            "name": "RESPONSE_LOSS_WITNESS",
+            "namespace_id": "ae3ba10663034098a7e843d3883b1cb2",
+            "type": "durable_object_namespace"
+          },
+          {
+            "name": "STRIPE_API_VERSION",
+            "text": "2026-11-18.endive",
+            "type": "plain_text"
+          },
+          {
+            "name": "STRIPE_TEST_SECRET_KEY",
+            "type": "secret_text"
+          }
+        ],
+        "script": {
+          "etag": "31be71609fb8e17e846876de66b20c03e539a8b605a0b842c42386c02af89c8f",
+          "handlers": [
+            "fetch"
+          ],
+          "last_deployed_from": "wrangler",
+          "named_handlers": [
+            {
+              "handlers": [
+                "class"
+              ],
+              "name": "ResponseLossWitness"
+            }
+          ]
+        },
+        "script_runtime": {
+          "compatibility_date": "2026-10-22",
+          "compatibility_flags": [
+            "nodejs_compat"
+          ],
+          "migration_tag": "v1",
+          "usage_model": "standard"
+        }
+      }
+    },
+    "success": true
+  },
+  "bodySha256": "cd12f188ffb09d784b9bdc3465fc5e4b5d36face283891fd9048da408d5a6e77",
+  "finishedAt": "2026-12-07T21:55:33.425841+00:00",
+  "headers": {
+    "cf-ray": "a666c66cd9160641-LHR",
+    "content-type": "application/json; charset=UTF-8",
+    "date": "Mon, 07 Dec 2026 21:55:32 GMT"
+  },
+  "httpStatus": 200,
+  "method": "GET",
+  "resource": "pi-recovery-261207-r-f715ab24-relay/versions/dd87f605-0037-4673-b711-f54d321df08f"
+}

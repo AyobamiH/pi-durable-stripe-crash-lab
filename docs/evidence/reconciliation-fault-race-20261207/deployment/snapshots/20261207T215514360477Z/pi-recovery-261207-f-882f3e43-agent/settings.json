@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-07T21:55:24.326520+00:00",
+  "body": {
+    "errors": [],
+    "messages": [],
+    "result": {
+      "annotations": {
+        "workers/message": "Pi recovery completion 71f3ecc18e3c0b70335d6be31024c655b4e0f815",
+        "workers/tag": "71f3ecc18e3c",
+        "workers/triggered_by": "upload"
+      },
+      "bindings": [
+        {
+          "name": "CF_VERSION_METADATA",
+          "type": "version_metadata"
+        },
+        {
+          "name": "LAB_CONTROL_TOKEN",
+          "type": "secret_text"
+        },
+        {
+          "name": "LAB_EFFECT_EXPIRES_AT",
+          "text": "2026-12-08T00:49:56.165868+00:00",
+          "type": "plain_text"
+        },
+        {
+          "name": "LAB_HOSTED",
+          "text": "true",
+          "type": "plain_text"
+        },
+        {
+          "name": "LAB_OPERATION_ID",
+          "text": "lab-20261207-f-882f3e43",
+          "type": "plain_text"
+        },
+        {
+          "name": "LAB_RECONCILE_FROM",
+          "text": "1796640594",
+          "type": "plain_text"
+        },
+        {
+          "name": "LAB_RECONCILIATION_READ_FAULT",
+          "text": "fail",
+          "type": "plain_text"
+        },
+        {
+          "name": "LAB_RECOVERY_COMPLETION",
+          "text": "true",
+          "type": "plain_text"
+        },
+        {
+          "name": "LAB_SCENARIO",
+          "text": "response-loss",
+          "type": "plain_text"
+        },
+        {
+          "class_name": "PaymentAgent",
+          "name": "PAYMENT_AGENT",
+          "namespace_id": "ed2dd7fd82eb484eb536550b24c9f260",
+          "type": "durable_object_namespace"
+        },
+        {
+          "name": "STRIPE_API_VERSION",
+          "text": "2026-11-18.endive",
+          "type": "plain_text"
+        },
+        {
+          "environment": "production",
+          "name": "STRIPE_GATEWAY",
+          "service": "pi-recovery-261207-f-882f3e43-gateway",
+          "type": "service"
+        },
+        {
+          "name": "STRIPE_TEST_GATEWAY_URL",
+          "text": "https://gateway.internal",
+          "type": "plain_text"
+        }
+      ],
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "logpush": false,
+      "placement": {},
+      "tags": [],
+      "tail_consumers": [],
+      "usage_model": "standard"
+    },
+    "success": true
+  },
+  "bodySha256": "0627903741241eadc64e2d9372cc864d7a51087aca1b8485bf8ecd0429ef6f36",
+  "finishedAt": "2026-12-07T21:55:25.289110+00:00",
+  "headers": {
+    "cf-ray": "a666c63b8cfffbf4-LHR",
+    "content-type": "application/json; charset=UTF-8",
+    "date": "Mon, 07 Dec 2026 21:55:24 GMT"
+  },
+  "httpStatus": 200,
+  "method": "GET",
+  "resource": "pi-recovery-261207-f-882f3e43-agent/settings"
+}

@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-07T21:55:27.165288+00:00",
+  "bodySha256": "832fb8f147210c453f787ecf3529335c7d212ac64d589b052712f36ab40e4844",
+  "finishedAt": "2026-12-07T21:55:29.339070+00:00",
+  "headers": {
+    "cf-entrypoint": "worker.js",
+    "cf-ray": "a666c64c784f1520-LHR",
+    "content-type": "multipart/form-data; boundary=fffd8f5d697797d4e27f8ca1fadf8fc4cc4c8ede5842da13be3906bf0166",
+    "date": "Mon, 07 Dec 2026 21:55:27 GMT",
+    "etag": "\"3d1e3ac3d5a98d39c9d14806875226d8f47bda076ac815b776f4973f9b9109c7\""
+  },
+  "httpStatus": 200,
+  "method": "GET",
+  "resource": "pi-recovery-261207-f-882f3e43-agent/content/v2"
+}
