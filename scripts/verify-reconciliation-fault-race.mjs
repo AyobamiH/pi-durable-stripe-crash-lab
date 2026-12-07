@@ -38,6 +38,27 @@ function inventory(folder = directory) {
       [path.relative(root, filename).split(path.sep).join("/")];
   }).sort();
 }
+// Match the runner's object/string redaction before comparing its derived
+// summary with evidence parsed from raw tool-result JSON. This changes no raw
+// record and does not normalise payment outcome, count, entry or tool identity.
+export function normaliseTranscriptSummary(value) {
+  if (Array.isArray(value)) return value.map(normaliseTranscriptSummary);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [
+      key, /authorization|secret|token|api_key/i.test(key) ? "[REDACTED]" : normaliseTranscriptSummary(item)
+    ]));
+  }
+  if (typeof value === "string") {
+    return value.replace(/\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]+\b/g, "[REDACTED]")
+      .replace(/\bpi_[A-Za-z0-9]+_secret_[A-Za-z0-9]+\b/g, "[REDACTED]");
+  }
+  return value;
+}
+export function assertTranscriptSummary(stored, derived) {
+  equal(normaliseTranscriptSummary(stored), normaliseTranscriptSummary(derived),
+    "Stored transcript summary differs from raw records");
+}
+const verifierPath = "scripts/verify-reconciliation-fault-race.mjs";
 function one(items, label) { equal(items.length, 1, "Expected one " + label); return items[0]; }
 function assertHeld(state, operationId) {
   equal([state.operationId, state.fault, state.readRequests, state.forwardRequests],
@@ -154,7 +175,7 @@ export function verifyScenario(result, operation, plan) {
       [[op + "-reconcile", true]]);
   assertRecoveredNarration(rec.terminal, op + "-reconcile", id, outcome, op);
   const transcript = assertUniqueReconciliationTranscript(rec.transcript, op, rec.terminal);
-  equal(rec.transcriptEvidence, transcript, "Stored transcript summary differs from raw records");
+  assertTranscriptSummary(rec.transcriptEvidence, transcript);
   equal(transcript.toolResultIsError, false, "Expected safe-tool JSON, including unknown on injected failure");
   assertGatewayState(rec.gateway, op, id, outcome);
   assertGatewayState(transcript.toolEvidence, op, id, outcome);
@@ -359,10 +380,30 @@ export async function verifyArchive() {
   equal(new Set(build.sourceFiles.map(item => item.path)).size, build.sourceFiles.length);
   for (const required of requiredSources) assert.ok(build.sourceFiles.some(item => item.path === required),
     "Frozen source-file provenance missing: " + required);
+  const verificationSourceCommit = git("rev-parse", "HEAD").toString().trim();
+  const verificationSourceTree = git("rev-parse", "HEAD^{tree}").toString().trim();
+  const verificationScriptSha256 = hash(bytesAt(verifierPath, false));
+  const originalBuildVerifierSha256 = one(build.sourceFiles.filter(source => source.path === verifierPath),
+    "original build verifier source").sha256;
+  const verifierProvenance = {
+    verificationSourceCommit, verificationSourceTree, verificationScriptSha256,
+    verificationScriptMatchesHead: hash(git("show", verificationSourceCommit + ":" + verifierPath)) === verificationScriptSha256,
+    originalBuildVerifierSha256,
+    verifierChangedSinceRuntimeBuild: verificationScriptSha256 !== originalBuildVerifierSha256,
+    currentSourceComparisonException: {
+      path: verifierPath,
+      reason: "Offline verifier correction; all manifest hashes remain checked against the original runtime commit, and every other current source file must match it."
+    }
+  };
   for (const source of build.sourceFiles) {
-    equal(hash(bytesAt(source.path, false)), source.sha256, "Current source differs from tested source: " + source.path);
+    // No exception for the named runtime revision: every original source hash,
+    // including this verifier's original bytes, must match the committed build.
     equal(hash(git("show", build.sourceCommit + ":" + source.path)), source.sha256,
       "Manifest source bytes differ from named Git commit: " + source.path);
+    // Only this offline verifier may evolve after runtime execution. Runtime,
+    // runner, plan, configuration, dependency and manager bytes remain exact.
+    if (source.path !== verifierPath) equal(hash(bytesAt(source.path, false)), source.sha256,
+      "Current source differs from tested source: " + source.path);
   }
   const results = plan.operations.map(operation => read(operation.scenario + "/result.json"));
   const journals = [], summaries = [];
@@ -494,6 +535,7 @@ export async function verifyArchive() {
   return { build, plan, results, journals, cleanup, runtimeBytes, runtimeHash,
     summary: { passed: true, scope: "Offline retained-record consistency; no live provider authentication",
       runtimeSourceCommit: build.sourceCommit, runtimeSourceTree: build.sourceTree,
+      ...verifierProvenance,
       operations: results.length, observations: summaries.reduce((sum,item) => sum + item.observations, 0),
       httpExchanges: summaries.reduce((sum,item) => sum + item.httpExchanges, 0),
       runtimeWorkers: 6, cleanupGet404: 6, deliveryVerified: false,
@@ -509,6 +551,13 @@ function verifyManifest(manifest, build) {
   equal(inventory().filter(name => name !== prefix + "manifest.json"),
     manifest.files.map(file => file.path).sort(), "Manifest must cover the entire archive");
   equal(new Set(manifest.files.map(file => file.path)).size, manifest.files.length);
+  const verification = manifest.verificationAtSeal;
+  assert.match(verification?.verificationSourceCommit ?? "", /^[a-f0-9]{40}$/);
+  equal(verification.verificationScriptMatchesHead, true, "Sealing verifier was not committed");
+  equal(verification.originalBuildVerifierSha256,
+    one(build.sourceFiles.filter(source => source.path === verifierPath), "original verifier source").sha256);
+  equal(hash(execFileSync("git", ["show", verification.verificationSourceCommit + ":" + verifierPath], {cwd:root})),
+    verification.verificationScriptSha256, "Sealing verifier revision/hash differ");
   for (const file of manifest.files) {
     const bytes = bytesAt(file.path);
     equal([bytes.length, hash(bytes)], [file.bytes, file.sha256], "Archive hash mismatch: " + file.path);
@@ -565,12 +614,22 @@ async function main() {
   const context = await verifyArchive();
   let manifest;
   if (seal) {
+    equal(context.summary.verificationScriptMatchesHead, true, "Commit the corrected verifier before sealing");
     manifest = {
       schema: 1, sealedAt: new Date().toISOString(),
       runtimeSourceCommit: context.build.sourceCommit, runtimeSourceTree: context.build.sourceTree,
       planSha256: context.build.planSha256,
       scope: "Complete retained archive with exact source, admissions, tools, provider reads, transcripts and cleanup",
       deliveryVerified: false,
+      verificationAtSeal: {
+        verificationSourceCommit: context.summary.verificationSourceCommit,
+        verificationSourceTree: context.summary.verificationSourceTree,
+        verificationScriptSha256: context.summary.verificationScriptSha256,
+        verificationScriptMatchesHead: context.summary.verificationScriptMatchesHead,
+        originalBuildVerifierSha256: context.summary.originalBuildVerifierSha256,
+        verifierChangedSinceRuntimeBuild: context.summary.verifierChangedSinceRuntimeBuild,
+        currentSourceComparisonException: context.summary.currentSourceComparisonException
+      },
       files: inventory().map(relative => {
         const bytes = bytesAt(relative);
         return { path: relative, bytes: bytes.length, sha256: hash(bytes) };

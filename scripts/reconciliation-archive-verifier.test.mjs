@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { verifyReadState } from "./verify-reconciliation-fault-race.mjs";
+import { verifyReadState, assertTranscriptSummary, normaliseTranscriptSummary } from "./verify-reconciliation-fault-race.mjs";
 
 const at = "2026-12-07T22:00:00.000Z", op = "lab-verifier-control", readId = "00000000-0000-4000-8000-000000000001";
 const query = { limit:"100", "created[gte]":"1796670000", "created[lte]":"1796680800" };
@@ -46,4 +46,31 @@ test("forwarding on the injected failure path invalidates the evidence",()=>{
 test("missing read-journal events cannot be replaced by counters",()=>{
   const value=race();value.reconciliation.readState.observations.splice(2,1);
   assert.throws(()=>verifyReadState(value));
+});
+
+test("derived summary compares using the runner's redaction, including null provider token fields",()=>{
+  const raw={finalAssistantCount:1,finalEntryId:27,toolCallId:"call_one",toolEvidence:{
+    stripeCreateRequests:1,reconciliation:{outcome:"succeeded",matches:[{id:"pi_example",status:"succeeded",
+      payment_method_options:{link:{persistent_token:null}},shared_payment_granted_token:null}]}}};
+  const stored=structuredClone(raw);
+  stored.toolEvidence.reconciliation.matches[0].payment_method_options.link.persistent_token="[REDACTED]";
+  stored.toolEvidence.reconciliation.matches[0].shared_payment_granted_token="[REDACTED]";
+  assertTranscriptSummary(stored,raw);
+  assert.equal(raw.toolEvidence.reconciliation.matches[0].shared_payment_granted_token,null,
+    "Comparison must not modify raw evidence");
+  assert.deepEqual(normaliseTranscriptSummary(normaliseTranscriptSummary(raw)),normaliseTranscriptSummary(raw));
+});
+test("redaction normalisation cannot hide changed payment outcome, counters or transcript identities",()=>{
+  const raw={finalAssistantCount:1,finalEntryId:27,toolCallId:"call_one",toolEvidence:{
+    stripeCreateRequests:1,reconciliation:{outcome:"unknown",matches:[]}}};
+  for(const mutate of [
+    value=>{value.finalAssistantCount=2;},
+    value=>{value.finalEntryId=28;},
+    value=>{value.toolCallId="call_other";},
+    value=>{value.toolEvidence.stripeCreateRequests=2;},
+    value=>{value.toolEvidence.reconciliation.outcome="succeeded";}
+  ]){
+    const stored=structuredClone(raw);mutate(stored);
+    assert.throws(()=>assertTranscriptSummary(stored,raw),/differs from raw records/);
+  }
 });
