@@ -3,15 +3,21 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { execFileSync } from "node:child_process";
 import {
   STRIPE_API_VERSION, assertCompleteEnumeration, assertProviderEnumeration,
   assertGatewayState, assertAgentObservation, assertRecoveredNarration,
-  assertRecoveryTranscript, assertResponseLossBoundary
+  assertRecoveryTranscript, assertResponseLossBoundary, assertUniqueReconciliationTranscript
 } from "./recovery-acceptance.mjs";
 import { loadPrivateTestKey, EXPECTED_ACCOUNT } from "./test-scope.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
-const planPath = path.join(root, "experiments/hosted-recovery-completion-20261202/run-plan.json");
+const cliArguments = process.argv.slice(2);
+const extendedExperiment = cliArguments[0] === "--experiment";
+const experiment = extendedExperiment ? cliArguments.splice(0, 2)[1] : "hosted-recovery-completion-20261202";
+assert.ok(["hosted-recovery-completion-20261202", "reconciliation-fault-race-20261207"].includes(experiment), "Unknown bounded experiment");
+const newCases = experiment === "reconciliation-fault-race-20261207";
+const planPath = path.join(root, "experiments", experiment, "run-plan.json");
 const privateDirectory = "/home/johnh/.config/pi-durable-stripe-lab";
 const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 
@@ -30,7 +36,7 @@ function redact(value) {
 }
 
 function loadControlToken() {
-  const filename = path.join(privateDirectory, "completion-20261202-control.json");
+  const filename = path.join(privateDirectory, newCases ? "reconciliation-fault-race-20261207-control.json" : "completion-20261202-control.json");
   const fd = fs.openSync(filename, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW);
   try {
     const stat = fs.fstatSync(fd);
@@ -58,9 +64,9 @@ function paymentProjection(payment, operationId) {
 }
 
 async function main() {
-  const [flag, scenario, ...extra] = process.argv.slice(2);
+  const [flag, scenario, ...extra] = cliArguments;
   assert.equal(flag, "--scenario", "Use --scenario receipt|response-loss");
-  assert.ok(["receipt", "response-loss"].includes(scenario) && extra.length === 0,
+  assert.ok((newCases ? ["reconciliation-failure", "recovery-race"] : ["receipt", "response-loss"]).includes(scenario) && extra.length === 0,
     "Use --scenario receipt|response-loss");
   const planBytes = fs.readFileSync(planPath);
   const plan = JSON.parse(planBytes);
@@ -84,9 +90,9 @@ async function main() {
   assert.equal(agentUrl.hostname, operation.agentName + ".woeinvests.workers.dev");
   assert.ok(!agentUrl.username && !agentUrl.password && !agentUrl.search &&
     !agentUrl.hash && agentUrl.pathname === "/", "Unexpected agent URL");
-  assert.equal(Boolean(operation.relayName), scenario === "response-loss", "Fault relay scope mismatch");
+  assert.equal(Boolean(operation.relayName), scenario !== "receipt", "Fault relay scope mismatch");
 
-  const evidenceRoot = path.join(root, "docs/evidence/hosted-recovery-completion-20261202");
+  const evidenceRoot = path.join(root, "docs/evidence", experiment);
   fs.mkdirSync(evidenceRoot, { recursive: true, mode: 0o700 });
   const evidenceDirectory = path.join(evidenceRoot, scenario);
   fs.mkdirSync(evidenceDirectory, { mode: 0o700 });
@@ -115,6 +121,30 @@ async function main() {
   }
 
   try {
+    if (newCases) {
+      const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
+      assert.equal(git("status", "--porcelain", "--untracked-files=no"), "", "Tracked source changed after freezing");
+      const sourceCommit = git("rev-parse", "HEAD");
+      const build = JSON.parse(fs.readFileSync(path.join(root, ".evidence", experiment, "build-manifest.json")));
+      const latest = JSON.parse(fs.readFileSync(path.join(root, ".evidence", experiment, "latest-snapshot.json")));
+      assert.equal(build.sourceCommit, sourceCommit, "Runner and deployed source revision differ");
+      assert.equal(build.planSha256, result.planSha256, "Deployed plan differs");
+      assert.equal(latest.verified, true, "No verified deployment readback");
+      const snapshot = JSON.parse(fs.readFileSync(path.join(root, latest.path)));
+      assert.equal(snapshot.verified, true);
+      assert.equal(snapshot.sourceCommit, sourceCommit);
+      assert.equal(snapshot.workers.length, 6);
+      assert.ok(snapshot.workers.every(worker => worker.verified && worker.runtimeModulesByteIdentical));
+      result.provenance = {
+        sourceCommit, sourceTree: git("rev-parse", "HEAD^{tree}"),
+        runnerSha256: crypto.createHash("sha256").update(fs.readFileSync(import.meta.filename)).digest("hex"),
+        lockSha256: build.lockSha256, planSha256: build.planSha256,
+        deploymentSnapshot: latest.path,
+        activeVersions: snapshot.workers.map(worker => ({name:worker.name,versionId:worker.versionId,entrySha256:worker.entrySha256}))
+      };
+      result.deliveryVerified = false;
+      record({kind:"verified_exact_source", provenance:result.provenance});
+    }
     const token = loadControlToken();
     const key = loadPrivateTestKey(path.join(privateDirectory, "stripe-test.env"));
     async function http(label, url, options = {}, project = value => value) {
@@ -258,6 +288,7 @@ async function main() {
     assert.ok(Date.now() < expiresAt, "Run plan effect window has expired");
     const admission = successful(await agent("/start", "POST", { operationId }), "Initial admission");
     assert.equal(admission.accepted, true, "Initial Pi operation was not admitted");
+    result.initialAdmission = admission;
     const waitingPhase = scenario === "receipt" ? "provider_accepted_waiting" : "provider_outcome_unknown_waiting";
     const beforeAgent = await eventually("Payment boundary", () => agentData("/status"),
       state => state.phase === waitingPhase);
@@ -270,7 +301,7 @@ async function main() {
     assertAgentObservation(beforeAgent, beforeGateway, operationId, paymentId,
       expectedInitialOutcome, scenario === "receipt");
     result.beforeCrash = { agent: beforeAgent, gateway: beforeGateway };
-    if (scenario === "response-loss") {
+    if (scenario !== "receipt") {
       const witness = await agentData("/fault-witness");
       result.faultWitness = witness;
       assertResponseLossBoundary(witness, beforeGateway, operationId, paymentId);
@@ -336,6 +367,94 @@ async function main() {
       }
       return observations;
     }
+    if (newCases) {
+      const reconcileOperationId = operationId + "-reconcile";
+      const first = successful(await agent("/reconcile", "POST"), "First normal reconciliation admission");
+      assert.equal(first.accepted, true, "First recovery was not admitted");
+      assert.equal(first.operationId, reconcileOperationId);
+      result.reconciliation = { admissions: [first], deliveryVerified: false };
+      if (scenario === "recovery-race") {
+        // Poll the *control witness*, never the saved result, to establish overlap.
+        const heldBefore = await eventually("First reconciliation read held",
+          () => agentData("/reconciliation-read-state"),
+          value => value.attempts?.some(attempt => attempt.phase === "held" && attempt.held === true && attempt.inflight === true), 30000);
+        assert.equal(heldBefore.attempts.length, 1, "Unexpected additional reconciliation read");
+        const readId = heldBefore.attempts[0].readId;
+        assert.ok(readId);
+        result.reconciliation.heldBeforeSecond = heldBefore;
+        record({kind:"overlap_before_second_admission", readId, state:heldBefore});
+        const second = successful(await agent("/reconcile", "POST"), "Second normal reconciliation admission");
+        result.reconciliation.admissions.push(second);
+        assert.equal(second.operationId, reconcileOperationId);
+        assert.equal(second.accepted, false, "Overlapping recovery was incorrectly admitted again");
+        const heldAfter = await agentData("/reconciliation-read-state");
+        result.reconciliation.heldAfterSecond = heldAfter;
+        assert.equal(heldAfter.attempts.length, 1, "Second admission caused another safe read");
+        assert.equal(heldAfter.attempts[0].readId, readId);
+        assert.equal(heldAfter.attempts[0].phase, "held", "Read was not still held after second admission");
+        assert.equal(heldAfter.attempts[0].held, true);
+        assert.equal(heldAfter.attempts[0].inflight, true);
+        assert.equal(heldAfter.attempts[0].releasedSequence, undefined);
+        record({kind:"overlap_after_second_admission", readId, second, state:heldAfter});
+        result.reconciliation.release = successful(
+          await agent("/reconciliation-read-release", "POST", {readId}), "Release held reconciliation read");
+        result.phases.push("second_normal_recovery_admission_observed_inside_held_read");
+      }
+      const expectedOutcome = scenario === "reconciliation-failure" ? "unknown" : "succeeded";
+      const reconciled = await eventually("New recovery terminal",
+        () => agentData("/result?operationId=" + reconcileOperationId), value => value.status === "done");
+      assertRecoveredNarration(reconciled, reconcileOperationId, paymentId, expectedOutcome, operationId);
+      const raw = await agentData("/transcript");
+      const unique = assertUniqueReconciliationTranscript(raw, operationId, reconciled);
+      assert.equal(unique.finalAssistantCount, 1);
+      assert.equal(unique.deliveryVerified, false);
+      Object.assign(result.reconciliation, { terminal:reconciled, transcript:raw, transcriptEvidence:unique });
+      const resolvedGateway = await agentData("/gateway-state");
+      result.reconciliation.gateway = resolvedGateway;
+      assertGatewayState(resolvedGateway, operationId, paymentId, expectedOutcome);
+      const readState = await agentData("/reconciliation-read-state");
+      result.reconciliation.readState = readState;
+      assert.equal(readState.readRequests, readState.attempts.length, "Read attempt records are incomplete");
+      if (scenario === "reconciliation-failure") {
+        assert.equal(resolvedGateway.reconciliation?.complete, false);
+        assert.equal(resolvedGateway.reconciliation?.outcome, "unknown");
+        assert.match(resolvedGateway.reconciliation?.error ?? "", /503/);
+        assert.equal(unique.toolEvidence?.reconciliation?.outcome, "unknown");
+        assert.equal(unique.toolEvidence?.reconciliation?.complete, false);
+        assert.match(unique.toolEvidence?.reconciliation?.error ?? "", /503/);
+        assert.equal(readState.attempts.length, 1);
+        assert.equal(readState.attempts[0].phase, "failed");
+        assert.equal(readState.attempts[0].inflight, false);
+        assert.equal(readState.attempts[0].httpStatus, 503);
+        assert.equal(readState.forwardRequests, 0, "Injected failed read unexpectedly reached Stripe");
+        result.phases.push("injected_read_failure_preserved_explicit_unknown_without_new_payment");
+      } else {
+        assert.equal(resolvedGateway.reconciliation?.complete, true);
+        assert.equal(resolvedGateway.reconciliation?.outcome, "succeeded");
+        assert.ok(readState.attempts.length >= 1);
+        assert.equal(readState.attempts.length, resolvedGateway.reconciliation.pages.length);
+        assert.equal(readState.forwardRequests, resolvedGateway.reconciliation.pages.length);
+        assert.ok(readState.attempts.every(attempt => attempt.phase === "completed" && attempt.inflight === false));
+        const held = readState.attempts[0];
+        assert.equal(held.readId, result.reconciliation.heldBeforeSecond.attempts[0].readId);
+        assert.ok(held.enteredSequence < held.releasedSequence && held.releasedSequence < held.completedSequence);
+
+        result.phases.push("overlapping_recovery_yielded_one_committed_final_transcript_message");
+      }
+      const afterAgent = await agentData("/status");
+      assert.equal(afterAgent.toolExecutions, 1);
+      assert.equal(afterAgent.statusToolExecutions, 1);
+      assert.equal(afterAgent.reconcileToolExecutions, 1);
+      assert.equal(resolvedGateway.gatewayRequests, 1, "A second payment creation reached the gateway");
+      assert.equal(resolvedGateway.stripeCreateRequests, 1);
+      result.providerFinal = await enumerateProvider("after failed or overlapping recovery");
+      assertProviderEnumeration(result.providerFinal, operationId, plan.accountId, paymentId);
+      result.finalSamples = await samples("after new reconciliation case", expectedOutcome);
+      result.finalFaultWitness = await agentData("/fault-witness");
+      assert.equal(result.finalFaultWitness.forwardAttempts, 1);
+      assert.equal(result.finalFaultWitness.relayRequests, 1);
+      result.phases.push("independent_complete_provider_count_one_and_no_second_creation_request");
+    } else {
     result.duplicateBeforeReconciliation = await duplicateAdmission();
     result.probeBeforeReconciliation = await gatewayProbe(expectedInitialOutcome);
     result.providerAfterFirstDuplicate = await enumerateProvider("after first duplicate and gateway probe");
@@ -364,6 +483,7 @@ async function main() {
     assertProviderEnumeration(result.providerFinal, operationId, plan.accountId, paymentId);
     result.finalSamples = await samples("after reconciliation", "succeeded");
     result.phases.push("both_deduplication_boundaries_and_final_provider_count_verified");
+    }
     result.passed = true;
   } catch (error) {
     result.error = String(redact(error.stack ?? error.message));

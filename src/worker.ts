@@ -282,6 +282,18 @@ export default {
           // Scoring only: the model's read-only tools never see this witness.
           return env.STRIPE_GATEWAY!.fetch("https://gateway.internal/fault-witness");
         }
+        if (url.pathname === "/reconciliation-read-state" && request.method === "GET") {
+          return env.STRIPE_GATEWAY!.fetch("https://gateway.internal/reconciliation-read-state");
+        }
+        if (url.pathname === "/reconciliation-read-release" && request.method === "POST") {
+          const input = await request.json() as { readId?: unknown };
+          if (typeof input.readId !== "string" || !/^[a-f0-9-]{36}$/.test(input.readId)) {
+            return Response.json({ error: "Invalid read identity" }, { status: 400 });
+          }
+          return env.STRIPE_GATEWAY!.fetch("https://gateway.internal/reconciliation-read-release", {
+            method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ readId: input.readId })
+          });
+        }
         if (url.pathname === "/gateway-crash" && request.method === "POST") {
           return await env.STRIPE_GATEWAY!.fetch("https://gateway.internal/crash", { method: "POST" });
         }

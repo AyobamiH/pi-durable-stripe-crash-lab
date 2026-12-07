@@ -1,0 +1,50 @@
+{
+  "account_id": "6ddcbcb8474f1a7e460b2f0aabec0e2f",
+  "compatibility_date": "2026-10-22",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "version_metadata": {
+    "binding": "CF_VERSION_METADATA"
+  },
+  "name": "pi-recovery-261207-f-882f3e43-agent",
+  "main": "../../src/worker.ts",
+  "workers_dev": true,
+  "vars": {
+    "LAB_OPERATION_ID": "lab-20261207-f-882f3e43",
+    "LAB_RECOVERY_COMPLETION": "true",
+    "LAB_SCENARIO": "response-loss",
+    "LAB_EFFECT_EXPIRES_AT": "2026-12-08T00:49:56.165868+00:00",
+    "LAB_RECONCILE_FROM": "1796640594",
+    "STRIPE_API_VERSION": "2026-11-18.endive",
+    "LAB_HOSTED": "true",
+    "STRIPE_TEST_GATEWAY_URL": "https://gateway.internal",
+    "LAB_RECONCILIATION_READ_FAULT": "fail"
+  },
+  "services": [
+    {
+      "binding": "STRIPE_GATEWAY",
+      "service": "pi-recovery-261207-f-882f3e43-gateway"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PAYMENT_AGENT",
+        "class_name": "PaymentAgent"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "PaymentAgent"
+      ]
+    }
+  ]
+}

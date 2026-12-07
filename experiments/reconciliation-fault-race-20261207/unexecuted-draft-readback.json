@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-07T21:49:56.156Z",
+  "account": {
+    "accountId": "acct_1QNKKrGbPfXt7ec5",
+    "livemode": false
+  },
+  "pages": [
+    {
+      "method": "GET",
+      "fromEpoch": 1796640594,
+      "toEpoch": 1796680195,
+      "startingAfter": null,
+      "requestId": "req_er6PXiD4t2PQqF",
+      "returned": 0,
+      "hasMore": false
+    }
+  ],
+  "matches": [],
+  "complete": true,
+  "unexecutedDraftPlanSha256": "25e6100678d9d36969e6d24632330900c647423f6e885c5e724d5d17b2760b45"
+}
