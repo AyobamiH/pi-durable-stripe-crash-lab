@@ -1,0 +1,116 @@
+{
+  "at": "2026-12-07T21:57:20.353702+00:00",
+  "body": {
+    "errors": [],
+    "messages": [],
+    "result": {
+      "annotations": {
+        "workers/message": "Pi recovery completion 71f3ecc18e3c0b70335d6be31024c655b4e0f815",
+        "workers/tag": "71f3ecc18e3c",
+        "workers/triggered_by": "upload"
+      },
+      "id": "f72476dd-1e51-4951-bd4f-24ef75db79ac",
+      "metadata": {
+        "author_email": "woeinvests@gmail.com",
+        "author_id": "fa390983093cc2327f6d375158e5d8cd",
+        "created_on": "2026-12-07T21:54:57.489019Z",
+        "has_preview": false,
+        "source": "wrangler"
+      },
+      "number": 1,
+      "resources": {
+        "bindings": [
+          {
+            "name": "CF_VERSION_METADATA",
+            "type": "version_metadata"
+          },
+          {
+            "name": "LAB_EFFECT_EXPIRES_AT",
+            "text": "2026-12-08T00:49:56.165868+00:00",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_OPERATION_ID",
+            "text": "lab-20261207-r-f715ab24",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_RECONCILE_FROM",
+            "text": "1796640594",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_RECONCILIATION_READ_FAULT",
+            "text": "hold",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_RECOVERY_COMPLETION",
+            "text": "true",
+            "type": "plain_text"
+          },
+          {
+            "name": "LAB_SCENARIO",
+            "text": "response-loss",
+            "type": "plain_text"
+          },
+          {
+            "class_name": "PaymentLedger",
+            "name": "PAYMENT_LEDGER",
+            "namespace_id": "ee1ad1a8b58c4ebfb1926ddaf9baca99",
+            "type": "durable_object_namespace"
+          },
+          {
+            "name": "STRIPE_API_VERSION",
+            "text": "2026-11-18.endive",
+            "type": "plain_text"
+          },
+          {
+            "environment": "production",
+            "name": "STRIPE_FAULT_RELAY",
+            "service": "pi-recovery-261207-r-f715ab24-relay",
+            "type": "service"
+          },
+          {
+            "name": "STRIPE_TEST_SECRET_KEY",
+            "type": "secret_text"
+          }
+        ],
+        "script": {
+          "etag": "917c49fb24d3424e4d7ee13510465dcae70a5c7ca9e0928849c981c9e5fece81",
+          "handlers": [
+            "fetch"
+          ],
+          "last_deployed_from": "wrangler",
+          "named_handlers": [
+            {
+              "handlers": [
+                "class"
+              ],
+              "name": "PaymentLedger"
+            }
+          ]
+        },
+        "script_runtime": {
+          "compatibility_date": "2026-10-22",
+          "compatibility_flags": [
+            "nodejs_compat"
+          ],
+          "migration_tag": "v1",
+          "usage_model": "standard"
+        }
+      }
+    },
+    "success": true
+  },
+  "bodySha256": "352395a2a424e443233aa3941dd893848d18ba9a5aa3374016800a17345f1691",
+  "finishedAt": "2026-12-07T21:57:21.226703+00:00",
+  "headers": {
+    "cf-ray": "a666c9124f28555f-LHR",
+    "content-type": "application/json; charset=UTF-8",
+    "date": "Mon, 07 Dec 2026 21:57:21 GMT"
+  },
+  "httpStatus": 200,
+  "method": "GET",
+  "resource": "pi-recovery-261207-r-f715ab24-gateway/versions/f72476dd-1e51-4951-bd4f-24ef75db79ac"
+}

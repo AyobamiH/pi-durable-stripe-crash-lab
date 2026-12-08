@@ -8,6 +8,7 @@ interface Env {
   LAB_SCENARIO?: string;
   LAB_EFFECT_EXPIRES_AT?: string;
   LAB_RECONCILE_FROM?: string;
+  LAB_RECONCILIATION_READ_FAULT?: string;
   STRIPE_API_VERSION?: string;
   STRIPE_FAULT_RELAY?: Fetcher;
 }
@@ -40,12 +41,20 @@ export class PaymentLedger extends DurableObject<Env> {
     return headers;
   }
 
-  private async readStripe(route: string) {
-    const response = await fetch("https://api.stripe.com/v1/" + route, {
-      headers: this.headers(), redirect: "manual", signal: AbortSignal.timeout(10000)
-    });
+  private async readStripe(route: string, reconciliation = false) {
+    const headers = this.headers();
+    const injected = reconciliation && this.env.LAB_RECONCILIATION_READ_FAULT !== undefined;
+    if (injected && (!this.completion || !["fail", "hold"].includes(this.env.LAB_RECONCILIATION_READ_FAULT!) ||
+        !this.env.STRIPE_FAULT_RELAY || !route.startsWith("payment_intents?"))) {
+      throw new Error("Invalid reconciliation fault scope");
+    }
+    const response = injected
+      ? await this.env.STRIPE_FAULT_RELAY!.fetch("https://relay.internal/reconciliation-read?" + route.split("?")[1])
+      : await fetch("https://api.stripe.com/v1/" + route, {
+        headers, redirect: "manual", signal: AbortSignal.timeout(10000)
+      });
     const body = await response.json() as Record<string, unknown>;
-    if (!response.ok) throw new Error("Stripe GET " + route.split("?")[0] + " HTTP " + response.status);
+    if (!response.ok) throw new Error((injected ? "Controlled reconciliation read" : "Stripe GET " + route.split("?")[0]) + " HTTP " + response.status);
     return { body, requestId: response.headers.get("request-id"),
       requestApiVersion: this.env.STRIPE_API_VERSION ?? null,
       responseApiVersion: response.headers.get("stripe-version"), observedAt: new Date().toISOString() };
@@ -108,7 +117,7 @@ export class PaymentLedger extends DurableObject<Env> {
       for (let page = 0; page < 100; page++) {
         const query = new URLSearchParams({ limit: "100", "created[gte]": String(from), "created[lte]": String(to) });
         if (cursor) query.set("starting_after", cursor);
-        const readback = await this.readStripe("payment_intents?" + query);
+        const readback = await this.readStripe("payment_intents?" + query, true);
         const body = readback.body as { data?: Payment[]; has_more?: boolean; object?: string };
         if (body.object !== "list" || !Array.isArray(body.data) || typeof body.has_more !== "boolean") {
           throw new Error("Invalid provider enumeration");
@@ -172,6 +181,17 @@ export class PaymentLedger extends DurableObject<Env> {
       return Response.json({ ...await this.state(), preflight });
     }
     if (this.completion && request.method === "GET" && url.pathname === "/reconcile") return this.reconcile();
+    if (this.completion && this.env.STRIPE_FAULT_RELAY &&
+        ["fail", "hold"].includes(this.env.LAB_RECONCILIATION_READ_FAULT ?? "")) {
+      if (request.method === "GET" && url.pathname === "/reconciliation-read-state") {
+        return this.env.STRIPE_FAULT_RELAY.fetch("https://relay.internal/reconciliation-read-state");
+      }
+      if (request.method === "POST" && url.pathname === "/reconciliation-read-release") {
+        return this.env.STRIPE_FAULT_RELAY.fetch("https://relay.internal/reconciliation-read-release", {
+          method: "POST", headers: { "content-type": "application/json" }, body: await request.text()
+        });
+      }
+    }
     if (this.completion && request.method === "GET" && url.pathname === "/fault-witness") {
       if (!this.env.STRIPE_FAULT_RELAY) return Response.json({ error: "No response-loss relay" }, { status: 404 });
       return this.env.STRIPE_FAULT_RELAY.fetch("https://relay.internal/witness");

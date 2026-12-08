@@ -21,6 +21,31 @@ Every phase must succeed before `EXACT_SOURCE_LOCAL_CI_PASSED` is emitted. Retai
 The GitHub registration routes below are historical/optional alternatives. Their provider-specific acceptance requirements apply when using those routes. They do not make GitHub Actions a prerequisite for the preferred owner-local run.
 
 
+## Unpublished signed candidate input (added 7 December 2026)
+
+The same owner-local script now accepts a complete Git bundle for a reviewed, signed local commit. This source mode was added for the December reconciliation extension; it was not available during the 2 December run. It changes source admission and transfer, not the executor, fixture mode, resource limits or existing test stages. No public push or GitHub Actions job is required for this mode.
+
+Commit the coherent candidate first using the owner's established signing configuration. Then create a **complete bundle of only its owner branch ref**, outside tracked source, and invoke the existing recipe:
+
+~~~sh
+git bundle create /private/path/candidate.bundle refs/heads/agent/reconciliation-fault-race-20261207
+bash ops/run-local-exact-source-ci.sh FULL_40_CHARACTER_SHA agent/reconciliation-fault-race-20261207 \
+  --local-bundle /private/path/candidate.bundle \
+  --allowed-signers /private/path/trusted-allowed-signers
+~~~
+
+The allowed-signers file must contain already-trusted public signing keys. Use the owner's existing SSH signing trust file; do not derive trust from the candidate bundle. The bundle and trust file must be owner-owned regular files without group/world write access. The script checks the local repository origin, branch SHA, trusted commit signature, exact commit tree and the executing recipe's equality to its committed bytes. Uncommitted working files do not enter the bundle or test checkout.
+
+The script retains a private, read-only snapshot of the bundle and its SHA-256 digest. Only those bundle bytes cross into the same unprivileged container over stdin. Inside the container, the script rechecks the digest, verifies the bundle against an empty Git object database, checks its sole advertised branch ref, and checks out and verifies the exact commit and tree. An incremental bundle with missing prerequisites fails; the container cannot borrow objects or configuration from the host. Host signing keys, the public trust file, credentials, source directories and Docker socket are not mounted or copied.
+
+The receipt records sourceMode local-signed-bundle, the verified tree, bundle digest and retained private path, and the host-verified signer/fingerprint and trust-file digest. Its existing log hash and actual exit code remain authoritative. A matching bundle hash proves byte identity; trust comes from the commit signature checked against the pre-existing owner trust file. This is owner-local verification, not independent third-party attestation or GitHub Actions execution.
+
+After the three existing archive checks, the same recipe checks the new December reconciliation archive when its manifest exists. If the archive directory exists without manifest.json, CI fails. A runtime candidate without that directory explicitly records the new hosted archive as not-run-unavailable; it does not claim that hosted acceptance passed. Run the final evidence commit again so its new archive verifier participates in the exact-source CI result.
+
+Inspect ownership and actual host headroom before launch as for the public-source recipe. This addition does not modify or enrol anything in the shared fleet, alter its routing policy, or authorise unreviewed source. Docker bridge still permits public dependency egress and is not a verified LAN-isolation boundary. Keep the bundle, log and receipt private until the evidence and publication decision are complete.
+
+
+
 The original GitHub Actions job for [PR #2](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/pull/2) failed before a runner was allocated and before any workflow step ran. The [failed job](https://github.com/AyobamiH/pi-durable-stripe-crash-lab/actions/runs/43201874037/job/131127070004) contains no executable step log; that is **not** a failed TypeScript or recovery test.
 
 ## Implementation

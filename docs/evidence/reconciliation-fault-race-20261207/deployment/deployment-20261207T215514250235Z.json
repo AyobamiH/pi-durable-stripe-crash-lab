@@ -1,0 +1,208 @@
+{
+  "complete": true,
+  "dispatches": [
+    {
+      "exitCode": 0,
+      "finishedAt": "2026-12-07T21:54:23.370504+00:00",
+      "log": "docs/evidence/reconciliation-fault-race-20261207/deployment/reconciliation-failure-relay-deploy.log",
+      "name": "pi-recovery-261207-f-882f3e43-relay",
+      "startedAt": "2026-12-07T21:54:13.625996+00:00",
+      "status": "deployed"
+    },
+    {
+      "exitCode": 0,
+      "finishedAt": "2026-12-07T21:54:32.015941+00:00",
+      "log": "docs/evidence/reconciliation-fault-race-20261207/deployment/reconciliation-failure-gateway-deploy.log",
+      "name": "pi-recovery-261207-f-882f3e43-gateway",
+      "startedAt": "2026-12-07T21:54:23.377429+00:00",
+      "status": "deployed"
+    },
+    {
+      "exitCode": 0,
+      "finishedAt": "2026-12-07T21:54:43.285223+00:00",
+      "log": "docs/evidence/reconciliation-fault-race-20261207/deployment/reconciliation-failure-agent-deploy.log",
+      "name": "pi-recovery-261207-f-882f3e43-agent",
+      "startedAt": "2026-12-07T21:54:32.022245+00:00",
+      "status": "deployed"
+    },
+    {
+      "exitCode": 0,
+      "finishedAt": "2026-12-07T21:54:51.979616+00:00",
+      "log": "docs/evidence/reconciliation-fault-race-20261207/deployment/recovery-race-relay-deploy.log",
+      "name": "pi-recovery-261207-r-f715ab24-relay",
+      "startedAt": "2026-12-07T21:54:43.292047+00:00",
+      "status": "deployed"
+    },
+    {
+      "exitCode": 0,
+      "finishedAt": "2026-12-07T21:55:01.299526+00:00",
+      "log": "docs/evidence/reconciliation-fault-race-20261207/deployment/recovery-race-gateway-deploy.log",
+      "name": "pi-recovery-261207-r-f715ab24-gateway",
+      "startedAt": "2026-12-07T21:54:51.985432+00:00",
+      "status": "deployed"
+    },
+    {
+      "exitCode": 0,
+      "finishedAt": "2026-12-07T21:55:14.240324+00:00",
+      "log": "docs/evidence/reconciliation-fault-race-20261207/deployment/recovery-race-agent-deploy.log",
+      "name": "pi-recovery-261207-r-f715ab24-agent",
+      "startedAt": "2026-12-07T21:55:01.306704+00:00",
+      "status": "deployed"
+    }
+  ],
+  "finishedAt": "2026-12-07T21:55:14.246486+00:00",
+  "planSha256": "43d664ea32fe9ea2ba03c57d5b585f327282135eb138509f945520e28c072b26",
+  "preflight": [
+    {
+      "at": "2026-12-07T21:54:08.490807+00:00",
+      "body": {
+        "errors": [
+          {
+            "code": 10007,
+            "message": "This Worker does not exist on your account."
+          }
+        ],
+        "messages": [],
+        "result": null,
+        "success": false
+      },
+      "bodySha256": "4e9520fc1d9d134ddf2949583d849c278a104fd47a6e3d5ddd14d5ade3b1e6c4",
+      "finishedAt": "2026-12-07T21:54:09.470730+00:00",
+      "headers": {
+        "cf-ray": "a666c45dacec6317-LHR",
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Mon, 07 Dec 2026 21:54:08 GMT"
+      },
+      "httpStatus": 404,
+      "method": "GET",
+      "resource": "pi-recovery-261207-f-882f3e43-relay/settings"
+    },
+    {
+      "at": "2026-12-07T21:54:09.470887+00:00",
+      "body": {
+        "errors": [
+          {
+            "code": 10007,
+            "message": "This Worker does not exist on your account."
+          }
+        ],
+        "messages": [],
+        "result": null,
+        "success": false
+      },
+      "bodySha256": "4e9520fc1d9d134ddf2949583d849c278a104fd47a6e3d5ddd14d5ade3b1e6c4",
+      "finishedAt": "2026-12-07T21:54:10.547328+00:00",
+      "headers": {
+        "cf-ray": "a666c4633bd6da4e-LHR",
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Mon, 07 Dec 2026 21:54:09 GMT"
+      },
+      "httpStatus": 404,
+      "method": "GET",
+      "resource": "pi-recovery-261207-f-882f3e43-gateway/settings"
+    },
+    {
+      "at": "2026-12-07T21:54:10.547517+00:00",
+      "body": {
+        "errors": [
+          {
+            "code": 10007,
+            "message": "This Worker does not exist on your account."
+          }
+        ],
+        "messages": [],
+        "result": null,
+        "success": false
+      },
+      "bodySha256": "4e9520fc1d9d134ddf2949583d849c278a104fd47a6e3d5ddd14d5ade3b1e6c4",
+      "finishedAt": "2026-12-07T21:54:11.462233+00:00",
+      "headers": {
+        "cf-ray": "a666c469bb3fd7e8-LHR",
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Mon, 07 Dec 2026 21:54:10 GMT"
+      },
+      "httpStatus": 404,
+      "method": "GET",
+      "resource": "pi-recovery-261207-f-882f3e43-agent/settings"
+    },
+    {
+      "at": "2026-12-07T21:54:11.462364+00:00",
+      "body": {
+        "errors": [
+          {
+            "code": 10007,
+            "message": "This Worker does not exist on your account."
+          }
+        ],
+        "messages": [],
+        "result": null,
+        "success": false
+      },
+      "bodySha256": "4e9520fc1d9d134ddf2949583d849c278a104fd47a6e3d5ddd14d5ade3b1e6c4",
+      "finishedAt": "2026-12-07T21:54:12.250892+00:00",
+      "headers": {
+        "cf-ray": "a666c46f0c24b259-LHR",
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Mon, 07 Dec 2026 21:54:11 GMT"
+      },
+      "httpStatus": 404,
+      "method": "GET",
+      "resource": "pi-recovery-261207-r-f715ab24-relay/settings"
+    },
+    {
+      "at": "2026-12-07T21:54:12.251379+00:00",
+      "body": {
+        "errors": [
+          {
+            "code": 10007,
+            "message": "This Worker does not exist on your account."
+          }
+        ],
+        "messages": [],
+        "result": null,
+        "success": false
+      },
+      "bodySha256": "4e9520fc1d9d134ddf2949583d849c278a104fd47a6e3d5ddd14d5ade3b1e6c4",
+      "finishedAt": "2026-12-07T21:54:11.926003+00:00",
+      "headers": {
+        "cf-ray": "a666c473ce35ef42-LHR",
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Mon, 07 Dec 2026 21:54:11 GMT"
+      },
+      "httpStatus": 404,
+      "method": "GET",
+      "resource": "pi-recovery-261207-r-f715ab24-gateway/settings"
+    },
+    {
+      "at": "2026-12-07T21:54:11.926215+00:00",
+      "body": {
+        "errors": [
+          {
+            "code": 10007,
+            "message": "This Worker does not exist on your account."
+          }
+        ],
+        "messages": [],
+        "result": null,
+        "success": false
+      },
+      "bodySha256": "4e9520fc1d9d134ddf2949583d849c278a104fd47a6e3d5ddd14d5ade3b1e6c4",
+      "finishedAt": "2026-12-07T21:54:12.771990+00:00",
+      "headers": {
+        "cf-ray": "a666c4791e3e3edb-LHR",
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Mon, 07 Dec 2026 21:54:12 GMT"
+      },
+      "httpStatus": 404,
+      "method": "GET",
+      "resource": "pi-recovery-261207-r-f715ab24-agent/settings"
+    }
+  ],
+  "schema": 1,
+  "sourceCommit": "71f3ecc18e3c0b70335d6be31024c655b4e0f815",
+  "startedAt": "2026-12-07T21:54:13.622277+00:00",
+  "stripeAccountVerification": {
+    "accountId": "acct_1QNKKrGbPfXt7ec5",
+    "livemode": false
+  }
+}

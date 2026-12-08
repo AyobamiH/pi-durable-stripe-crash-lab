@@ -1,0 +1,91 @@
+{
+  "at": "2026-12-07T21:55:19.607889+00:00",
+  "body": {
+    "errors": [],
+    "messages": [],
+    "result": {
+      "annotations": {
+        "workers/message": "Pi recovery completion 71f3ecc18e3c0b70335d6be31024c655b4e0f815",
+        "workers/tag": "71f3ecc18e3c",
+        "workers/triggered_by": "upload"
+      },
+      "bindings": [
+        {
+          "name": "CF_VERSION_METADATA",
+          "type": "version_metadata"
+        },
+        {
+          "name": "LAB_EFFECT_EXPIRES_AT",
+          "text": "2026-12-08T00:49:56.165868+00:00",
+          "type": "plain_text"
+        },
+        {
+          "name": "LAB_OPERATION_ID",
+          "text": "lab-20261207-f-882f3e43",
+          "type": "plain_text"
+        },
+        {
+          "name": "LAB_RECONCILE_FROM",
+          "text": "1796640594",
+          "type": "plain_text"
+        },
+        {
+          "name": "LAB_RECONCILIATION_READ_FAULT",
+          "text": "fail",
+          "type": "plain_text"
+        },
+        {
+          "name": "LAB_RECOVERY_COMPLETION",
+          "text": "true",
+          "type": "plain_text"
+        },
+        {
+          "name": "LAB_SCENARIO",
+          "text": "response-loss",
+          "type": "plain_text"
+        },
+        {
+          "class_name": "PaymentLedger",
+          "name": "PAYMENT_LEDGER",
+          "namespace_id": "b40747fc544e45c9a5224b5bc191a52c",
+          "type": "durable_object_namespace"
+        },
+        {
+          "name": "STRIPE_API_VERSION",
+          "text": "2026-11-18.endive",
+          "type": "plain_text"
+        },
+        {
+          "environment": "production",
+          "name": "STRIPE_FAULT_RELAY",
+          "service": "pi-recovery-261207-f-882f3e43-relay",
+          "type": "service"
+        },
+        {
+          "name": "STRIPE_TEST_SECRET_KEY",
+          "type": "secret_text"
+        }
+      ],
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "logpush": false,
+      "placement": {},
+      "tags": [],
+      "tail_consumers": [],
+      "usage_model": "standard"
+    },
+    "success": true
+  },
+  "bodySha256": "a482d2f452ff7cec3636125aecb2444a187fc467478ddb7a789ae062b5b084e8",
+  "finishedAt": "2026-12-07T21:55:20.511560+00:00",
+  "headers": {
+    "cf-ray": "a666c61edf61dd10-LHR",
+    "content-type": "application/json; charset=UTF-8",
+    "date": "Mon, 07 Dec 2026 21:55:20 GMT"
+  },
+  "httpStatus": 200,
+  "method": "GET",
+  "resource": "pi-recovery-261207-f-882f3e43-gateway/settings"
+}

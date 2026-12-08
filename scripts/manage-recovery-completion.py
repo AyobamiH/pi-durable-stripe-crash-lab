@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded deployment/provenance/cleanup for the 2 December recovery experiment.
+"""Bounded deployment/provenance/cleanup for the frozen recovery experiments.
 
 No action here invokes an agent operation or makes a Stripe payment request.
 Cloudflare content readback: GET workers/scripts/{name}/content/v2.
@@ -40,6 +40,23 @@ EXPECTED = {
 ORDER = [("receipt", "gateway"), ("receipt", "agent"),
          ("response-loss", "relay"), ("response-loss", "gateway"), ("response-loss", "agent")]
 SECRET_VALUES = []
+EXPERIMENT = "hosted-recovery-completion-20261202"
+
+def select_experiment(name):
+    global EXPERIMENT, RUN, PLAN_FILE, BUILD, PUBLIC, CONTROL, EXPECTED, ORDER
+    if name == EXPERIMENT:
+        return
+    if name != "reconciliation-fault-race-20261207":
+        raise RuntimeError("Unknown bounded experiment")
+    EXPERIMENT = name
+    RUN = ROOT / "experiments" / name
+    PLAN_FILE = RUN / "run-plan.json"
+    BUILD = ROOT / ".evidence" / name
+    PUBLIC = ROOT / "docs/evidence" / name / "deployment"
+    CONTROL = PRIVATE / "reconciliation-fault-race-20261207-control.json"
+    EXPECTED = {'reconciliation-failure': ('lab-20261207-f-882f3e43', 'pi-recovery-261207-f-882f3e43'), 'recovery-race': ('lab-20261207-r-f715ab24', 'pi-recovery-261207-r-f715ab24')}
+    ORDER = [(scenario, kind) for scenario in EXPECTED for kind in ("relay", "gateway", "agent")]
+
 
 def now():
     return dt.datetime.now(dt.timezone.utc).isoformat()
@@ -136,16 +153,20 @@ def load_plan():
         if (config["name"] != name or config["account_id"] != CF_ACCOUNT or
             variables.get("LAB_OPERATION_ID") != operation_id or
             variables.get("LAB_RECOVERY_COMPLETION") != "true" or
-            variables.get("LAB_SCENARIO") != scenario or
+            variables.get("LAB_SCENARIO") != ("response-loss" if EXPERIMENT == "reconciliation-fault-race-20261207" else scenario) or
             variables.get("LAB_EFFECT_EXPIRES_AT") != plan["effectExpiresAt"] or
             variables.get("LAB_RECONCILE_FROM") != str(plan["fromEpoch"]) or
             variables.get("STRIPE_API_VERSION") != plan["stripeApiVersion"] or
             config.get("workers_dev") != (kind == "agent") or config.get("preview_urls") is not False):
             raise RuntimeError("Worker configuration is outside the frozen plan: " + name)
         expected_services = ({"STRIPE_GATEWAY": prefix + "-gateway"} if kind == "agent" else
-                             {"STRIPE_FAULT_RELAY": prefix + "-relay"} if scenario == "response-loss" and kind == "gateway" else {})
+                             {"STRIPE_FAULT_RELAY": prefix + "-relay"} if operation.get("relayName") and kind == "gateway" else {})
         if {entry["binding"]: entry["service"] for entry in config.get("services", [])} != expected_services:
             raise RuntimeError("Unexpected service binding: " + name)
+        if EXPERIMENT == "reconciliation-fault-race-20261207":
+            expected_fault = {"reconciliation-failure": "fail", "recovery-race": "hold"}[scenario]
+            if operation.get("readFaultMode") != expected_fault or variables.get("LAB_RECONCILIATION_READ_FAULT") != expected_fault:
+                raise RuntimeError("Reconciliation read fault differs from the frozen scope")
         if config.get("routes") or config.get("route") or config.get("triggers"):
             raise RuntimeError("Public routes or schedules are outside this experiment")
         workers.append({"scenario": scenario, "kind": kind, "name": name,
@@ -181,6 +202,17 @@ def build():
     manifest = {"schema": 1, "builtAt": now(), "sourceCommit": source, "wranglerVersion": "4.151.1",
                 "planSha256": digest(PLAN_FILE.read_bytes()), "lockSha256": digest((ROOT / "package-lock.json").read_bytes()),
                 "workers": []}
+    if EXPERIMENT == "reconciliation-fault-race-20261207":
+        source_paths = ["src/worker.ts", "src/hosted-gateway.ts", "src/stripe-response-loss-relay.ts",
+                        "scripts/hosted-recovery-completion.mjs", "scripts/manage-recovery-completion.py",
+                        "scripts/recovery-acceptance.mjs", "scripts/verify-reconciliation-fault-race.mjs",
+                        "package.json", "package-lock.json", "scripts/test-scope.mjs",
+                        "ops/run-local-exact-source-ci.sh", str(PLAN_FILE.relative_to(ROOT))]
+        source_paths.extend(worker["configPath"] for worker in workers)
+        for name in source_paths:
+            git("ls-files", "--error-unmatch", "--", name)
+        manifest["sourceFiles"] = [{"path": name, "sha256": digest((ROOT / name).read_bytes())} for name in source_paths]
+        manifest["sourceTree"] = git("rev-parse", "HEAD^{tree}")
     for worker in workers:
         label = worker["scenario"] + "-" + worker["kind"]
         output = BUILD / label
@@ -251,7 +283,7 @@ class Cloudflare:
         if name not in self.names or method not in ("GET", "DELETE") or (
             suffix not in ("", "/settings", "/deployments", "/content/v2") and
             not re.fullmatch(r"/versions/[a-f0-9-]{36}", suffix)):
-            raise RuntimeError("Cloudflare request is outside the five frozen resources")
+            raise RuntimeError("Cloudflare request is outside the frozen experiment resources")
         if method == "DELETE" and suffix:
             raise RuntimeError("Only scoped Worker deletion is supported")
         url = "https://api.cloudflare.com/client/v4/accounts/" + CF_ACCOUNT + "/workers/scripts/" + name + suffix
@@ -364,7 +396,7 @@ def deploy():
         journal["finishedAt"] = now()
         write_json(journal_path, journal, replace=True)
         write_json(PUBLIC / ("deployment-" + stamp() + ".json"), journal)
-    return {"action": "deploy", "sourceCommit": manifest["sourceCommit"], "workers": 5, "complete": True}
+    return {"action": "deploy", "sourceCommit": manifest["sourceCommit"], "workers": len(workers), "complete": True}
 
 def content_modules(record, body):
     content_type = record["headers"].get("content-type", "")
@@ -591,7 +623,9 @@ def cleanup():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("build", "deploy", "snapshot", "cleanup"))
+    parser.add_argument("--experiment", default="hosted-recovery-completion-20261202", choices=("hosted-recovery-completion-20261202", "reconciliation-fault-race-20261207"))
     args = parser.parse_args()
+    select_experiment(args.experiment)
     try:
         result = globals()[args.action]()
         print(json.dumps(redact(result), indent=2))

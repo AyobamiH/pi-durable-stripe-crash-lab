@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "createdAt": "2026-12-07T21:49:56.165868+00:00",
+  "accountId": "acct_1QNKKrGbPfXt7ec5",
+  "cloudflareAccountId": "6ddcbcb8474f1a7e460b2f0aabec0e2f",
+  "stripeApiVersion": "2026-11-18.endive",
+  "fromEpoch": 1796640594,
+  "effectExpiresAt": "2026-12-08T00:49:56.165868+00:00",
+  "maxPaymentIntents": 2,
+  "amountMinorPerOperation": 100,
+  "currency": "gbp",
+  "livemode": false,
+  "noPaidLlm": true,
+  "baseline": "agents@0.28.1 / pi-durable@1.3.0 / wrangler@4.151.1",
+  "completedBaselineCommit": "cb6a9ece7973955f2d79cd84fc3553aa98d4521a",
+  "operations": [
+    {
+      "scenario": "reconciliation-failure",
+      "operationId": "lab-20261207-f-882f3e43",
+      "agentUrl": "https://pi-recovery-261207-f-882f3e43-agent.woeinvests.workers.dev",
+      "agentName": "pi-recovery-261207-f-882f3e43-agent",
+      "gatewayName": "pi-recovery-261207-f-882f3e43-gateway",
+      "relayName": "pi-recovery-261207-f-882f3e43-relay",
+      "readFaultMode": "fail"
+    },
+    {
+      "scenario": "recovery-race",
+      "operationId": "lab-20261207-r-f715ab24",
+      "agentUrl": "https://pi-recovery-261207-r-f715ab24-agent.woeinvests.workers.dev",
+      "agentName": "pi-recovery-261207-r-f715ab24-agent",
+      "gatewayName": "pi-recovery-261207-r-f715ab24-gateway",
+      "relayName": "pi-recovery-261207-r-f715ab24-relay",
+      "readFaultMode": "hold"
+    }
+  ],
+  "supersededUnexecutedDraftSha256": "25e6100678d9d36969e6d24632330900c647423f6e885c5e724d5d17b2760b45"
+}

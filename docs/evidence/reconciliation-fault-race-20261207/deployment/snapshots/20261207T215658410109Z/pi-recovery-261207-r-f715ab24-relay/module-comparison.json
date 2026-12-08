@@ -1,0 +1,47 @@
+{
+  "entryModule": "stripe-response-loss-relay.js",
+  "entrySha256": "2959617d9764234c25e67971622aa31ff2a57cbb76b094f2fc23796a891e3439",
+  "runtimeModuleSha256": {
+    "stripe-response-loss-relay.js": "2959617d9764234c25e67971622aa31ff2a57cbb76b094f2fc23796a891e3439"
+  },
+  "runtimeModulesByteIdentical": true,
+  "sourcemapNote": "Wrangler may remap debug sourcemaps during upload; their byte hashes are retained separately from exact runtime-code verification.",
+  "sourcemaps": [
+    {
+      "byteIdentical": false,
+      "changedFields": [
+        {
+          "field": "file",
+          "local": null,
+          "localValueSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "uploaded": "stripe-response-loss-relay.js",
+          "uploadedValueSha256": "f6a6833954c0a0d8181fa4bd214a1c03522fb29df7a00cad509b47d428aea42b"
+        },
+        {
+          "field": "sources",
+          "local": [
+            "../../../src/stripe-response-loss-relay.ts"
+          ],
+          "localValueSha256": "085a0a52f0bdebfd047b628092a54514841f217a03963b8f91b4c059f1fc0846",
+          "uploaded": [
+            "src/stripe-response-loss-relay.ts"
+          ],
+          "uploadedValueSha256": "2f1ebc9e69c9525d9111355c9e432b92172a12779bd1f7fd9a30870db16c04d5"
+        }
+      ],
+      "localBytes": 33596,
+      "localSha256": "b89664bbc529239b1d67cbcf52dfad8f033b44514842d0ff96b55fc783d139ff",
+      "localSourcesContentSha256": [
+        "d6b2abdb00d6150eba033582508aff39694d10423045914cfb9613fc8b70b97a"
+      ],
+      "module": "stripe-response-loss-relay.js.map",
+      "runtimeByteEquivalence": false,
+      "sourcesContentIdentityMatch": true,
+      "uploadedBytes": 34170,
+      "uploadedSha256": "d4d3d20af505677871f6b8fddc323dd3b3db4c40ed8ded6db62a7816a120d974",
+      "uploadedSourcesContentSha256": [
+        "d6b2abdb00d6150eba033582508aff39694d10423045914cfb9613fc8b70b97a"
+      ]
+    }
+  ]
+}

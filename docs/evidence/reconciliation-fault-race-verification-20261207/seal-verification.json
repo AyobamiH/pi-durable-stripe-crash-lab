@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "scope": "Offline retained-record consistency; no live provider authentication",
+  "runtimeSourceCommit": "71f3ecc18e3c0b70335d6be31024c655b4e0f815",
+  "runtimeSourceTree": "c121d8cfaa82016b49d01a445e9d535f667186ac",
+  "verificationSourceCommit": "addde01897a654702b762d9c4a04a1c5c6283b4f",
+  "verificationSourceTree": "f5338a6e00a0238aa1b9626ce6efec83912ad5e0",
+  "verificationScriptSha256": "f655780fb7fb4fee534fca59897c09cb314bcf892c0eaf9acd03eb7b3adb0c41",
+  "verificationScriptMatchesHead": true,
+  "originalBuildVerifierSha256": "b7bf762ba2432c1b6cc943082cb5e4c1cbdcbe75fedb6a4e27f947f52be00d1a",
+  "verifierChangedSinceRuntimeBuild": true,
+  "currentSourceComparisonException": {
+    "path": "scripts/verify-reconciliation-fault-race.mjs",
+    "reason": "Offline verifier correction; all manifest hashes remain checked against the original runtime commit, and every other current source file must match it."
+  },
+  "operations": 2,
+  "observations": 176,
+  "httpExchanges": 80,
+  "runtimeWorkers": 6,
+  "cleanupGet404": 6,
+  "deliveryVerified": false,
+  "preRunSnapshot": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/snapshot.json",
+  "postRunSnapshot": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/snapshot.json",
+  "clockRegressions": [
+    {
+      "scenario": "reconciliation-failure",
+      "sequence": 25,
+      "deltaMs": -683
+    }
+  ],
+  "retainedUnsuccessfulSnapshots": [],
+  "sourceMapsExcludedFromRuntimeByteIdentity": true,
+  "manifestFiles": 119,
+  "manifestSha256": "b44f922bb30a91f4db8ccc76b908c94bcf062af57a92e9356272d35f080c18f3",
+  "sealed": true,
+  "negativeControls": 9
+}

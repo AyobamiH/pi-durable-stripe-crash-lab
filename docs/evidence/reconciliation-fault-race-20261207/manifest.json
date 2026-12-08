@@ -1,0 +1,618 @@
+{
+  "schema": 1,
+  "sealedAt": "2026-12-07T22:00:53.351Z",
+  "runtimeSourceCommit": "71f3ecc18e3c0b70335d6be31024c655b4e0f815",
+  "runtimeSourceTree": "c121d8cfaa82016b49d01a445e9d535f667186ac",
+  "planSha256": "43d664ea32fe9ea2ba03c57d5b585f327282135eb138509f945520e28c072b26",
+  "scope": "Complete retained archive with exact source, admissions, tools, provider reads, transcripts and cleanup",
+  "deliveryVerified": false,
+  "verificationAtSeal": {
+    "verificationSourceCommit": "addde01897a654702b762d9c4a04a1c5c6283b4f",
+    "verificationSourceTree": "f5338a6e00a0238aa1b9626ce6efec83912ad5e0",
+    "verificationScriptSha256": "f655780fb7fb4fee534fca59897c09cb314bcf892c0eaf9acd03eb7b3adb0c41",
+    "verificationScriptMatchesHead": true,
+    "originalBuildVerifierSha256": "b7bf762ba2432c1b6cc943082cb5e4c1cbdcbe75fedb6a4e27f947f52be00d1a",
+    "verifierChangedSinceRuntimeBuild": true,
+    "currentSourceComparisonException": {
+      "path": "scripts/verify-reconciliation-fault-race.mjs",
+      "reason": "Offline verifier correction; all manifest hashes remain checked against the original runtime commit, and every other current source file must match it."
+    }
+  },
+  "files": [
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-agent/README.md",
+      "bytes": 136,
+      "sha256": "f40d166123bc78a81c2921486e4df093d16bdb07a059ce70680726fcf27e2d6a"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-agent/worker.js",
+      "bytes": 1187012,
+      "sha256": "90af6c34ed71ce06ee3d7bee1f563d231c0454d5fe4a05005dbdeeaf75ca11e1"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-agent/worker.js.map",
+      "bytes": 2555612,
+      "sha256": "e4526558211f57977caf62dfdf4d853e30aa3906886014bb566c929d16086302"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-gateway/README.md",
+      "bytes": 138,
+      "sha256": "a4d5b67cd922d889cb4ebcb6a83f71cf02b093ad93fdb4a3a5e36ae64d7ce50e"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-gateway/hosted-gateway.js",
+      "bytes": 16043,
+      "sha256": "6ebff333fe4c126a01b43da7cb6c5b840d7865c3b6a1a621c143b8c4486173e7"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-gateway/hosted-gateway.js.map",
+      "bytes": 28106,
+      "sha256": "b277fa7310e4be51b29ece4684e70a7c806c44e42e7161de2440f133d4c96651"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-relay/README.md",
+      "bytes": 136,
+      "sha256": "ec919be62feecf1f672b9433f52efca000e451b650c7c9e71ee6d55f1306d09b"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-relay/stripe-response-loss-relay.js",
+      "bytes": 18254,
+      "sha256": "2959617d9764234c25e67971622aa31ff2a57cbb76b094f2fc23796a891e3439"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-relay/stripe-response-loss-relay.js.map",
+      "bytes": 33605,
+      "sha256": "55d8c60c92d36d47ccbd06ba3896df4ab99cd14ded019ae65569c1a20ffb1298"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-agent/README.md",
+      "bytes": 136,
+      "sha256": "542b8de931192f9ca130553a9b9cf8ae1d90f894bdcdddae07f7db6c5daeaae7"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-agent/worker.js",
+      "bytes": 1187012,
+      "sha256": "90af6c34ed71ce06ee3d7bee1f563d231c0454d5fe4a05005dbdeeaf75ca11e1"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-agent/worker.js.map",
+      "bytes": 2555603,
+      "sha256": "f940538e00edbb5ead6f151831763022297a26c2bcdc0d966de9e548dca458d8"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-gateway/README.md",
+      "bytes": 138,
+      "sha256": "81b72251f30d775b89801d25ff4bcd27ab343112fbb9b6dd180d2f55c700b4c4"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-gateway/hosted-gateway.js",
+      "bytes": 16043,
+      "sha256": "6ebff333fe4c126a01b43da7cb6c5b840d7865c3b6a1a621c143b8c4486173e7"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-gateway/hosted-gateway.js.map",
+      "bytes": 28097,
+      "sha256": "0596c7abb06a9f11948e8d78541769e830265701ee2feaf6ec3488ec1c8528ac"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-relay/README.md",
+      "bytes": 136,
+      "sha256": "184c7a0017900d1e65dc4995f460266a78d23e6140d34e5370b77c8427b6c047"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-relay/stripe-response-loss-relay.js",
+      "bytes": 18254,
+      "sha256": "2959617d9764234c25e67971622aa31ff2a57cbb76b094f2fc23796a891e3439"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-relay/stripe-response-loss-relay.js.map",
+      "bytes": 33596,
+      "sha256": "b89664bbc529239b1d67cbcf52dfad8f033b44514842d0ff96b55fc783d139ff"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/build-manifest.json",
+      "bytes": 14467,
+      "sha256": "a7c370a87de874130d3e7fd02e63a0cd32080498d0da7b18ca979063853f2ed5"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/cleanup-20261207T215747654979Z.json",
+      "bytes": 28472,
+      "sha256": "d316664d84b4d288e0f74f503c53afa621b1894e5a56ebf25610f0b979ecc2d9"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/deployment-20261207T215514250235Z.json",
+      "bytes": 6927,
+      "sha256": "8cdfc23f6dee3b101c9fb0710621fa8628aa3232ab22dba0a6ac321b27e20996"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/reconciliation-failure-agent-deploy.log",
+      "bytes": 2090,
+      "sha256": "f377552ca1068a8d4be1d0b7bcb545591377cea0e7ac81c11ceea42398e21624"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/reconciliation-failure-gateway-deploy.log",
+      "bytes": 1759,
+      "sha256": "0a75af631a808c02997a62c1360fbe25e006e9b2c86bbd465b055be624ade851"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/reconciliation-failure-relay-deploy.log",
+      "bytes": 1637,
+      "sha256": "103254496acd1e30c75e48c02caea62d61fbe162ca2152577b5694d9b1396596"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/recovery-race-agent-deploy.log",
+      "bytes": 2091,
+      "sha256": "81c2d83036e869f8fd3e7783c04f1c661904778f0a5407c1bbd3fa34ee6495ad"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/recovery-race-gateway-deploy.log",
+      "bytes": 1759,
+      "sha256": "3d9e6aff67635412a35fc8bb8a3cf6144a214ae4cf8fab2cbd34311a93f5dc8d"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/recovery-race-relay-deploy.log",
+      "bytes": 1637,
+      "sha256": "2f2aba2512bd8a6ee15f5b5e2f0f34905047ce298a25445450dfd236b9ee7cc0"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-agent/content-response.json",
+      "bytes": 621,
+      "sha256": "36fbd687ba61259fb28cd18571e348b5b4d0b10c07ec306dddaceb272e40a45a"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-agent/content.multipart",
+      "bytes": 3770975,
+      "sha256": "832fb8f147210c453f787ecf3529335c7d212ac64d589b052712f36ab40e4844"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-agent/deployments-after.json",
+      "bytes": 1289,
+      "sha256": "272951e87616d5e8c66cabb5f32274fed65e5ad387bb159c027d5edc71f32074"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-agent/deployments.json",
+      "bytes": 1289,
+      "sha256": "42a341a7b4afeb2aa82706eea43f67c82319e35dda913f3e8b6c63b2a0d9ca61"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-agent/module-comparison.json",
+      "bytes": 239908,
+      "sha256": "7bf572894e1f39c6a01bcb67872a883fcf1b181c76da978027c7271fb75fa4aa"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-agent/settings.json",
+      "bytes": 2750,
+      "sha256": "c2361a8a7b652399f4e3be7cb8a6842e555a27f116fb394c6785fbd0614233fe"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-agent/version.json",
+      "bytes": 3801,
+      "sha256": "973fe013624d8635faa0358539f8112f10116504ebd8cfd857ba5c4932bf5408"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-gateway/content-response.json",
+      "bytes": 631,
+      "sha256": "d987a0927fa545d5e108ca95e34f2f6ca60f68eff36f9969553b3b0de8900b85"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-gateway/content.multipart",
+      "bytes": 45171,
+      "sha256": "4a1232a7ba6d3931be938761ef6cd975df991c79a4cf85747e67e11830360d42"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-gateway/deployments-after.json",
+      "bytes": 1291,
+      "sha256": "a26f1de5cd719a429b257c620c240c25d757744e8b926a3ea892bd41bfee9c85"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-gateway/deployments.json",
+      "bytes": 1291,
+      "sha256": "eed88951d28817d6932640d96de59a06a68fb48d25172a0652ca25ab60a03168"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-gateway/module-comparison.json",
+      "bytes": 2498,
+      "sha256": "af84335c2e1add1ea0657b2bd05663ddc91285ffaa547f25dd1a54a45e65f855"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-gateway/settings.json",
+      "bytes": 2508,
+      "sha256": "1b1f9cccd590919379fbb2cac80ad9ecdd354bbdc363042f248bcc1f3b044339"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-gateway/version.json",
+      "bytes": 3398,
+      "sha256": "7c76613c8685e802692af29807adadcf7605f8d1be3d44585990806e7ae07a4c"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-relay/content-response.json",
+      "bytes": 641,
+      "sha256": "6f36d356650c2caba9c88be7ef1b943e0b52b32ac7db67af633f136d9c88697e"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-relay/content.multipart",
+      "bytes": 52941,
+      "sha256": "3d4c21b9cb3ee1a8c0a54d4c0b97079d58bd0546862d4d4fbb432073d947576a"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-relay/deployments-after.json",
+      "bytes": 1289,
+      "sha256": "b80fbb7af0911a5d020a8a9857f203e9845fbcf32f7b325d3ca33396393fad81"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-relay/deployments.json",
+      "bytes": 1289,
+      "sha256": "173477b44c8ba5883e2fb08a192008e24c78fc5117b20a0032d7f1ec538129d3"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-relay/module-comparison.json",
+      "bytes": 2566,
+      "sha256": "9433559d7b0d410ea07fc31fc70ddbc9aa4db5369a00e6589b35bbc5acb66e88"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-relay/settings.json",
+      "bytes": 2331,
+      "sha256": "f04a2c2977bc8d6b80ef05fa2ce4485e7248208177e91f04e510a8d03315727e"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-f-882f3e43-relay/version.json",
+      "bytes": 3215,
+      "sha256": "4ffb6a5f94b768be29ad849b40eb66ac7ea1722e85025d505d2792253c000bbf"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-agent/content-response.json",
+      "bytes": 621,
+      "sha256": "3d9bda1506ef4bc4eb21bd3a26393b0dac630365b3c6f10316eb8bd6c8a47d9a"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-agent/content.multipart",
+      "bytes": 3770975,
+      "sha256": "ae39318105c7da48c74963f730078aeb16417a48991c804f4877040bcb54b500"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-agent/deployments-after.json",
+      "bytes": 1289,
+      "sha256": "83847ed195051f943ed26d1bbf5f9be7568fc27a20fb0479a2e324f52fcd69d1"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-agent/deployments.json",
+      "bytes": 1289,
+      "sha256": "fa07462fd9cd8ff2970f4918de9bdd1448688b0ea1fe3332037aae2d00467b74"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-agent/module-comparison.json",
+      "bytes": 239274,
+      "sha256": "ac4b080f8347357d1a6ba537e0d952248fe10d816e78ff7d19cd942640ac234d"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-agent/settings.json",
+      "bytes": 2750,
+      "sha256": "ca2e7c074e0ae3b405bd213995ae83b5e6a5256069026a9bc28da3f86bebd4cf"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-agent/version.json",
+      "bytes": 3801,
+      "sha256": "8e7b417a37061df502b1c7cfa7defbc19549ef3d4112c7504d03aaf423588b33"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-gateway/content-response.json",
+      "bytes": 631,
+      "sha256": "a6bfea35f185342bb70fb8a3d7c54811e0cc15fc7e842464faaca6b8bfe86d98"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-gateway/content.multipart",
+      "bytes": 45171,
+      "sha256": "3662a461d001bf395ae801294fbf93bb47955ab6f51a2d61132683154545b096"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-gateway/deployments-after.json",
+      "bytes": 1291,
+      "sha256": "025147f64706353f00a92d0005192023e806c5ba8d8d8b38fc0ba9e62c82e6cd"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-gateway/deployments.json",
+      "bytes": 1291,
+      "sha256": "c59151e383f5621f9d718d2102317d962c2f0a78ee4ce18cd2005833b7ccfa99"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-gateway/module-comparison.json",
+      "bytes": 1860,
+      "sha256": "787cd233abed8ed76f84fd9075eb2340547a7e159db1c8e3a7fba537f2c5ec7f"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-gateway/settings.json",
+      "bytes": 2508,
+      "sha256": "05e3ce161c1633529414d9a1cfddcd857a631889aad2480d6913bc6a0b23c2a3"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-gateway/version.json",
+      "bytes": 3398,
+      "sha256": "f52abd080146306e93d672ea057ab7d9b6db241dc239b16a9ff049800afc95a5"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-relay/content-response.json",
+      "bytes": 641,
+      "sha256": "353b9731961be8372a4fd066173b33afafba75bc39cfaf342f006c809deafb08"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-relay/content.multipart",
+      "bytes": 52941,
+      "sha256": "50a2f4ec7965ef72029166a8143388ee7afc13b48b02df0c795da690af9a5a18"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-relay/deployments-after.json",
+      "bytes": 1289,
+      "sha256": "c631b823e65a3d2af0024cf6bec7ced5e5a7ed724522f0ac1d4d5fa06dd3445f"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-relay/deployments.json",
+      "bytes": 1289,
+      "sha256": "1539026dd9aa736b1a6d728f86cfb471e4b0e4209a3486bff32341f626354910"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-relay/module-comparison.json",
+      "bytes": 1932,
+      "sha256": "c02629da5308e6f795cdde16c2c28dd351bf278ff03ee7e7cc81252ed7ded63d"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-relay/settings.json",
+      "bytes": 2331,
+      "sha256": "f1973fdbeaf8d022b55f02e439144655177ecd5886ca42f16515bfa2ebeaaeec"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/pi-recovery-261207-r-f715ab24-relay/version.json",
+      "bytes": 3215,
+      "sha256": "f1fccac010051e9fa7635a1cd118e83e9aa220473217f641c0270fb2a5d2ae82"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/snapshot.json",
+      "bytes": 512318,
+      "sha256": "131bfdccebe2c1643a4e7ebe16e5a8326b4e0f8b714a3c76449702ed7ad87fbe"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-agent/content-response.json",
+      "bytes": 621,
+      "sha256": "1d686048e38dbcdf06413ad1e650ba86e95c330011fcf2f9456711b058384f62"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-agent/content.multipart",
+      "bytes": 3770975,
+      "sha256": "fd3e1a0b0a792fe75f97f482e0db5d5640d81fc47a5230568805b9b34202311f"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-agent/deployments-after.json",
+      "bytes": 1289,
+      "sha256": "359aa85dc296defdd4045244196b888beb878a0d362d7e0ebba647fb99317d4d"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-agent/deployments.json",
+      "bytes": 1289,
+      "sha256": "fb85a880e5f449f4487ead784110fa192b78680362c7dd4099bc5145e6ca22df"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-agent/module-comparison.json",
+      "bytes": 239908,
+      "sha256": "7bf572894e1f39c6a01bcb67872a883fcf1b181c76da978027c7271fb75fa4aa"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-agent/settings.json",
+      "bytes": 2750,
+      "sha256": "98e72375236c533dde6be20766b81a0dfcda5d4c03d3bfb4f7eb1e8ba0cdcc58"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-agent/version.json",
+      "bytes": 3801,
+      "sha256": "6af5c0e6bb939b72685e2e158fb29b3aadef2f87cb6380893b4c3a0bef0c1e55"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-gateway/content-response.json",
+      "bytes": 631,
+      "sha256": "d63dd00aaf1a2a461d29fa4d84d0ad1bc74e0b6c55877db219679f18fd213f0a"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-gateway/content.multipart",
+      "bytes": 45171,
+      "sha256": "12a40a54cb9d86f494778eb774f22139706d19e4d06461b43040455a642acb00"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-gateway/deployments-after.json",
+      "bytes": 1291,
+      "sha256": "b2613442ecebfb8df94bc536269318e278bf1ff24970a279ad2585cac9047b93"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-gateway/deployments.json",
+      "bytes": 1291,
+      "sha256": "f33d339ff525b181562de01c6820789a84715db40c99ac42f4a0a69539a59645"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-gateway/module-comparison.json",
+      "bytes": 2498,
+      "sha256": "af84335c2e1add1ea0657b2bd05663ddc91285ffaa547f25dd1a54a45e65f855"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-gateway/settings.json",
+      "bytes": 2508,
+      "sha256": "f09c99c7d474370aa1ecdc319a59244d1149497bc2d5c1e09636c250430b2679"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-gateway/version.json",
+      "bytes": 3398,
+      "sha256": "148bfcb72299af1bc639f6de8892c5fd1a997ba8e9bda888c16cdca4f91c9580"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-relay/content-response.json",
+      "bytes": 641,
+      "sha256": "8719d029a7546b39620d271e6f10589095f4beaed5f627bf4e852f2e4b618dcd"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-relay/content.multipart",
+      "bytes": 52941,
+      "sha256": "dc2c7efb53aa5068bea4cc6e3b4b327a8db3eb16372a2e8795088101f486328b"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-relay/deployments-after.json",
+      "bytes": 1289,
+      "sha256": "cfe824711545264b572eeba0e675ec1e3fe901878c83e1ff22094ad04cf9f326"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-relay/deployments.json",
+      "bytes": 1289,
+      "sha256": "4cbe1e197e7126ca0f70df108ad5807ff3190042506850379c77dd65bb51733e"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-relay/module-comparison.json",
+      "bytes": 2566,
+      "sha256": "9433559d7b0d410ea07fc31fc70ddbc9aa4db5369a00e6589b35bbc5acb66e88"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-relay/settings.json",
+      "bytes": 2331,
+      "sha256": "c56af8b30dd5bca4425b1f9a5bd4608ce952d808ca68374c7cfa3c51db5f5d9d"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-f-882f3e43-relay/version.json",
+      "bytes": 3215,
+      "sha256": "09f12a4daf5a234c730733f919ab237784968adb84843dd1d65a029a8081a40b"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-agent/content-response.json",
+      "bytes": 621,
+      "sha256": "5ad65f0daab66c2f14d92510f4626fe1baeb55ce34d3831c17736a8542a715cf"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-agent/content.multipart",
+      "bytes": 3770975,
+      "sha256": "c0ed2b3a4850229225b5c5fa105c3d033eb87edbb455715e7f638731b91d385e"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-agent/deployments-after.json",
+      "bytes": 1289,
+      "sha256": "b67dfa1f5ed4a8bf07672c66c21ef9ab04f23476bac5edf3c95a9ebc0891c770"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-agent/deployments.json",
+      "bytes": 1289,
+      "sha256": "1ed6204a5077edb53f4d5f53a67d0096ddaf703fa751b113af329ba66f0354e6"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-agent/module-comparison.json",
+      "bytes": 239274,
+      "sha256": "ac4b080f8347357d1a6ba537e0d952248fe10d816e78ff7d19cd942640ac234d"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-agent/settings.json",
+      "bytes": 2750,
+      "sha256": "138abaf5c57fb5507d656fc1c14ee7ff09753117761bae8f93f8eea4259709a2"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-agent/version.json",
+      "bytes": 3801,
+      "sha256": "9c2e37634290aa84ef4ca996d1315bb734c1b53c8d98a4862da8dcc941ebbec3"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-gateway/content-response.json",
+      "bytes": 631,
+      "sha256": "721a9f781d106dd95f12746528876627e1bf758eebca508131ba5c24e62fc2f9"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-gateway/content.multipart",
+      "bytes": 45171,
+      "sha256": "6a4f7eae65ca1e222262367066ce603da58d49bb21d7e75892f8f38310ecd4ee"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-gateway/deployments-after.json",
+      "bytes": 1291,
+      "sha256": "f26a69333d13b08b08041f1e649ea84fe4f7b6c8218ca0844cbec5513a4c837a"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-gateway/deployments.json",
+      "bytes": 1291,
+      "sha256": "57cf481fe26c11db8f148519e34b854efea57de1deaee6e6d5e4bc58895bb73a"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-gateway/module-comparison.json",
+      "bytes": 1860,
+      "sha256": "787cd233abed8ed76f84fd9075eb2340547a7e159db1c8e3a7fba537f2c5ec7f"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-gateway/settings.json",
+      "bytes": 2508,
+      "sha256": "b21e17b8aa674fe141b2573c99bfa635ef8e29c425d6ddce166215d3707c17f5"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-gateway/version.json",
+      "bytes": 3398,
+      "sha256": "4c1c80b3631ab41af4399983c67b2eeeef70f20009f317538fb7345da5bca023"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-relay/content-response.json",
+      "bytes": 641,
+      "sha256": "49dfeca978c51e457c437025b6ba8668b279b463a468eae751346feab351cd37"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-relay/content.multipart",
+      "bytes": 52941,
+      "sha256": "5e534715e15cd7237fbdfd4563aeba3a69a8228b042ca364b9b5c81496442bde"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-relay/deployments-after.json",
+      "bytes": 1289,
+      "sha256": "5c99f39425c1b62b58067e59ffc2579ce56ebceafd165bb2b9901526eafde34b"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-relay/deployments.json",
+      "bytes": 1289,
+      "sha256": "e3650262a6df7adbcfe78331f78b8963cf1853b58c71db0ad78ec6e95421442f"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-relay/module-comparison.json",
+      "bytes": 1932,
+      "sha256": "c02629da5308e6f795cdde16c2c28dd351bf278ff03ee7e7cc81252ed7ded63d"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-relay/settings.json",
+      "bytes": 2331,
+      "sha256": "8f67e421e257432b0c171a1a6a395c55181386281880d19acb4192dea14c62c4"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/pi-recovery-261207-r-f715ab24-relay/version.json",
+      "bytes": 3215,
+      "sha256": "8d0bcc504b45a027c81eb2955f7fb6fff169078c1dfcd9844020d49e676f0efd"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/snapshot.json",
+      "bytes": 512318,
+      "sha256": "00a780633d3605d31da02e0b885eefa18de6484752f7cbb85c675bfe1b45cedb"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/reconciliation-failure/observations.jsonl",
+      "bytes": 75221,
+      "sha256": "842a6bab1bd516abe8041d0c6db4f32fd38cc53d5626ccd9edbf41d042c9c8f9"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/reconciliation-failure/result.json",
+      "bytes": 56321,
+      "sha256": "078f70ab0cf780ece414c14f90f7ba206c4460e8205fe90f7a8595c00e4d9e68"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/recovery-race/observations.jsonl",
+      "bytes": 112750,
+      "sha256": "9442b19eeb806b31bf824964ff4c4142b14a1bfa9956421dec45c2e7c97e5bad"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/recovery-race/result.json",
+      "bytes": 91853,
+      "sha256": "3068e8f4df322b4d4bbef4e6179fa72b3927abbeff29a5362648bd20f9bb8460"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/verification/initial-verification-failure.json",
+      "bytes": 1047,
+      "sha256": "ff6ea8b84bbb0556c9ce233409b7ab5f35ecdfa7ffdfd7468c2bb004d07c03a6"
+    },
+    {
+      "path": "docs/evidence/reconciliation-fault-race-20261207/verification/runtime-preflight.log",
+      "bytes": 10491,
+      "sha256": "09c79570c445bdc732888a501d5922f28a4ac431f56e6695ce0fd7ffd02635ae"
+    }
+  ]
+}

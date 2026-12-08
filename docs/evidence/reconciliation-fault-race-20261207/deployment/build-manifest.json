@@ -1,0 +1,283 @@
+{
+  "builtAt": "2026-12-07T21:54:01.908370+00:00",
+  "lockSha256": "a7649367a4eca3413e76360ce937fe1faa13bed2d9a861e12060ccad60a92482",
+  "planSha256": "43d664ea32fe9ea2ba03c57d5b585f327282135eb138509f945520e28c072b26",
+  "schema": 1,
+  "sourceCommit": "71f3ecc18e3c0b70335d6be31024c655b4e0f815",
+  "sourceFiles": [
+    {
+      "path": "src/worker.ts",
+      "sha256": "081c21c51236f7a947285e03e1b26244fc1425e1b7a12a5b471083c8887e3bc4"
+    },
+    {
+      "path": "src/hosted-gateway.ts",
+      "sha256": "9515811f6e7221a6849fd2707e5d3f8163ee5634bed22da206273f5739bbca84"
+    },
+    {
+      "path": "src/stripe-response-loss-relay.ts",
+      "sha256": "d6b2abdb00d6150eba033582508aff39694d10423045914cfb9613fc8b70b97a"
+    },
+    {
+      "path": "scripts/hosted-recovery-completion.mjs",
+      "sha256": "06c7b1ba532537533751d9b5b9c9b81a351265d29de17e1f9d1cf1570aac5af3"
+    },
+    {
+      "path": "scripts/manage-recovery-completion.py",
+      "sha256": "cd87314e2e1266d89cd5973495869da5c154744fce398ae8b189b9a36bf433fc"
+    },
+    {
+      "path": "scripts/recovery-acceptance.mjs",
+      "sha256": "a9cb3a0db3bb36546f35fc35eadbe5216b3a166edd13fe48aeaddc5cac59e465"
+    },
+    {
+      "path": "scripts/verify-reconciliation-fault-race.mjs",
+      "sha256": "b7bf762ba2432c1b6cc943082cb5e4c1cbdcbe75fedb6a4e27f947f52be00d1a"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8b7484579bfbc0e7bfb18d97a42892baf6f012d046e7fb1d667a018d79f75a02"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "a7649367a4eca3413e76360ce937fe1faa13bed2d9a861e12060ccad60a92482"
+    },
+    {
+      "path": "scripts/test-scope.mjs",
+      "sha256": "a8b4e5af0fea7ae7bd6e09d4f31544ba6abb626c8de68b11463ca8cb40f27872"
+    },
+    {
+      "path": "ops/run-local-exact-source-ci.sh",
+      "sha256": "7430443a637482dc19ac8abfa21c60b87a0ed06e49b7e63995241fdad7c8ff34"
+    },
+    {
+      "path": "experiments/reconciliation-fault-race-20261207/run-plan.json",
+      "sha256": "43d664ea32fe9ea2ba03c57d5b585f327282135eb138509f945520e28c072b26"
+    },
+    {
+      "path": "experiments/reconciliation-fault-race-20261207/reconciliation-failure-relay.jsonc",
+      "sha256": "5eecff189fe1a5db4c26ea96ac771b17f3d4d54e145b176d6982369aa9be6a15"
+    },
+    {
+      "path": "experiments/reconciliation-fault-race-20261207/reconciliation-failure-gateway.jsonc",
+      "sha256": "a05cd8ff2afb22fa0ccb1aa4d685d700c9685b358656dcb3a20436ef0b21a1a9"
+    },
+    {
+      "path": "experiments/reconciliation-fault-race-20261207/reconciliation-failure-agent.jsonc",
+      "sha256": "780c945cf3b1b14182921a69d344a795cd83b716474e817a10b2396a96ef0996"
+    },
+    {
+      "path": "experiments/reconciliation-fault-race-20261207/recovery-race-relay.jsonc",
+      "sha256": "844b3c0a7ebde6a23c28cdfc65bdb773e870580299b23570148f6d152b37d0d7"
+    },
+    {
+      "path": "experiments/reconciliation-fault-race-20261207/recovery-race-gateway.jsonc",
+      "sha256": "0c1300fe6f7a2f579058a31a7e6b8537a0074cbdb15dcc0cb752a6d7da401e49"
+    },
+    {
+      "path": "experiments/reconciliation-fault-race-20261207/recovery-race-agent.jsonc",
+      "sha256": "17ce009c67930a2372ac1ae65bf687c31774a1f6116e66ac75b94df2fb190c4e"
+    }
+  ],
+  "sourceTree": "c121d8cfaa82016b49d01a445e9d535f667186ac",
+  "workers": [
+    {
+      "configPath": "experiments/reconciliation-fault-race-20261207/reconciliation-failure-relay.jsonc",
+      "configSha256": "5eecff189fe1a5db4c26ea96ac771b17f3d4d54e145b176d6982369aa9be6a15",
+      "entryModule": "stripe-response-loss-relay.js",
+      "entryPath": ".evidence/reconciliation-fault-race-20261207/reconciliation-failure-relay/stripe-response-loss-relay.js",
+      "entrySha256": "2959617d9764234c25e67971622aa31ff2a57cbb76b094f2fc23796a891e3439",
+      "files": [
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-relay/README.md",
+          "bytes": 136,
+          "module": "README.md",
+          "path": ".evidence/reconciliation-fault-race-20261207/reconciliation-failure-relay/README.md",
+          "sha256": "ec919be62feecf1f672b9433f52efca000e451b650c7c9e71ee6d55f1306d09b"
+        },
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-relay/stripe-response-loss-relay.js",
+          "bytes": 18254,
+          "module": "stripe-response-loss-relay.js",
+          "path": ".evidence/reconciliation-fault-race-20261207/reconciliation-failure-relay/stripe-response-loss-relay.js",
+          "sha256": "2959617d9764234c25e67971622aa31ff2a57cbb76b094f2fc23796a891e3439"
+        },
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-relay/stripe-response-loss-relay.js.map",
+          "bytes": 33605,
+          "module": "stripe-response-loss-relay.js.map",
+          "path": ".evidence/reconciliation-fault-race-20261207/reconciliation-failure-relay/stripe-response-loss-relay.js.map",
+          "sha256": "55d8c60c92d36d47ccbd06ba3896df4ab99cd14ded019ae65569c1a20ffb1298"
+        }
+      ],
+      "kind": "relay",
+      "name": "pi-recovery-261207-f-882f3e43-relay",
+      "scenario": "reconciliation-failure"
+    },
+    {
+      "configPath": "experiments/reconciliation-fault-race-20261207/reconciliation-failure-gateway.jsonc",
+      "configSha256": "a05cd8ff2afb22fa0ccb1aa4d685d700c9685b358656dcb3a20436ef0b21a1a9",
+      "entryModule": "hosted-gateway.js",
+      "entryPath": ".evidence/reconciliation-fault-race-20261207/reconciliation-failure-gateway/hosted-gateway.js",
+      "entrySha256": "6ebff333fe4c126a01b43da7cb6c5b840d7865c3b6a1a621c143b8c4486173e7",
+      "files": [
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-gateway/README.md",
+          "bytes": 138,
+          "module": "README.md",
+          "path": ".evidence/reconciliation-fault-race-20261207/reconciliation-failure-gateway/README.md",
+          "sha256": "a4d5b67cd922d889cb4ebcb6a83f71cf02b093ad93fdb4a3a5e36ae64d7ce50e"
+        },
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-gateway/hosted-gateway.js",
+          "bytes": 16043,
+          "module": "hosted-gateway.js",
+          "path": ".evidence/reconciliation-fault-race-20261207/reconciliation-failure-gateway/hosted-gateway.js",
+          "sha256": "6ebff333fe4c126a01b43da7cb6c5b840d7865c3b6a1a621c143b8c4486173e7"
+        },
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-gateway/hosted-gateway.js.map",
+          "bytes": 28106,
+          "module": "hosted-gateway.js.map",
+          "path": ".evidence/reconciliation-fault-race-20261207/reconciliation-failure-gateway/hosted-gateway.js.map",
+          "sha256": "b277fa7310e4be51b29ece4684e70a7c806c44e42e7161de2440f133d4c96651"
+        }
+      ],
+      "kind": "gateway",
+      "name": "pi-recovery-261207-f-882f3e43-gateway",
+      "scenario": "reconciliation-failure"
+    },
+    {
+      "configPath": "experiments/reconciliation-fault-race-20261207/reconciliation-failure-agent.jsonc",
+      "configSha256": "780c945cf3b1b14182921a69d344a795cd83b716474e817a10b2396a96ef0996",
+      "entryModule": "worker.js",
+      "entryPath": ".evidence/reconciliation-fault-race-20261207/reconciliation-failure-agent/worker.js",
+      "entrySha256": "90af6c34ed71ce06ee3d7bee1f563d231c0454d5fe4a05005dbdeeaf75ca11e1",
+      "files": [
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-agent/README.md",
+          "bytes": 136,
+          "module": "README.md",
+          "path": ".evidence/reconciliation-fault-race-20261207/reconciliation-failure-agent/README.md",
+          "sha256": "f40d166123bc78a81c2921486e4df093d16bdb07a059ce70680726fcf27e2d6a"
+        },
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-agent/worker.js",
+          "bytes": 1187012,
+          "module": "worker.js",
+          "path": ".evidence/reconciliation-fault-race-20261207/reconciliation-failure-agent/worker.js",
+          "sha256": "90af6c34ed71ce06ee3d7bee1f563d231c0454d5fe4a05005dbdeeaf75ca11e1"
+        },
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/reconciliation-failure-agent/worker.js.map",
+          "bytes": 2555612,
+          "module": "worker.js.map",
+          "path": ".evidence/reconciliation-fault-race-20261207/reconciliation-failure-agent/worker.js.map",
+          "sha256": "e4526558211f57977caf62dfdf4d853e30aa3906886014bb566c929d16086302"
+        }
+      ],
+      "kind": "agent",
+      "name": "pi-recovery-261207-f-882f3e43-agent",
+      "scenario": "reconciliation-failure"
+    },
+    {
+      "configPath": "experiments/reconciliation-fault-race-20261207/recovery-race-relay.jsonc",
+      "configSha256": "844b3c0a7ebde6a23c28cdfc65bdb773e870580299b23570148f6d152b37d0d7",
+      "entryModule": "stripe-response-loss-relay.js",
+      "entryPath": ".evidence/reconciliation-fault-race-20261207/recovery-race-relay/stripe-response-loss-relay.js",
+      "entrySha256": "2959617d9764234c25e67971622aa31ff2a57cbb76b094f2fc23796a891e3439",
+      "files": [
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-relay/README.md",
+          "bytes": 136,
+          "module": "README.md",
+          "path": ".evidence/reconciliation-fault-race-20261207/recovery-race-relay/README.md",
+          "sha256": "184c7a0017900d1e65dc4995f460266a78d23e6140d34e5370b77c8427b6c047"
+        },
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-relay/stripe-response-loss-relay.js",
+          "bytes": 18254,
+          "module": "stripe-response-loss-relay.js",
+          "path": ".evidence/reconciliation-fault-race-20261207/recovery-race-relay/stripe-response-loss-relay.js",
+          "sha256": "2959617d9764234c25e67971622aa31ff2a57cbb76b094f2fc23796a891e3439"
+        },
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-relay/stripe-response-loss-relay.js.map",
+          "bytes": 33596,
+          "module": "stripe-response-loss-relay.js.map",
+          "path": ".evidence/reconciliation-fault-race-20261207/recovery-race-relay/stripe-response-loss-relay.js.map",
+          "sha256": "b89664bbc529239b1d67cbcf52dfad8f033b44514842d0ff96b55fc783d139ff"
+        }
+      ],
+      "kind": "relay",
+      "name": "pi-recovery-261207-r-f715ab24-relay",
+      "scenario": "recovery-race"
+    },
+    {
+      "configPath": "experiments/reconciliation-fault-race-20261207/recovery-race-gateway.jsonc",
+      "configSha256": "0c1300fe6f7a2f579058a31a7e6b8537a0074cbdb15dcc0cb752a6d7da401e49",
+      "entryModule": "hosted-gateway.js",
+      "entryPath": ".evidence/reconciliation-fault-race-20261207/recovery-race-gateway/hosted-gateway.js",
+      "entrySha256": "6ebff333fe4c126a01b43da7cb6c5b840d7865c3b6a1a621c143b8c4486173e7",
+      "files": [
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-gateway/README.md",
+          "bytes": 138,
+          "module": "README.md",
+          "path": ".evidence/reconciliation-fault-race-20261207/recovery-race-gateway/README.md",
+          "sha256": "81b72251f30d775b89801d25ff4bcd27ab343112fbb9b6dd180d2f55c700b4c4"
+        },
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-gateway/hosted-gateway.js",
+          "bytes": 16043,
+          "module": "hosted-gateway.js",
+          "path": ".evidence/reconciliation-fault-race-20261207/recovery-race-gateway/hosted-gateway.js",
+          "sha256": "6ebff333fe4c126a01b43da7cb6c5b840d7865c3b6a1a621c143b8c4486173e7"
+        },
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-gateway/hosted-gateway.js.map",
+          "bytes": 28097,
+          "module": "hosted-gateway.js.map",
+          "path": ".evidence/reconciliation-fault-race-20261207/recovery-race-gateway/hosted-gateway.js.map",
+          "sha256": "0596c7abb06a9f11948e8d78541769e830265701ee2feaf6ec3488ec1c8528ac"
+        }
+      ],
+      "kind": "gateway",
+      "name": "pi-recovery-261207-r-f715ab24-gateway",
+      "scenario": "recovery-race"
+    },
+    {
+      "configPath": "experiments/reconciliation-fault-race-20261207/recovery-race-agent.jsonc",
+      "configSha256": "17ce009c67930a2372ac1ae65bf687c31774a1f6116e66ac75b94df2fb190c4e",
+      "entryModule": "worker.js",
+      "entryPath": ".evidence/reconciliation-fault-race-20261207/recovery-race-agent/worker.js",
+      "entrySha256": "90af6c34ed71ce06ee3d7bee1f563d231c0454d5fe4a05005dbdeeaf75ca11e1",
+      "files": [
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-agent/README.md",
+          "bytes": 136,
+          "module": "README.md",
+          "path": ".evidence/reconciliation-fault-race-20261207/recovery-race-agent/README.md",
+          "sha256": "542b8de931192f9ca130553a9b9cf8ae1d90f894bdcdddae07f7db6c5daeaae7"
+        },
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-agent/worker.js",
+          "bytes": 1187012,
+          "module": "worker.js",
+          "path": ".evidence/reconciliation-fault-race-20261207/recovery-race-agent/worker.js",
+          "sha256": "90af6c34ed71ce06ee3d7bee1f563d231c0454d5fe4a05005dbdeeaf75ca11e1"
+        },
+        {
+          "archivePath": "docs/evidence/reconciliation-fault-race-20261207/deployment/artifacts/recovery-race-agent/worker.js.map",
+          "bytes": 2555603,
+          "module": "worker.js.map",
+          "path": ".evidence/reconciliation-fault-race-20261207/recovery-race-agent/worker.js.map",
+          "sha256": "f940538e00edbb5ead6f151831763022297a26c2bcdc0d966de9e548dca458d8"
+        }
+      ],
+      "kind": "agent",
+      "name": "pi-recovery-261207-r-f715ab24-agent",
+      "scenario": "recovery-race"
+    }
+  ],
+  "wranglerVersion": "4.151.1"
+}

@@ -1,0 +1,42 @@
+{
+  "account_id": "6ddcbcb8474f1a7e460b2f0aabec0e2f",
+  "compatibility_date": "2026-10-22",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "version_metadata": {
+    "binding": "CF_VERSION_METADATA"
+  },
+  "name": "pi-recovery-261207-r-f715ab24-relay",
+  "main": "../../src/stripe-response-loss-relay.ts",
+  "workers_dev": false,
+  "vars": {
+    "LAB_OPERATION_ID": "lab-20261207-r-f715ab24",
+    "LAB_RECOVERY_COMPLETION": "true",
+    "LAB_SCENARIO": "response-loss",
+    "LAB_EFFECT_EXPIRES_AT": "2026-12-08T00:49:56.165868+00:00",
+    "LAB_RECONCILE_FROM": "1796640594",
+    "STRIPE_API_VERSION": "2026-11-18.endive",
+    "LAB_RECONCILIATION_READ_FAULT": "hold"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "RESPONSE_LOSS_WITNESS",
+        "class_name": "ResponseLossWitness"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "ResponseLossWitness"
+      ]
+    }
+  ]
+}

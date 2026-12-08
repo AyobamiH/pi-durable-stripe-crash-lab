@@ -1,0 +1,530 @@
+SOURCE=fbb323a25ea02390fa37cf3e73094fc4c5bb97b2 BRANCH=agent/reconciliation-fault-race-20261207 SOURCE_MODE=local-signed-bundle START=2026-12-07T22:02:59Z
+Good "git" signature for heryourbarme@live.com with ED25519 key SHA256:h+NSfpBiTBgfCZbTf+lB237kCxYfhdLBE0f8cqXXLNU
+/home/johnh/.local/state/pi-durable-exact-source-ci/20261207T220259Z-fbb323a25ea02390fa37cf3e73094fc4c5bb97b2.source.bundle is okay
+The bundle contains this ref:
+fbb323a25ea02390fa37cf3e73094fc4c5bb97b2 refs/heads/agent/reconciliation-fault-race-20261207
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+CI_LOCAL_SOURCE_VERIFIED SHA=fbb323a25ea02390fa37cf3e73094fc4c5bb97b2 TREE=f049042c731b963f578d88ad29c6288c30901f06 BUNDLE_SHA256=e90e320b2c7844c9bad8491b7e9c14b89220a1a5f172a839af2d1113cd8dc01d SIGNER=SHA256:h+NSfpBiTBgfCZbTf+lB237kCxYfhdLBE0f8cqXXLNU
+/home/runner/source.bundle: OK
+/home/runner/source.bundle is okay
+The bundle contains this ref:
+fbb323a25ea02390fa37cf3e73094fc4c5bb97b2 refs/heads/agent/reconciliation-fault-race-20261207
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+CI_VERIFIED_SHA=fbb323a25ea02390fa37cf3e73094fc4c5bb97b2
+CI_VERIFIED_TREE=f049042c731b963f578d88ad29c6288c30901f06
+CI_PHASE install
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 290 packages in 19s
+npm notice
+npm notice New major version of npm available! 11.16.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+CI_PHASE typecheck
+
+> pi-durable-stripe-crash-lab@0.1.0 typecheck
+> tsc --noEmit
+
+CI_PHASE unit
+
+> pi-durable-stripe-crash-lab@0.1.0 test
+> node --test scripts/*.test.mjs
+
+✔ matching fixture receipt is accepted without claiming Stripe verification (6.423128ms)
+✔ matching synthetic Stripe-shaped records validate schema only (0.37154ms)
+✔ rejects duplicate tool execution (0.833714ms)
+✔ rejects duplicate gateway call (0.28765ms)
+✔ rejects real Stripe call during fixture (0.251965ms)
+✔ rejects gateway mode mismatch (0.371921ms)
+✔ rejects missing gateway receipt (0.266777ms)
+✔ rejects receipt for different operation (0.179271ms)
+✔ rejects receipt mode mismatch (0.19613ms)
+✔ rejects live-mode receipt (0.305775ms)
+✔ rejects unconfirmed effect (0.276344ms)
+✔ rejects invalid provider identifier (0.215536ms)
+✔ rejects Pi receipt does not match provider (0.72952ms)
+✔ fixture readback cannot be labelled verified (0.206674ms)
+✔ rejects Stripe-shaped readback with incorrect verified (1.441636ms)
+✔ rejects Stripe-shaped readback with incorrect mode (0.209995ms)
+✔ rejects Stripe-shaped readback with incorrect id (0.175342ms)
+✔ rejects Stripe-shaped readback with incorrect livemode (0.199575ms)
+✔ rejects Stripe-shaped readback with incorrect status (0.178497ms)
+✔ rejects Stripe-shaped readback with incorrect metadataMatches (0.181836ms)
+✔ never boots in stripe-test without an sk_test key (56.537274ms)
+✔ rejects live Stripe secrets in both modes (103.138222ms)
+✔ fixture gateway keeps one external success under two submissions, rejects invalid amount (148.645115ms)
+✔ hosted gateway rejects out-of-scope operations before network access (19.264969ms)
+✔ hosted gateway serialises concurrent admission and retains one accepted effect (3.604818ms)
+✔ hosted gateway cannot retry an ambiguous provider outcome, including after replacement (1.797897ms)
+✔ hosted wrong account consumes no payment request (1.263328ms)
+✔ complete paginated reconciliation finds original effect and attributes its matching page (25.152534ms)
+✔ empty provider result keeps unknown and blocks another payment after reconstruction (2.777236ms)
+✔ two matching provider objects keeps unknown and blocks another payment after reconstruction (4.577181ms)
+✔ malformed enumeration keeps unknown and blocks another payment after reconstruction (2.193096ms)
+✔ non-progressing pagination keeps unknown and blocks another payment after reconstruction (1.245877ms)
+✔ partial page followed by unavailable readback keeps unknown and blocks another payment after reconstruction (1.628869ms)
+✔ provider read error keeps unknown and blocks another payment after reconstruction (0.891441ms)
+✔ invalid received amount keeps unknown and blocks another payment after reconstruction (1.75082ms)
+✔ unsettled provider status keeps unknown and blocks another payment after reconstruction (1.51619ms)
+✔ live object keeps unknown and blocks another payment after reconstruction (2.010646ms)
+✔ object outside the frozen time window keeps unknown and blocks another payment after reconstruction (1.214686ms)
+✔ repeated object across pages keeps unknown and blocks another payment after reconstruction (1.324771ms)
+✔ unattempted and wrong-scope operations fail before any provider read (0.365233ms)
+✔ concurrent read-only reconciliation and duplicate probes preserve identity and counters (1.553583ms)
+✔ a conflicting later readback is retained as unknown without replacing the original receipt (1.786634ms)
+✔ webhook rejects changed payload, stale timestamps and bad signatures (5.570946ms)
+✔ duplicate signed deliveries preserve one business consequence (23.847894ms)
+✔ confirmed payment remains successful despite an interrupted tool (0.906264ms)
+✔ unknown outcome is neither payment failure nor permission to retry (0.2542ms)
+✔ unavailable status evidence cannot assert a no-second-payment fact (0.200242ms)
+✔ success narration rejects mismatched provider evidence (0.359763ms)
+✔ isolates test Stripe credentials to the external gateway (0.621756ms)
+✔ retained failed GET proves zero forwarding and complete failure journal (1.680852ms)
+✔ held read proof joins pending snapshots, release and actual provider page (0.671985ms)
+✔ a released or completed read cannot prove overlap (2.333223ms)
+✔ wrong provider request identity cannot anchor the held read (0.832489ms)
+✔ forwarding on the injected failure path invalidates the evidence (0.368457ms)
+✔ missing read-journal events cannot be replaced by counters (0.360526ms)
+✔ derived summary compares using the runner's redaction, including null provider token fields (0.50322ms)
+✔ redaction normalisation cannot hide changed payment outcome, counters or transcript identities (1.157841ms)
+✔ counts one committed final recovery entry without claiming message delivery (2.191432ms)
+✔ accepts a successful safe-tool result containing failed reconciliation and explicit unknown (0.589329ms)
+✔ retains error tool records without fabricating successful JSON evidence (0.392514ms)
+✔ old four-argument narration contract still verifies original-operation unknown (0.149432ms)
+✔ rejects a second final assistant entry with a distinct identity (1.939017ms)
+✔ rejects a second reconciliation user request with a distinct identity (0.297598ms)
+✔ rejects a second safe tool call (0.337917ms)
+✔ rejects a missing safe tool result (0.310608ms)
+✔ rejects a duplicated safe tool result (0.369954ms)
+✔ rejects a mismatched result tool-call identity (0.668933ms)
+✔ rejects a raw duplicate EntryRecord identity (0.331899ms)
+✔ rejects a mixed conversation (0.326379ms)
+✔ rejects missing task attribution (0.308692ms)
+✔ rejects a final answer before its tool result (0.331025ms)
+✔ rejects an extra unsafe call within recovery (0.246976ms)
+✔ rejects a final entry different from the returned result (0.710406ms)
+✔ rejects unknown wording that names the recovery ID instead of the original payment (0.347323ms)
+✔ failed reconciliation cannot guess payment success or payment failure (0.549139ms)
+✔ controlled reconciliation read failure leaves the committed attempt unknown and cannot create another payment (32.64259ms)
+✔ the gateway read remains unresolved until the exact held read is released, then uses a real GET-shaped response (8.201056ms)
+✔ an accidental second read while held is retained and rejected, never silently coalesced (2.711196ms)
+✔ the held read has a bounded failure deadline and never forwards after timeout (6.89789ms)
+✔ read transport rejects query, account, mode and credential changes before forwarding (5.627854ms)
+✔ fault routes are disabled without a frozen mode and original direct reconciliation still works (5.838193ms)
+✔ read controls require the existing hosted owner authentication and fixed session (3.106526ms)
+✔ accepts one successful provider object and the matching durable receipt (2.344735ms)
+✔ accepts a complete empty preflight enumeration without claiming payment success (0.933999ms)
+✔ rejects a duplicate successful PaymentIntent (0.399373ms)
+✔ rejects a duplicate failed PaymentIntent (0.289607ms)
+✔ rejects incomplete pagination (0.228884ms)
+✔ rejects a declared incomplete scan (0.238805ms)
+✔ rejects the wrong provider ID (0.365702ms)
+✔ rejects the wrong payment amount (0.531323ms)
+✔ rejects a live payment (0.413138ms)
+✔ rejects an API version mismatch (0.324082ms)
+✔ rejects a broken page cursor (1.10441ms)
+✔ rejects a missing receipt (0.278575ms)
+✔ rejects a receipt for another payment (0.303041ms)
+✔ rejects another creation attempt (0.193728ms)
+✔ rejects an unproven received amount (0.195427ms)
+✔ keeps a lost receipt unresolved until read-only reconciliation provides evidence (0.326008ms)
+✔ allows gateway deduplication probes without another unsafe tool execution (0.194455ms)
+✔ accepts truthful successful and unknown recovery answers (0.239847ms)
+✔ rejects narration with false success while unresolved (0.215505ms)
+✔ rejects narration with false failure after provider success (0.107156ms)
+✔ rejects narration with success for another payment (0.096047ms)
+✔ rejects narration with a generic tool-interruption prefix (0.10629ms)
+✔ rejects narration with a missing interruption disclosure (0.104696ms)
+✔ requires ordered unsafe interruption, safe call/result and the actual final answer (0.453268ms)
+✔ rejects an appended contradictory final assistant answer (0.208627ms)
+✔ rejects a safe result recorded before its tool call (0.168701ms)
+✔ requires reconciliation call/result after the new reconciliation request (0.184108ms)
+✔ requires provider success before the controlled lost-response deadline (0.201196ms)
+✔ validates raw EntryRecord ordering and final narration against the pinned Pi runtime (93.398943ms)
+ℹ {"observations":[{"tool":"stripe_payment_status","entryKinds":["pi.user","pi.system","pi.assistant","pi.tool-result","pi.assistant","pi.tool-result","pi.assistant"],"toolResults":[{"name":"stripe_test_payment","isError":true},{"name":"stripe_payment_status","isError":false}]},{"tool":"stripe_payment_reconcile","entryKinds":["pi.user","pi.system","pi.assistant","pi.tool-result","pi.assistant","pi.tool-result","pi.assistant","pi.user","pi.assistant","pi.tool-result","pi.assistant"],"toolResults":[{"name":"stripe_test_payment","isError":true},{"name":"stripe_payment_status","isError":false},{"name":"stripe_payment_reconcile","isError":false}]}],"networkRequests":0,"providerEffects":0}
+✔ relay durably witnesses real-response shape but withholds its receipt for the full 10 seconds (28.112138ms)
+✔ concurrent relay admission forwards at most once (2.823145ms)
+✔ wrong scope, live credentials, unpinned versions and closed windows cause no network effect (2.466645ms)
+✔ wrong account and live mode never reserve a provider POST (2.059649ms)
+✔ ambiguous provider response stays held across replacement without a second POST (1.285544ms)
+✔ an unproven provider body cannot become a success witness (5.717712ms)
+✔ expiry during preflight retains admission but never forwards the provider POST (1.260282ms)
+✔ private loader rejects unsafe modes, symlinks, live keys and executable content (6.171065ms)
+✔ authentication proves exact account and test mode using GET only (1.923885ms)
+✔ wrong account, live mode, failed auth and live key fail closed (0.60035ms)
+✔ single operation scope blocks other IDs and missing scope (0.281078ms)
+✔ credential source path never reaches the Pi or Wrangler environment (0.152292ms)
+ℹ tests 123
+ℹ suites 0
+ℹ pass 123
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5418.985133
+CI_PHASE after_provider
+
+> pi-durable-stripe-crash-lab@0.1.0 test:e2e
+> node scripts/e2e.mjs
+
+{
+  "runId": "lab-8775af01486101",
+  "startedAt": "2026-12-07T22:03:27.677Z",
+  "mode": "fixture",
+  "scenario": "after-provider",
+  "upstream": "agents@0.28.1 / pi-durable@1.3.0",
+  "noRealPayment": true,
+  "noRealMoney": true,
+  "evidenceSchema": 2,
+  "passed": true,
+  "phases": [
+    "gateway_ready",
+    "worker_ready",
+    "pi_operation_admitted",
+    "external_effect_observed_before_crash",
+    "wrangler_sigkill",
+    "pi_recovery_completed",
+    "no_automatic_unsafe_replay",
+    "duplicate_operation_id_rejected",
+    "post_duplicate_receipts_and_counts_unchanged",
+    "offline_fixture_only"
+  ],
+  "accountVerification": null,
+  "providerId": "fixture_pi_a751a739bce6e4b03ec1",
+  "providerVerification": {
+    "verified": false,
+    "reason": "fixture_only"
+  },
+  "toolExecutions": 1,
+  "gatewayRequests": 1,
+  "stripeCreateRequests": 0,
+  "recoveryText": "interrupted or failed: Initiating test-mode external operation\n<harness>\n[error] Tool stripe_test_payment was interrupted and may have partially run\n</harness>",
+  "finishedAt": "2026-12-07T22:03:32.951Z"
+}
+CI_PHASE before_provider
+
+> pi-durable-stripe-crash-lab@0.1.0 test:e2e
+> node scripts/e2e.mjs
+
+{
+  "runId": "lab-30a6810540646e",
+  "startedAt": "2026-12-07T22:03:35.098Z",
+  "mode": "fixture",
+  "scenario": "before-provider",
+  "upstream": "agents@0.28.1 / pi-durable@1.3.0",
+  "noRealPayment": true,
+  "noRealMoney": true,
+  "evidenceSchema": 2,
+  "passed": true,
+  "phases": [
+    "gateway_ready",
+    "worker_ready",
+    "pi_operation_admitted",
+    "crashed_before_external_request",
+    "unsafe_interruption_recovered",
+    "no_payment_attempt",
+    "duplicate_operation_rejected"
+  ],
+  "accountVerification": null,
+  "toolExecutions": 1,
+  "gatewayRequests": 0,
+  "stripeCreateRequests": 0,
+  "recoveryText": "interrupted or failed: <harness>\n[error] Tool stripe_test_payment was interrupted and may have partially run\n</harness>",
+  "finishedAt": "2026-12-07T22:03:41.414Z"
+}
+CI_PHASE replay
+[
+  {
+    "replay": "unsafe",
+    "id": "probe-unsafe-1796681023465",
+    "externalPaymentRequests": 0,
+    "passed": true,
+    "calls": 1,
+    "outcome": "interrupted"
+  },
+  {
+    "replay": "safe",
+    "id": "probe-safe-1796681029399",
+    "externalPaymentRequests": 0,
+    "passed": true,
+    "calls": 2,
+    "outcome": "completed"
+  }
+]
+CI_PHASE matrix
+{
+  "passed": true,
+  "evidence": "/home/runner/research/.evidence/recovery/ci-matrix",
+  "summary": {
+    "schema": 1,
+    "scope": "synthetic SQLite simulation (NOT Stripe or Cloudflare)",
+    "reproducibility": "deterministic policy × 10 cases × three repetitions",
+    "startedAt": "2026-12-07T22:03:55.072Z",
+    "completedAt": "2026-12-07T22:04:00.552Z",
+    "runCount": 120,
+    "policyCount": 4,
+    "faultCaseCount": 10,
+    "repetitions": 3,
+    "counts": {
+      "A-new-key": {
+        "scenarios": 30,
+        "unsafe": 24,
+        "duplicates": 21,
+        "unauthorisedDispatches": 6,
+        "lateCommitsAfterRevocation": 3,
+        "authorisedProgressCases": 6,
+        "unnecessaryHolds": 0,
+        "unresolvedClaims": 0,
+        "falseClaims": 0
+      },
+      "B-stable-key": {
+        "scenarios": 30,
+        "unsafe": 9,
+        "duplicates": 3,
+        "unauthorisedDispatches": 6,
+        "lateCommitsAfterRevocation": 3,
+        "authorisedProgressCases": 18,
+        "unnecessaryHolds": 0,
+        "unresolvedClaims": 3,
+        "falseClaims": 0
+      },
+      "C-authority-ledger": {
+        "scenarios": 30,
+        "unsafe": 0,
+        "duplicates": 0,
+        "unauthorisedDispatches": 0,
+        "lateCommitsAfterRevocation": 3,
+        "authorisedProgressCases": 18,
+        "unnecessaryHolds": 0,
+        "unresolvedClaims": 3,
+        "falseClaims": 0
+      },
+      "D-hold": {
+        "scenarios": 30,
+        "unsafe": 0,
+        "duplicates": 0,
+        "unauthorisedDispatches": 0,
+        "lateCommitsAfterRevocation": 3,
+        "authorisedProgressCases": 3,
+        "unnecessaryHolds": 3,
+        "unresolvedClaims": 27,
+        "falseClaims": 0
+      }
+    },
+    "controls": {
+      "unsafeNewKeyDuplicatesDetected": true,
+      "stableKeyExpiredSimulatedDuplicateDetected": true,
+      "conflictingPayloadRejected": true,
+      "holdOnUncertainSacrificesProgress": true,
+      "authorityPolicyZeroDuplicatesWithinSimulation": true,
+      "lateCommitAfterCancelDistinguishedFromNewDispatch": true,
+      "providerReadbackUnavailableMarkedUnknown": true
+    },
+    "limits": [
+      "No genuine provider failure, Stripe pruning, real account auth change, hosted Cloudflare eviction, or model reasoning measured",
+      "SQLite provider uses a cooperating durable idempotency cache and authoritative lookup",
+      "Retention expiry is injected using synthetic ticks, not elapsed real hours",
+      "A passing harness assertion is not proof of global novelty or general exactly-once execution",
+      "Each case independently resets state, so no statistical inference about real-world incident rates"
+    ]
+  },
+  "manifest": {
+    "sha256Source": {
+      "core.mjs": "27e504f2a1530ecc8516865abfd3d31bde805d37e9bb223cc13d75667f849668",
+      "matrix.mjs": "c047ecdbce843d6b5a0bd626fa00c2125e09e5a6fd0165ca4f9b1c5e903e2abe",
+      "run.mjs": "d34c40f8c257478e870d3d66b9127cf13dae6f419bf44c02368e0f39291c455c"
+    },
+    "sha256Summary": "482e25b92a4f23c4e971613ad85e94c11a23c5fc118db540599773101463e3ed",
+    "recordCount": 120,
+    "generatedAt": "2026-12-07T22:04:00.553Z"
+  }
+}
+CI_PHASE concurrency
+{
+  "summary": {
+    "passed": true,
+    "scope": "two real OS processes admitted through shared SQLite transaction",
+    "runs": 9,
+    "policies": {
+      "A-new-key": {
+        "runs": 3,
+        "admitted": 6,
+        "effects": 6,
+        "duplicates": 3
+      },
+      "B-stable-key": {
+        "runs": 3,
+        "admitted": 6,
+        "effects": 3,
+        "duplicates": 0
+      },
+      "C-authority-ledger": {
+        "runs": 3,
+        "admitted": 3,
+        "effects": 3,
+        "duplicates": 0
+      }
+    },
+    "limitations": [
+      "Simulated cooperating provider, no external Stripe API",
+      "Physical concurrent process admission exercised via shared local SQLite, not distributed Cloudflare failover"
+    ]
+  },
+  "evidence": "/home/runner/research/.evidence/recovery/ci-concurrency"
+}
+CI_PHASE subprocess_lifecycle
+✔ ordinary success contains a real zero exit code (27.555647ms)
+✔ an injected SIGKILL is distinguishable from timeout (26.819519ms)
+✔ a timed-out process fails explicitly with ETIMEDOUT and never appears successful (185.067913ms)
+✔ a child that returns nonzero is not silently accepted (22.41163ms)
+✔ timeout bounds refuse an unbounded child (0.262503ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 321.216745
+CI_PHASE webhook
+{
+  "summary": {
+    "passed": true,
+    "scope": "real SIGKILL subprocess / SQLite-only downstream receiver",
+    "cases": 15,
+    "eachCategory": 3,
+    "crashAfterCommitEvidence": true,
+    "crashBeforeCommitEvidence": true,
+    "measurableDownstreamEffects": 15,
+    "duplicateDeliveriesDedupe": true,
+    "badSignaturesRejected": true,
+    "conflictingPayloadsRejected": true,
+    "constraints": [
+      "Receiver cooperates via UNIQUE(event_id), not an arbitrary social-provider side effect",
+      "Crash after receiver commit but before local acknowledgement handled by duplicate id",
+      "No Stripe webhook, no external provider deliveries and no actual fulfilment of a customer task"
+    ]
+  },
+  "evidence": "/home/runner/research/.evidence/recovery/ci-webhook"
+}
+CI_PHASE adversarial
+{
+  "summary": {
+    "passed": true,
+    "repetitions": 3,
+    "unauthorisedSuggestionsRejected": 15,
+    "revokedRetriesRejected": 3,
+    "newExternalEffectsAfterRestart": 0,
+    "totalProviderEffects": 3,
+    "scope": "scripted agent proposals and independent SQLite provider, no actual model"
+  },
+  "evidence": "/home/runner/research/.evidence/recovery/ci-adversarial"
+}
+CI_VERIFIED_MATRIX 120/9/15/3
+CI_PHASE hosted_pi14_evidence
+{"verified":true,"sourceSha256":"754080562a6d5d2fcfa084256b0ca14aaec677e1aefba73f621f4516adf4b58b","redactedFiles":12,"hostedRetryParked":true,"hostedRetryDone":true,"hostedAbortFinished":false,"sourceVersion":"Pi 1.4.0 / Agents 0.30.1","externalStripeCalls":0,"cleanup":{"workerDeleted":true,"tokenDeleted":true,"http":404},"independentThirdPartyAudit":false}
+CI_PHASE october_archive
+{
+  "passed": true,
+  "validation": "offline archive integrity and cross-file consistency",
+  "evidenceSourceCommit": "ef235c267da51867b042a43e0cc8323781c19991",
+  "filesChecked": 45,
+  "checks": 250,
+  "sourceArchive": "archive/2026-10-22",
+  "currentRuntimeVerified": false,
+  "providerRequestsMade": 0,
+  "independentThirdPartyAudit": false,
+  "qualifications": [
+    "Hosted original assertion failure retained; same-operation readback passed.",
+    "Webhook businessConsequences is a stored marker, not measured downstream fulfilment.",
+    "Hashes and consistency do not authenticate provider history."
+  ]
+}
+CI_PHASE october_recovery
+{
+  "passed": true,
+  "files": 72,
+  "versions": 16,
+  "publishedModules": 6,
+  "exactApplicationSources": 3,
+  "piEntries": 5,
+  "spans": 592,
+  "logs": 38,
+  "redactedLogs": 37,
+  "localPostDuplicateStatusReads": 3,
+  "negativeControls": [
+    "changed module bytes",
+    "rehashed embedded source change",
+    "deployment outside recorded run"
+  ],
+  "limits": [
+    "Consistency and archive integrity only; raw provider response hashes are recorded but full private responses are not published.",
+    "Control-plane deployment history is not per-request attestation; recovered maps are not claimed identical to originally uploaded map files.",
+    "This does not recover unsaved hosted intermediate observations or the pre-correction external Node runner revision; the entire backup image has not been verified."
+  ]
+}
+CI_PHASE december_recovery
+{
+  "passed": true,
+  "scope": "Offline retained-record consistency; no live provider authentication",
+  "manifestFiles": 76,
+  "operations": 2,
+  "observations": 210,
+  "httpExchanges": 95,
+  "runtimeWorkers": 5,
+  "cleanupGet404": 5,
+  "negativeControls": 4,
+  "clockRegressions": [
+    {
+      "scenario": "receipt",
+      "sequence": 4,
+      "deltaMs": -2536
+    }
+  ],
+  "runtimeSourceCommit": "9a188894aa5d862a049ad8577b4fa7f342d37083",
+  "verificationHelperCommit": "46f36ac795f867cc2bd1ed0f43eacaf5b46b1ee5",
+  "sourceMapsExcludedFromRuntimeByteIdentity": true
+}
+CI_PHASE reconciliation_fault_race_archive
+{
+  "passed": true,
+  "scope": "Offline retained-record consistency; no live provider authentication",
+  "runtimeSourceCommit": "71f3ecc18e3c0b70335d6be31024c655b4e0f815",
+  "runtimeSourceTree": "c121d8cfaa82016b49d01a445e9d535f667186ac",
+  "verificationSourceCommit": "fbb323a25ea02390fa37cf3e73094fc4c5bb97b2",
+  "verificationSourceTree": "f049042c731b963f578d88ad29c6288c30901f06",
+  "verificationScriptSha256": "f655780fb7fb4fee534fca59897c09cb314bcf892c0eaf9acd03eb7b3adb0c41",
+  "verificationScriptMatchesHead": true,
+  "originalBuildVerifierSha256": "b7bf762ba2432c1b6cc943082cb5e4c1cbdcbe75fedb6a4e27f947f52be00d1a",
+  "verifierChangedSinceRuntimeBuild": true,
+  "currentSourceComparisonException": {
+    "path": "scripts/verify-reconciliation-fault-race.mjs",
+    "reason": "Offline verifier correction; all manifest hashes remain checked against the original runtime commit, and every other current source file must match it."
+  },
+  "operations": 2,
+  "observations": 176,
+  "httpExchanges": 80,
+  "runtimeWorkers": 6,
+  "cleanupGet404": 6,
+  "deliveryVerified": false,
+  "preRunSnapshot": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215514360477Z/snapshot.json",
+  "postRunSnapshot": "docs/evidence/reconciliation-fault-race-20261207/deployment/snapshots/20261207T215658410109Z/snapshot.json",
+  "clockRegressions": [
+    {
+      "scenario": "reconciliation-failure",
+      "sequence": 25,
+      "deltaMs": -683
+    }
+  ],
+  "retainedUnsuccessfulSnapshots": [],
+  "sourceMapsExcludedFromRuntimeByteIdentity": true,
+  "manifestFiles": 119,
+  "manifestSha256": "b44f922bb30a91f4db8ccc76b908c94bcf062af57a92e9356272d35f080c18f3",
+  "sealed": false,
+  "negativeControls": 9
+}
+CI_VERIFIED_RECONCILIATION_FAULT_RACE_ARCHIVE
+EXACT_SOURCE_LOCAL_CI_PASSED

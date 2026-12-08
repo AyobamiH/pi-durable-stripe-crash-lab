@@ -1,0 +1,20 @@
+
+ ⛅️ wrangler 4.151.1 (update available 4.171.1)
+───────────────────────────────────────────────
+Total Upload: 17.83 KiB / gzip: 4.69 KiB
+Your Worker has access to the following bindings:
+Binding                                                                     Resource                     
+env.RESPONSE_LOSS_WITNESS (ResponseLossWitness)                             Durable Object               
+env.CF_VERSION_METADATA                                                     Worker Version Metadata      
+env.LAB_OPERATION_ID ("lab-20261207-r-f715ab24")                            Environment Variable         
+env.LAB_RECOVERY_COMPLETION ("true")                                        Environment Variable         
+env.LAB_SCENARIO ("response-loss")                                          Environment Variable         
+env.LAB_EFFECT_EXPIRES_AT ("2026-12-08T00:49:56.165868+00:00")              Environment Variable         
+env.LAB_RECONCILE_FROM ("1796640594")                                       Environment Variable         
+env.STRIPE_API_VERSION ("2026-11-18.endive")                                Environment Variable         
+env.LAB_RECONCILIATION_READ_FAULT ("hold")                                  Environment Variable         
+env.STRIPE_TEST_SECRET_KEY ("(hidden)")                                     Environment Variable         
+
+Uploaded pi-recovery-261207-r-f715ab24-relay (4.34 sec)
+No targets deployed for pi-recovery-261207-r-f715ab24-relay (1.67 sec)
+Current Version ID: dd87f605-0037-4673-b711-f54d321df08f
