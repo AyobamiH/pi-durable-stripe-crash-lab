@@ -1,0 +1,7 @@
+{"seq":1,"event":"started","at":"2026-12-11T18:49:02.020Z","pid":3885,"identity":"b","mode":"reconcile","messageId":"message-599d604edbf344a8f8d2eecb226a8d6d8bf283c3dc5f36e0969e2b8189be43b0"}
+{"seq":2,"event":"lookup-started","at":"2026-12-11T18:49:02.023Z","pid":3885,"identity":"b"}
+{"seq":3,"event":"lookup-response","at":"2026-12-11T18:49:02.077Z","pid":3885,"identity":"b","status":200}
+{"seq":4,"event":"not-found","at":"2026-12-11T18:49:02.082Z","pid":3885,"identity":"b"}
+{"seq":5,"event":"outbound-attempt","at":"2026-12-11T18:49:02.085Z","pid":3885,"identity":"b","messageId":"message-599d604edbf344a8f8d2eecb226a8d6d8bf283c3dc5f36e0969e2b8189be43b0"}
+{"seq":6,"event":"http-response","at":"2026-12-11T18:49:02.105Z","pid":3885,"identity":"b","status":200}
+{"seq":7,"event":"confirmed-by-ack","at":"2026-12-11T18:49:02.108Z","pid":3885,"identity":"b","receipt":"receipt-2"}

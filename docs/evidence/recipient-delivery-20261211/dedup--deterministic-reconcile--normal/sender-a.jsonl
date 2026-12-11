@@ -1,0 +1,4 @@
+{"seq":1,"event":"started","at":"2026-12-11T18:49:01.166Z","pid":3804,"identity":"a","mode":"send","messageId":"message-599d604edbf344a8f8d2eecb226a8d6d8bf283c3dc5f36e0969e2b8189be43b0"}
+{"seq":2,"event":"outbound-attempt","at":"2026-12-11T18:49:01.171Z","pid":3804,"identity":"a","messageId":"message-599d604edbf344a8f8d2eecb226a8d6d8bf283c3dc5f36e0969e2b8189be43b0"}
+{"seq":3,"event":"http-response","at":"2026-12-11T18:49:01.237Z","pid":3804,"identity":"a","status":200}
+{"seq":4,"event":"confirmed-by-ack","at":"2026-12-11T18:49:01.242Z","pid":3804,"identity":"a","receipt":"receipt-1"}

@@ -1,0 +1,7 @@
+{"seq":1,"event":"listening","at":"2026-12-11T18:48:57.589Z","pid":3510,"protocol":"raw","fault":"race"}
+{"seq":2,"event":"received","at":"2026-12-11T18:48:57.681Z","attempt":1,"messageId":"message-599d604edbf344a8f8d2eecb226a8d6d8bf283c3dc5f36e0969e2b8189be43b0","text":"Payment succeeded: pi_3Uk9tYGbPfXt7ec51nv3rN2Q (GBP 1.00, test mode). The payment tool was interrupted. No second payment was sent."}
+{"seq":3,"event":"accepted","at":"2026-12-11T18:48:57.685Z","attempt":1,"messageId":"message-599d604edbf344a8f8d2eecb226a8d6d8bf283c3dc5f36e0969e2b8189be43b0","text":"Payment succeeded: pi_3Uk9tYGbPfXt7ec51nv3rN2Q (GBP 1.00, test mode). The payment tool was interrupted. No second payment was sent.","receipt":"receipt-1"}
+{"seq":4,"event":"held-after-accept","at":"2026-12-11T18:48:57.688Z","attempt":1}
+{"seq":5,"event":"lookup","at":"2026-12-11T18:48:57.764Z","messageId":"message-599d604edbf344a8f8d2eecb226a8d6d8bf283c3dc5f36e0969e2b8189be43b0","status":200,"found":true}
+{"seq":6,"event":"released","at":"2026-12-11T18:48:57.791Z","attempt":1}
+{"seq":7,"event":"shutdown","at":"2026-12-11T18:48:57.816Z"}

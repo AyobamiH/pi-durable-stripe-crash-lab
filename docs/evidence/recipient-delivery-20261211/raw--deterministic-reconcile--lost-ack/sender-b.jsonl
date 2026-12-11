@@ -1,0 +1,4 @@
+{"seq":1,"event":"started","at":"2026-12-11T18:48:57.451Z","pid":3502,"identity":"b","mode":"reconcile","messageId":"message-599d604edbf344a8f8d2eecb226a8d6d8bf283c3dc5f36e0969e2b8189be43b0"}
+{"seq":2,"event":"lookup-started","at":"2026-12-11T18:48:57.455Z","pid":3502,"identity":"b"}
+{"seq":3,"event":"lookup-response","at":"2026-12-11T18:48:57.499Z","pid":3502,"identity":"b","status":200}
+{"seq":4,"event":"confirmed-by-read","at":"2026-12-11T18:48:57.504Z","pid":3502,"identity":"b","receipt":"receipt-1"}

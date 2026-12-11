@@ -8,6 +8,10 @@ Version-pinned evidence for Cloudflare PiHarness recovering around an external p
 
 A technical account of the experiment, including the failed hosted assertion and the limits of the webhook evidence. Start with the [evidence guide](docs/evidence-guide.md); run `node scripts/verify-evidence.mjs` to check archive hashes and cross-file consistency without credentials or network access.
 
+## Recipient delivery boundary studied on 11 December 2026
+
+A separate loopback HTTP recipient experiment consumes the archived hosted Pi recovery answer without creating another payment. Across 28 fault-injection cells, stable IDs without recipient enforcement allowed duplicate acceptances; lookup-before-retry still duplicated an effect when the first request had not yet completed. The deduplicating protocol prevented excess acceptance in the tested cells. This is a comparison of added delivery policies, not a fresh hosted agent run or proof of human delivery. [Report, raw journals and reproduction](docs/RECIPIENT_DELIVERY_20261211.md).
+
 ## Reconciliation failure and overlapping recovery verified on 7 December 2026
 
 Two additional isolated Stripe test operations cover the follow-up failure cases. After a successful payment lost its acknowledgement, an injected reconciliation HTTP 503 left the agent explicitly reporting an unknown outcome, with no second payment creation request. In the race case, a second recovery entered normal admission while the first reconciliation read was held in flight; the second admission was rejected. Independent provider enumeration found exactly one matching PaymentIntent for each operation.
