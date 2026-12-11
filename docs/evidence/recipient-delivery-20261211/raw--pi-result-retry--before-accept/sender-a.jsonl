@@ -1,0 +1,4 @@
+{"seq":1,"event":"started","at":"2026-12-11T18:48:55.981Z","pid":3343,"identity":"a","mode":"send","messageId":"message-599d604edbf344a8f8d2eecb226a8d6d8bf283c3dc5f36e0969e2b8189be43b0"}
+{"seq":2,"event":"outbound-attempt","at":"2026-12-11T18:48:55.985Z","pid":3343,"identity":"a","messageId":"message-599d604edbf344a8f8d2eecb226a8d6d8bf283c3dc5f36e0969e2b8189be43b0"}
+{"seq":3,"event":"http-response","at":"2026-12-11T18:48:56.045Z","pid":3343,"identity":"a","status":503}
+{"seq":4,"event":"unknown-held","at":"2026-12-11T18:48:56.049Z","pid":3343,"identity":"a","reason":"HTTP 503"}

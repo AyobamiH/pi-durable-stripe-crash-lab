@@ -1,0 +1,3 @@
+{"seq":1,"event":"started","at":"2026-12-11T18:49:01.359Z","pid":3820,"identity":"a","mode":"send","messageId":"message-599d604edbf344a8f8d2eecb226a8d6d8bf283c3dc5f36e0969e2b8189be43b0"}
+{"seq":2,"event":"outbound-attempt","at":"2026-12-11T18:49:01.363Z","pid":3820,"identity":"a","messageId":"message-599d604edbf344a8f8d2eecb226a8d6d8bf283c3dc5f36e0969e2b8189be43b0"}
+{"seq":3,"event":"unknown-held","at":"2026-12-11T18:49:01.421Z","pid":3820,"identity":"a","reason":"TypeError: fetch failed"}

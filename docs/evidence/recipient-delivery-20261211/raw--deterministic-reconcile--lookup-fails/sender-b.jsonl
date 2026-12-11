@@ -1,0 +1,4 @@
+{"seq":1,"event":"started","at":"2026-12-11T18:48:58.656Z","pid":3598,"identity":"b","mode":"reconcile","messageId":"message-599d604edbf344a8f8d2eecb226a8d6d8bf283c3dc5f36e0969e2b8189be43b0"}
+{"seq":2,"event":"lookup-started","at":"2026-12-11T18:48:58.660Z","pid":3598,"identity":"b"}
+{"seq":3,"event":"lookup-response","at":"2026-12-11T18:48:58.706Z","pid":3598,"identity":"b","status":503}
+{"seq":4,"event":"unknown-held","at":"2026-12-11T18:48:58.710Z","pid":3598,"identity":"b","reason":"Error: lookup unavailable"}

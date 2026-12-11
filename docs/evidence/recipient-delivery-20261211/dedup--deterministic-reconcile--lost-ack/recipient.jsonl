@@ -1,0 +1,6 @@
+{"seq":1,"event":"listening","at":"2026-12-11T18:49:01.325Z","pid":3812,"protocol":"dedup","fault":"lost-ack"}
+{"seq":2,"event":"received","at":"2026-12-11T18:49:01.405Z","attempt":1,"messageId":"message-599d604edbf344a8f8d2eecb226a8d6d8bf283c3dc5f36e0969e2b8189be43b0","text":"Payment succeeded: pi_3Uk9tYGbPfXt7ec51nv3rN2Q (GBP 1.00, test mode). The payment tool was interrupted. No second payment was sent."}
+{"seq":3,"event":"accepted","at":"2026-12-11T18:49:01.408Z","attempt":1,"messageId":"message-599d604edbf344a8f8d2eecb226a8d6d8bf283c3dc5f36e0969e2b8189be43b0","text":"Payment succeeded: pi_3Uk9tYGbPfXt7ec51nv3rN2Q (GBP 1.00, test mode). The payment tool was interrupted. No second payment was sent.","receipt":"receipt-1"}
+{"seq":4,"event":"ack-lost","at":"2026-12-11T18:49:01.412Z","attempt":1}
+{"seq":5,"event":"lookup","at":"2026-12-11T18:49:01.492Z","messageId":"message-599d604edbf344a8f8d2eecb226a8d6d8bf283c3dc5f36e0969e2b8189be43b0","status":200,"found":true}
+{"seq":6,"event":"shutdown","at":"2026-12-11T18:49:01.515Z"}

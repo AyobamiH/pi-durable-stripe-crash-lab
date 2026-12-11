@@ -1,0 +1,63 @@
+{
+  "id": "dedup--deterministic-reconcile--lookup-fails",
+  "protocol": "dedup",
+  "controller": "deterministic-reconcile",
+  "fault": "lookup-fails",
+  "source": {
+    "archive": "docs/evidence/reconciliation-fault-race-20261207/recovery-race/result.json",
+    "archiveSha256": "3068e8f4df322b4d4bbef4e6179fa72b3927abbeff29a5362648bd20f9bb8460",
+    "historicalSource": "71f3ecc18e3c0b70335d6be31024c655b4e0f815",
+    "historicalPaymentCreationRequests": 1,
+    "historicalMatchingPaymentIntents": 1,
+    "historicalAdmittedRecoveries": 1,
+    "historicalCommittedMessages": 1,
+    "operationId": "lab-20261207-r-f715ab24",
+    "conversationId": 1,
+    "finalEntryId": 27,
+    "newPaymentCreationRequests": 0,
+    "newProviderReads": 0,
+    "newPiAdmissions": 0,
+    "newPiMessages": 0,
+    "note": "Archived actual hosted Pi result consumed verbatim; comparator derives the same text from the archived read-only tool result. No new Pi run or payment."
+  },
+  "attempted": 1,
+  "received": 1,
+  "accepted": 1,
+  "duplicateDeliveries": 0,
+  "deduplicatedRequests": 0,
+  "localConfirmations": 0,
+  "unknownReports": 2,
+  "firstExit": {
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "pid": 3929
+  },
+  "secondExit": {
+    "code": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "pid": 3937
+  },
+  "receiverExit": {
+    "code": 0,
+    "signal": null,
+    "stdout": "45309\n",
+    "stderr": "",
+    "pid": 3921
+  },
+  "causality": [
+    {
+      "seq": 1,
+      "event": "sender-a-started",
+      "pid": 3929
+    },
+    {
+      "seq": 2,
+      "event": "sender-b-started",
+      "pid": 3937
+    }
+  ]
+}
